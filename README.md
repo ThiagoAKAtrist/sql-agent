@@ -1,7 +1,24 @@
 # SQL Agent
 
-Ambiente de desenvolvimento preparado para o protótipo acadêmico de agente NL2SQL local.
-Este diretório não contém ainda o agente nem sua implementação funcional.
+Protótipo acadêmico de agente NL2SQL local.
+
+Estado atual: configuração e conexão com o LLM local (Ollama + Qwen). Ainda não há geração de SQL.
+
+```text
+src/sql_agent/
+  config.py            # Settings via .env (pydantic-settings), com guarda LOCAL_ONLY
+  llm/base.py          # contrato LLMClient, Message, LLMResponse
+  llm/ollama_client.py # implementação para Ollama
+  llm/errors.py        # erros separados: conexão, timeout, modelo ausente, resposta
+  cli.py               # comando `sql-agent`
+```
+
+Verificar a conexão com o modelo:
+
+```bash
+uv run sql-agent check-llm
+uv run sql-agent check-llm --skip-generation
+```
 
 ## Requisitos no WSL/Fedora
 
