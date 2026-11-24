@@ -2,7 +2,7 @@
 
 Protótipo acadêmico de agente NL2SQL local.
 
-Estado atual: conexão com o LLM local (Ollama + Qwen), conexão somente leitura com o banco e introspecção de metadados. Ainda não há geração de SQL nem validação estrutural.
+Estado atual: conexão com o LLM local (Ollama + Qwen), conexão somente leitura com o banco, introspecção de metadados e validador estrutural de SQL. Ainda não há geração de SQL, e o validador ainda não está integrado à execução.
 
 ```text
 src/sql_agent/
@@ -14,6 +14,7 @@ src/sql_agent/
   db/errors.py         # erros separados: timeout, sintaxe, autorização, indisponibilidade
   schema/models.py     # SchemaSnapshot, Table, Column, ForeignKey (imutáveis)
   schema/introspect.py # SchemaIntrospector: lê tabelas, vistas, colunas, PK, FK e comentários
+  validation/          # SqlValidator (Camada 2): códigos, política de funções e validação
   cli.py               # comando `sql-agent`
 ```
 
@@ -60,9 +61,37 @@ Esquemas de sistema são ignorados. Tabelas e colunas saem em ordem alfabética,
 chaves ordenadas, então o mesmo banco gera sempre a mesma saída. Um objeto sem permissão ou
 inválido aparece como `indisponível` sem abortar a leitura.
 
+## Validação estrutural de SQL (Camada 2)
+
+```bash
+uv run sql-agent validate "SELECT Nome FROM pessoa"   # NÃO executa o SQL
+```
+
+O `SqlValidator` (`src/sql_agent/validation/`) decide por tokenizer e AST do sqlglot, nunca por
+regex, e **falha fechada**: erro de parse, nó desconhecido ou dialeto não suportado rejeita.
+Aceita uma única consulta `SELECT`/`UNION`/`INTERSECT`/`EXCEPT`/`WITH ... SELECT` e rejeita:
+comentários (inclusive `/*! */` e `/*+ */`), várias instruções, DML/DDL/DCL/`SET`/`PRAGMA`/`CALL`
+(em qualquer posição da árvore, como CTEs), `INTO`, `FOR UPDATE`/`FOR SHARE`, variáveis,
+funções perigosas e funções desconhecidas, esquemas fora do banco ativo, tabelas e colunas que
+não estão no snapshot, e `LIMIT` inválido. Injeta ou reduz o `LIMIT` externo para `DB_MAX_ROWS`.
+
+- Códigos estáveis em `RejectionCode` (usados nas métricas de consultas bloqueadas).
+- Todas as listas ficam em `validation/policy.py`. A allowlist de funções que o sqlglot não
+  conhece é **por dialeto** (`DEFAULT_ALLOWED_FUNCTIONS`) e nunca libera uma função da lista de
+  bloqueio. Hoje só o MariaDB/MySQL foi revisado (`NOW`, `SYSDATE`, `CURTIME`, `UNIX_TIMESTAMP`,
+  `WEEKDAY`, `YEARWEEK`, `TIMESTAMPADD`, `TRUNCATE`, `FIND_IN_SET`, `SEC_TO_TIME`,
+  `JSON_UNQUOTE`); PostgreSQL e SQLite seguem vazios. `NOW`/`SYSDATE`/`CURTIME` dependem do
+  relógio e podem fazer execuções repetidas diferirem. Passar `allowed_functions=` ao
+  `SqlValidator` substitui o padrão do dialeto.
+- Tabelas diferenciam maiúsculas e minúsculas no MariaDB/MySQL; colunas e aliases não. No
+  PostgreSQL, nomes sem aspas viram minúsculas. No SQLite nada diferencia.
+- O SQL final é regerado pelo sqlglot no dialeto ativo e reanalisado antes de ser aprovado.
+
 Limitações conhecidas desta etapa:
 
-- `ReadOnlyDatabase.execute_readonly` **não valida o SQL** (isso é a Camada 2, ainda não implementada).
+- A Camada 2 está implementada, mas **ainda não está integrada** à execução: `ReadOnlyDatabase.execute_readonly` continua não validando o SQL.
+- Funções que o sqlglot não conhece e que não estão na allowlist do dialeto (como `VERSION`, de propósito) são bloqueadas. No PostgreSQL e no SQLite isso inclui `NOW`/`SYSDATE` e afins, até esses dialetos serem revisados.
+- `SELECT ... FROM DUAL` e funções de tabela (`generate_series`, `JSON_TABLE`) são rejeitados.
 - A proteção completa exige também uma conta de banco com apenas `SELECT`, criada por você no SGBD.
 - O limite de linhas é aplicado na leitura do cursor, sem reescrever o SQL. A injeção de `LIMIT` virá com o validador.
 - Os testes de PostgreSQL e MySQL cobrem apenas a configuração de sessão e a classificação de erros, sem servidor real.

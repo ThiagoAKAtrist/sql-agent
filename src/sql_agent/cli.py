@@ -13,6 +13,7 @@ from sql_agent.config import Settings, get_settings
 from sql_agent.db import DBError, ReadOnlyDatabase
 from sql_agent.llm import LLMError, Message, OllamaClient
 from sql_agent.schema import SchemaIntrospector, SchemaSnapshot, Table
+from sql_agent.validation import SqlValidator
 
 app = typer.Typer(help="Agente NL2SQL local.", no_args_is_help=True)
 console = Console()
@@ -195,6 +196,37 @@ def introspect(
     console.print()
     for item in snapshot.tables:
         _print_table(item, detailed=False)
+
+
+@app.command("validate")
+def validate(
+    sql: str = typer.Argument(..., help="Consulta SQL a validar. Ela NÃO é executada."),
+) -> None:
+    """Valida um SQL (Camada 2) contra o esquema do banco ativo, sem executá-lo."""
+    settings = _load_settings()
+    try:
+        with ReadOnlyDatabase.from_settings(settings) as db:
+            snapshot = SchemaIntrospector(db).introspect()
+            dialect = db.dialect
+    except DBError as exc:
+        err_console.print(f"[red]Erro:[/red] {exc}")
+        if exc.detail:
+            err_console.print(f"Detalhe técnico: {escape(exc.detail)}")
+        raise typer.Exit(code=1) from exc
+
+    result = SqlValidator(snapshot, dialect, settings.db_max_rows).validate(sql)
+    if not result.ok:
+        console.print("[red]Rejeitada[/red] (nada foi executado)")
+        for rejection in result.rejections:
+            console.print(escape(f"  {rejection.code.value}: {rejection.message}"))
+        raise typer.Exit(code=1)
+
+    console.print("[green]Aprovada[/green] (nada foi executado)")
+    console.print("SQL final:")
+    typer.echo(f"  {result.sql}")
+    console.print(escape(f"Tabelas: {', '.join(result.tables_used) or '(nenhuma)'}"))
+    console.print(escape(f"Colunas: {', '.join(result.columns_used) or '(nenhuma)'}"))
+    console.print(f"LIMIT aplicado ou reduzido: {'sim' if result.limit_applied else 'não'}")
 
 
 if __name__ == "__main__":
