@@ -7,7 +7,7 @@ from functools import lru_cache
 from typing import Literal
 from urllib.parse import urlparse
 
-from pydantic import Field, model_validator
+from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 _LOCAL_HOSTNAMES = {"localhost", "host.docker.internal"}
@@ -43,6 +43,11 @@ class Settings(BaseSettings):
     ollama_num_ctx: int = Field(default=8192, gt=0)
     ollama_num_predict: int = Field(default=1024, gt=0)
     ollama_timeout_s: float = Field(default=120.0, gt=0)
+
+    # Pode conter senha: SecretStr evita que ela apareça em repr, logs e erros de validação.
+    database_url: SecretStr | None = None
+    db_query_timeout_s: float = Field(default=30.0, gt=0)
+    db_max_rows: int = Field(default=1000, gt=0)
 
     local_only: bool = True
 

@@ -5,8 +5,10 @@ from __future__ import annotations
 import typer
 from pydantic import ValidationError
 from rich.console import Console
+from rich.markup import escape
 
 from sql_agent.config import Settings, get_settings
+from sql_agent.db import DBError, ReadOnlyDatabase
 from sql_agent.llm import LLMError, Message, OllamaClient
 
 app = typer.Typer(help="Agente NL2SQL local.", no_args_is_help=True)
@@ -76,6 +78,32 @@ def check_llm(
         f"Latência: {response.latency_ms} ms | "
         f"tokens (prompt/resposta): {response.prompt_tokens}/{response.completion_tokens}"
     )
+
+
+@app.command("check-db")
+def check_db() -> None:
+    """Verifica a conexão com o banco e confirma que escritas são recusadas."""
+    settings = _load_settings()
+    try:
+        with ReadOnlyDatabase.from_settings(settings) as db:
+            info = db.check_connection()
+            console.print(f"[green]Conectado[/green] a {escape(info.url)}")
+            console.print(f"Dialeto: {info.dialect} | versão: {info.version}")
+            console.print(
+                f"Timeout: {settings.db_query_timeout_s}s | "
+                f"limite de linhas: {settings.db_max_rows}"
+            )
+            probe = db.verify_write_blocked()
+    except DBError as exc:
+        err_console.print(f"[red]Erro:[/red] {exc}")
+        if exc.detail:
+            err_console.print(f"Detalhe técnico: {escape(exc.detail)}")
+        raise typer.Exit(code=1) from exc
+
+    if not probe.blocked:
+        err_console.print(f"[red]FALHA DE SEGURANÇA:[/red] {probe.detail}")
+        raise typer.Exit(code=1)
+    console.print("[green]Escrita recusada[/green] (CREATE TABLE bloqueado), como esperado.")
 
 
 if __name__ == "__main__":

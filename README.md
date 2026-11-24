@@ -2,7 +2,7 @@
 
 Protótipo acadêmico de agente NL2SQL local.
 
-Estado atual: configuração e conexão com o LLM local (Ollama + Qwen). Ainda não há geração de SQL.
+Estado atual: conexão com o LLM local (Ollama + Qwen) e conexão somente leitura com o banco. Ainda não há geração de SQL, introspecção nem validação estrutural.
 
 ```text
 src/sql_agent/
@@ -10,6 +10,8 @@ src/sql_agent/
   llm/base.py          # contrato LLMClient, Message, LLMResponse
   llm/ollama_client.py # implementação para Ollama
   llm/errors.py        # erros separados: conexão, timeout, modelo ausente, resposta
+  db/readonly.py       # ReadOnlyDatabase: sessão READ ONLY, timeout e limite de linhas
+  db/errors.py         # erros separados: timeout, sintaxe, autorização, indisponibilidade
   cli.py               # comando `sql-agent`
 ```
 
@@ -19,6 +21,35 @@ Verificar a conexão com o modelo:
 uv run sql-agent check-llm
 uv run sql-agent check-llm --skip-generation
 ```
+
+## Banco de dados (somente leitura)
+
+Configure no `.env`: `DATABASE_URL`, `DB_QUERY_TIMEOUT_S` (padrão 30) e `DB_MAX_ROWS` (padrão 1000).
+A senha fica apenas no `.env`; ela é mascarada em mensagens e nunca é exibida.
+
+```bash
+uv run sql-agent check-db
+```
+
+O comando mostra dialeto e versão do banco e tenta um `CREATE TABLE`, que deve ser recusado.
+Se o banco aceitar a escrita, o comando falha com `FALHA DE SEGURANÇA`.
+
+Trava aplicada por dialeto (Camada 3 da seção 7 do roteiro):
+
+| Dialeto | Somente leitura | Timeout |
+|---|---|---|
+| SQLite | arquivo aberto com `mode=ro` + `PRAGMA query_only = ON` | interrupção por `progress_handler` |
+| PostgreSQL | `SET SESSION CHARACTERISTICS ... READ ONLY` + `SET TRANSACTION READ ONLY` | `statement_timeout` |
+| MySQL / MariaDB | `SET SESSION TRANSACTION READ ONLY` | `max_execution_time` / `max_statement_time` |
+
+Drivers de PostgreSQL e MySQL são extras opcionais: `uv sync --extra postgres` ou `--extra mysql`.
+
+Limitações conhecidas desta etapa:
+
+- `ReadOnlyDatabase.execute_readonly` **não valida o SQL** (isso é a Camada 2, ainda não implementada).
+- A proteção completa exige também uma conta de banco com apenas `SELECT`, criada por você no SGBD.
+- O limite de linhas é aplicado na leitura do cursor, sem reescrever o SQL. A injeção de `LIMIT` virá com o validador.
+- Os testes de PostgreSQL e MySQL cobrem apenas a configuração de sessão e a classificação de erros, sem servidor real.
 
 ## Requisitos no WSL/Fedora
 
