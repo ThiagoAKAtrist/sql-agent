@@ -2,7 +2,7 @@
 
 Protótipo acadêmico de agente NL2SQL local.
 
-Estado atual: conexão com o LLM local (Ollama + Qwen) e conexão somente leitura com o banco. Ainda não há geração de SQL, introspecção nem validação estrutural.
+Estado atual: conexão com o LLM local (Ollama + Qwen), conexão somente leitura com o banco e introspecção de metadados. Ainda não há geração de SQL nem validação estrutural.
 
 ```text
 src/sql_agent/
@@ -12,6 +12,8 @@ src/sql_agent/
   llm/errors.py        # erros separados: conexão, timeout, modelo ausente, resposta
   db/readonly.py       # ReadOnlyDatabase: sessão READ ONLY, timeout e limite de linhas
   db/errors.py         # erros separados: timeout, sintaxe, autorização, indisponibilidade
+  schema/models.py     # SchemaSnapshot, Table, Column, ForeignKey (imutáveis)
+  schema/introspect.py # SchemaIntrospector: lê tabelas, vistas, colunas, PK, FK e comentários
   cli.py               # comando `sql-agent`
 ```
 
@@ -43,6 +45,20 @@ Trava aplicada por dialeto (Camada 3 da seção 7 do roteiro):
 | MySQL / MariaDB | `SET SESSION TRANSACTION READ ONLY` | `max_execution_time` / `max_statement_time` |
 
 Drivers de PostgreSQL e MySQL são extras opcionais: `uv sync --extra postgres` ou `--extra mysql`.
+
+## Introspecção de metadados
+
+```bash
+uv run sql-agent introspect                 # resumo e colunas de cada tabela
+uv run sql-agent introspect --table pessoa  # detalha uma tabela
+uv run sql-agent introspect --json          # esquema completo em JSON
+```
+
+Lê apenas o catálogo do banco ativo da URL (tabelas, vistas, colunas, tipos, nulabilidade, PK,
+FKs declaradas e comentários), nunca linhas de dados, usando a mesma conexão somente leitura.
+Esquemas de sistema são ignorados. Tabelas e colunas saem em ordem alfabética, e o JSON tem
+chaves ordenadas, então o mesmo banco gera sempre a mesma saída. Um objeto sem permissão ou
+inválido aparece como `indisponível` sem abortar a leitura.
 
 Limitações conhecidas desta etapa:
 

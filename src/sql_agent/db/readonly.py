@@ -9,13 +9,14 @@ from __future__ import annotations
 
 import contextlib
 import time
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, Self, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from sqlalchemy import Engine, create_engine, event
 from sqlalchemy import exc as sa_exc
-from sqlalchemy.engine import URL, make_url
+from sqlalchemy.engine import URL, Connection, make_url
 
 from sql_agent.db.errors import (
     DBAuthorizationError,
@@ -26,6 +27,8 @@ from sql_agent.db.errors import (
 
 if TYPE_CHECKING:
     from sql_agent.config import Settings
+
+T = TypeVar("T")
 
 SUPPORTED_DIALECTS = ("sqlite", "postgresql", "mysql", "mariadb")
 _CONNECT_TIMEOUT_S = 10
@@ -202,6 +205,41 @@ class ReadOnlyDatabase:
         O limite de linhas é aplicado na leitura do cursor; `truncated` indica se havia mais.
         """
         started = time.perf_counter()
+
+        def work(
+            conn: Connection,
+        ) -> tuple[tuple[str, ...], tuple[tuple[Any, ...], ...], bool]:
+            result = conn.exec_driver_sql(
+                sql,
+                execution_options={"no_parameters": True, "stream_results": True},
+            )
+            try:
+                if not result.returns_rows:
+                    return (), (), False
+                columns = tuple(result.keys())
+                fetched = result.fetchmany(self._max_rows + 1)
+                truncated = len(fetched) > self._max_rows
+                rows = tuple(tuple(r) for r in fetched[: self._max_rows])
+                return columns, rows, truncated
+            finally:
+                result.close()
+
+        columns, rows, truncated = self.run_readonly(work)
+
+        return QueryResult(
+            columns=columns,
+            rows=rows,
+            truncated=truncated,
+            latency_ms=round((time.perf_counter() - started) * 1000),
+        )
+
+    def run_readonly(self, work: Callable[[Connection], T]) -> T:
+        """Executa `work` com uma conexão da trava somente leitura, sempre revertida ao final.
+
+        Aplica a mesma proteção de `execute_readonly` (modo read-only reaplicado, timeout,
+        rollback e classificação de erros) a usos como a leitura de metadados. `work` não
+        deve fazer commit. Como `execute_readonly`, não valida nenhum SQL emitido por `work`.
+        """
         deadline = time.monotonic() + self._timeout_s
         try:
             with self._engine.connect() as conn:
@@ -210,20 +248,7 @@ class ReadOnlyDatabase:
                         conn.exec_driver_sql(statement)
                     if self._dialect == "sqlite":
                         self._set_sqlite_deadline(conn.connection.dbapi_connection, deadline)
-                    result = conn.exec_driver_sql(
-                        sql,
-                        execution_options={"no_parameters": True, "stream_results": True},
-                    )
-                    if not result.returns_rows:
-                        columns: tuple[str, ...] = ()
-                        rows: tuple[tuple[Any, ...], ...] = ()
-                        truncated = False
-                    else:
-                        columns = tuple(result.keys())
-                        fetched = result.fetchmany(self._max_rows + 1)
-                        truncated = len(fetched) > self._max_rows
-                        rows = tuple(tuple(r) for r in fetched[: self._max_rows])
-                    result.close()
+                    value = work(conn)
                 except BaseException:
                     with contextlib.suppress(Exception):
                         conn.rollback()
@@ -236,13 +261,7 @@ class ReadOnlyDatabase:
             raise
         except Exception as exc:
             raise classify_db_error(exc) from None
-
-        return QueryResult(
-            columns=columns,
-            rows=rows,
-            truncated=truncated,
-            latency_ms=round((time.perf_counter() - started) * 1000),
-        )
+        return value
 
     @staticmethod
     def _set_sqlite_deadline(dbapi_connection: Any, deadline: float | None) -> None:

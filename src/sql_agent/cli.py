@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+
 import typer
 from pydantic import ValidationError
 from rich.console import Console
@@ -10,6 +12,7 @@ from rich.markup import escape
 from sql_agent.config import Settings, get_settings
 from sql_agent.db import DBError, ReadOnlyDatabase
 from sql_agent.llm import LLMError, Message, OllamaClient
+from sql_agent.schema import SchemaIntrospector, SchemaSnapshot, Table
 
 app = typer.Typer(help="Agente NL2SQL local.", no_args_is_help=True)
 console = Console()
@@ -104,6 +107,94 @@ def check_db() -> None:
         err_console.print(f"[red]FALHA DE SEGURANÇA:[/red] {probe.detail}")
         raise typer.Exit(code=1)
     console.print("[green]Escrita recusada[/green] (CREATE TABLE bloqueado), como esperado.")
+
+
+def _print_table(table: Table, *, detailed: bool) -> None:
+    kind = "vista" if table.kind == "view" else "tabela"
+    header = f"[bold]{escape(table.name)}[/bold] ({kind})"
+    if table.comment:
+        header += f" - {escape(table.comment)}"
+    console.print(header)
+    if not table.available:
+        console.print(f"  [yellow]indisponível:[/yellow] {escape(table.unavailable_reason or '?')}")
+        return
+
+    pk = set(table.primary_key)
+    fk_targets = {
+        column: f"{fk.referred_table}.{ref}"
+        for fk in table.foreign_keys
+        for column, ref in zip(fk.columns, fk.referred_columns, strict=False)
+    }
+    for column in table.columns:
+        flags = ["PK"] if column.name in pk else []
+        if column.name in fk_targets:
+            flags.append(f"FK -> {fk_targets[column.name]}")
+        flags.append("NULL" if column.nullable else "NOT NULL")
+        line = f"  {column.name}  {column.type}  [{', '.join(flags)}]"
+        if detailed and column.default is not None:
+            line += f" padrão={column.default}"
+        if detailed and column.comment:
+            line += f" - {column.comment}"
+        console.print(escape(line))
+
+    if detailed:
+        console.print(f"  Chave primária: {escape(', '.join(table.primary_key) or '(nenhuma)')}")
+        for fk in table.foreign_keys:
+            console.print(
+                escape(
+                    f"  FK {fk.name or '(sem nome)'}: ({', '.join(fk.columns)}) -> "
+                    f"{fk.referred_table}({', '.join(fk.referred_columns)})"
+                )
+            )
+
+
+def _print_summary(snapshot: SchemaSnapshot) -> None:
+    s = snapshot.summary()
+    console.print(
+        f"[bold]Banco:[/bold] {escape(snapshot.database)} ({snapshot.dialect})\n"
+        f"Tabelas: {s['tables']} | vistas: {s['views']} | colunas: {s['columns']} | "
+        f"FKs declaradas: {s['foreign_keys']} | tabelas sem PK: {s['tables_without_pk']}"
+    )
+    if s["unavailable"]:
+        console.print(f"[yellow]Objetos indisponíveis: {s['unavailable']}[/yellow]")
+
+
+@app.command("introspect")
+def introspect(
+    as_json: bool = typer.Option(False, "--json", help="Imprime o esquema completo em JSON."),
+    table: str | None = typer.Option(None, "--table", "-t", help="Detalha uma só tabela."),
+) -> None:
+    """Lê os metadados do banco ativo (sem ler dados) e os resume."""
+    settings = _load_settings()
+    try:
+        with ReadOnlyDatabase.from_settings(settings) as db:
+            snapshot = SchemaIntrospector(db).introspect()
+    except DBError as exc:
+        err_console.print(f"[red]Erro:[/red] {exc}")
+        if exc.detail:
+            err_console.print(f"Detalhe técnico: {escape(exc.detail)}")
+        raise typer.Exit(code=1) from exc
+
+    selected = None
+    if table is not None:
+        selected = snapshot.get_table(table)
+        if selected is None:
+            err_console.print(f"[red]Tabela não encontrada:[/red] {escape(table)}")
+            raise typer.Exit(code=1)
+
+    if as_json:
+        payload = selected.to_dict() if selected else snapshot.to_dict()
+        typer.echo(json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True))
+        return
+
+    if selected:
+        _print_table(selected, detailed=True)
+        return
+
+    _print_summary(snapshot)
+    console.print()
+    for item in snapshot.tables:
+        _print_table(item, detailed=False)
 
 
 if __name__ == "__main__":
