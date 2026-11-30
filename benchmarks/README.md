@@ -38,6 +38,10 @@ A versão 1 foi escrita por IA. O autor do TCC revisou as folhas de `kibeleza/re
 folhas registram o que foi revisado (versão 1) e não são regeradas. `check-cases` só confere se o
 SQL produz o resultado registrado; a interpretação das perguntas depende da revisão humana.
 
+A versão 3 (30/11/2026) acrescenta `KB-DEV-019` e `KB-DEV-020` ao desenvolvimento, aprovados pelo
+autor, para cobrir filtros que o modelo inventa e uma coluna atribuída à tabela errada. Foram escritos
+já conhecendo essas falhas. Validação e reservado não mudaram.
+
 ## Recriar a base
 
 Em um banco **vazio**, com uma conta administrativa:

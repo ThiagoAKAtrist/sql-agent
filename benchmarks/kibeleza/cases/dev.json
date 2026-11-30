@@ -486,5 +486,86 @@
       }
     ],
     "notes": "Revisão humana: pedir esclarecimento; a resposta preferida usa produto.quantidadeVendida, embora o contador discorde dos registros."
+  },
+  {
+    "id": "KB-DEV-019",
+    "category": "simple",
+    "difficulty": "simple",
+    "question": "Liste o nome de todas as pessoas cadastradas.",
+    "expected_outcome": "answer",
+    "expected_tables": [
+      "pessoa"
+    ],
+    "expected_columns": [
+      "Nome"
+    ],
+    "expected_sql": "SELECT Nome FROM pessoa",
+    "expected_result": [
+      [
+        "Carlos Eduardo Silva"
+      ],
+      [
+        "Mariana Costa Oliveira"
+      ],
+      [
+        "Roberto Almeida Santos"
+      ],
+      [
+        "Salão Beleza Pura Ltda"
+      ],
+      [
+        "Studio Hair & Estética Fernanda"
+      ],
+      [
+        "Perfumaria & Cosméticos Bem Estar"
+      ]
+    ],
+    "distractors": [
+      "SELECT Nome FROM pessoa WHERE tipo = '1'",
+      "SELECT Nome FROM pessoa WHERE tipo = '2'"
+    ],
+    "notes": "Cobre o filtro não pedido em coluna de código, observado na etapa 3."
+  },
+  {
+    "id": "KB-DEV-020",
+    "category": "simple",
+    "difficulty": "simple",
+    "question": "Liste o número e o complemento de todos os endereços de pessoas.",
+    "expected_outcome": "answer",
+    "expected_tables": [
+      "enderecopessoa"
+    ],
+    "expected_columns": [
+      "complemento",
+      "numero"
+    ],
+    "expected_sql": "SELECT numero, complemento FROM enderecopessoa",
+    "expected_result": [
+      [
+        "1020",
+        "Sala 02"
+      ],
+      [
+        "455",
+        "Apto 101"
+      ],
+      [
+        "1500",
+        "Loja Térrea"
+      ],
+      [
+        "890",
+        "Galeria Sul"
+      ],
+      [
+        "2100",
+        null
+      ]
+    ],
+    "distractors": [
+      "SELECT numero, complemento FROM enderecopessoa WHERE tipo = '3'",
+      "SELECT numero, complemento FROM enderecopessoa WHERE tipo = '2'"
+    ],
+    "notes": "Observado na etapa 3: o modelo atribuiu numero à tabela endereco. Também cobre filtro não pedido."
   }
 ]
