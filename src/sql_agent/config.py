@@ -54,6 +54,8 @@ class Settings(BaseSettings):
     db_blocked_tables: str = ""
     db_blocked_columns: str = ""
     audit_log_path: Path = Path("logs/audit.jsonl")
+    # Perfis de acesso, usados só quando `--perfil` é informado.
+    access_profiles_path: Path = Path("perfis.toml")
 
     local_only: bool = True
 

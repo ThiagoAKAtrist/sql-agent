@@ -44,6 +44,13 @@ class AccessPolicy:
             pairs.add((table, column))
         return cls(frozenset(table_names), frozenset(pairs))
 
+    def merge(self, other: AccessPolicy) -> AccessPolicy:
+        """União dos dois bloqueios: combinar políticas nunca libera nada."""
+        return AccessPolicy(
+            self.blocked_tables | other.blocked_tables,
+            self.blocked_columns | other.blocked_columns,
+        )
+
     def blocks_table(self, table: str) -> bool:
         return table.lower() in self.blocked_tables
 

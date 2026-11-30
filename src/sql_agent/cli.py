@@ -18,13 +18,19 @@ from sql_agent.config import Settings, get_settings
 from sql_agent.db import DBError, ReadOnlyDatabase
 from sql_agent.execution import ExecutionResult, SafeExecutor, build_validator
 from sql_agent.llm import LLMError, Message, OllamaClient
+from sql_agent.nl2sql import AskResult, NL2SQLAgent
 from sql_agent.schema import SchemaIntrospector, SchemaSnapshot, Table
 from sql_agent.validation import AccessPolicy, AccessPolicyError, ValidationResult
+from sql_agent.validation.profiles import load_profile
 
 app = typer.Typer(help="Agente NL2SQL local.", no_args_is_help=True)
 console = Console()
 err_console = Console(stderr=True)
 DEFAULT_SUITE = Path("benchmarks/kibeleza")
+ProfileOption = Annotated[
+    str | None,
+    typer.Option("--perfil", help="Perfil de acesso (ver ACCESS_PROFILES_PATH)."),
+]
 
 
 def _load_settings() -> Settings:
@@ -46,6 +52,14 @@ def _fail_db(exc: DBError) -> typer.Exit:
 def _fail_policy(exc: AccessPolicyError) -> typer.Exit:
     err_console.print(f"[red]Configuração inválida:[/red] {escape(str(exc))}")
     return typer.Exit(code=2)
+
+
+def _access_policy(settings: Settings, profile: str | None) -> AccessPolicy:
+    """Bloqueios do `.env`, somados aos do perfil, se houver."""
+    access = AccessPolicy.parse(settings.db_blocked_tables, settings.db_blocked_columns)
+    if profile is None:
+        return access
+    return access.merge(load_profile(settings.access_profiles_path, profile))
 
 
 def _print_rejections(validation: ValidationResult) -> None:
@@ -226,11 +240,12 @@ def introspect(
 @app.command("validate")
 def validate(
     sql: str = typer.Argument(..., help="Consulta SQL a validar. Ela NÃO é executada."),
+    profile: ProfileOption = None,
 ) -> None:
     """Valida um SQL (Camada 2) contra o esquema do banco ativo, sem executá-lo."""
     settings = _load_settings()
     try:
-        access = AccessPolicy.parse(settings.db_blocked_tables, settings.db_blocked_columns)
+        access = _access_policy(settings, profile)
         with ReadOnlyDatabase.from_settings(settings) as db:
             snapshot = SchemaIntrospector(db).introspect()
             dialect = db.dialect
@@ -253,32 +268,45 @@ def validate(
     console.print(f"LIMIT aplicado ou reduzido: {'sim' if result.limit_applied else 'não'}")
 
 
-def _print_rows(result: ExecutionResult) -> None:
+def _print_table_of_rows(columns: tuple[str, ...], rows: tuple[tuple[object, ...], ...]) -> None:
     table = RichTable()
-    for column in result.columns:
+    for column in columns:
         table.add_column(escape(column), overflow="fold")
-    for row in result.rows:
+    for row in rows:
         table.add_row(*("NULL" if value is None else escape(str(value)) for value in row))
     console.print(table)
+
+
+def _print_truncation(reason: str | None) -> None:
+    limit = "linhas" if reason == "rows" else "tamanho da resposta"
+    console.print(f"[yellow]Resultado cortado pelo limite de {limit}.[/yellow]")
+
+
+def _print_rows(result: ExecutionResult) -> None:
+    _print_table_of_rows(result.columns, result.rows)
     console.print(f"Linhas: {result.row_count} | execução: {result.execution_ms} ms")
     if result.truncated:
-        limit = "linhas" if result.truncated_reason == "rows" else "tamanho da resposta"
-        console.print(f"[yellow]Resultado cortado pelo limite de {limit}.[/yellow]")
+        _print_truncation(result.truncated_reason)
 
 
 @app.command("run")
 def run(
     sql: str = typer.Argument(..., help="Consulta SQL: validada e, se aprovada, executada."),
     as_json: bool = typer.Option(False, "--json", help="Imprime o resultado em JSON."),
+    profile: ProfileOption = None,
 ) -> None:
     """Valida e executa um SQL no banco ativo, em modo somente leitura."""
     settings = _load_settings()
     try:
-        access = AccessPolicy.parse(settings.db_blocked_tables, settings.db_blocked_columns)
+        access = _access_policy(settings, profile)
         with ReadOnlyDatabase.from_settings(settings) as db:
             snapshot = SchemaIntrospector(db).introspect()
             executor = SafeExecutor(
-                db, snapshot, audit=AuditLog(settings.audit_log_path), access=access
+                db,
+                snapshot,
+                audit=AuditLog(settings.audit_log_path),
+                access=access,
+                profile=profile,
             )
             result = executor.run(sql)
     except DBError as exc:
@@ -303,6 +331,108 @@ def run(
         _print_rows(result)
 
     if result.status != "success":
+        raise typer.Exit(code=1)
+
+
+def _print_answer(result: AskResult) -> None:
+    meta = result.metadata
+    explanation = escape(result.explanation)
+    if result.status == "clarification":
+        console.print("[yellow]Preciso de um esclarecimento[/yellow] (nada foi executado)")
+        console.print(escape(result.clarification_question or ""))
+        console.print("Refaça a pergunta já com a resposta. Ela ainda não é guardada.")
+    elif result.status == "rejected":
+        by = "validação" if meta.get("rejected_by") == "validator" else "modelo"
+        console.print(f"[red]Não respondida[/red] (recusa: {by}; nada foi executado)")
+        console.print(explanation)
+        if result.generated_sql:
+            console.print("SQL gerado:")
+            typer.echo(f"  {result.generated_sql}")
+    elif result.status == "error":
+        err_console.print(f"[red]Erro:[/red] {explanation}")
+        if result.generated_sql:
+            console.print("SQL gerado:")
+            typer.echo(f"  {result.generated_sql}")
+    else:
+        console.print("SQL executado:")
+        typer.echo(f"  {meta.get('executed_sql')}")
+        console.print(f"Explicação (do modelo): {explanation}")
+        _print_table_of_rows(result.columns, result.rows)
+        console.print(f"Linhas: {meta['row_count']}")
+        if meta["truncated"]:
+            _print_truncation(meta.get("truncated_reason"))
+    if result.restriction_notice:
+        console.print(f"[yellow]Aviso:[/yellow] {escape(result.restriction_notice)}")
+    footer = (
+        f"modelo {meta.get('model') or '?'} ({meta.get('quantization') or '?'}) | "
+        f"prompt {meta.get('prompt_version', '?')}: {meta.get('prompt_tokens') or '?'} tokens "
+        f"de {meta['num_ctx']} | total {meta.get('latency_ms')} ms"
+    )
+    if meta.get("profile"):
+        footer += f" | perfil {meta['profile']}"
+    console.print(f"[dim]{escape(footer)}[/dim]")
+
+
+def _emit_answer(result: AskResult, as_json: bool) -> None:
+    if as_json:
+        typer.echo(json.dumps(result.to_dict(), ensure_ascii=False, indent=2, default=str))
+    else:
+        _print_answer(result)
+
+
+@app.command("ask")
+def ask(
+    question: str = typer.Argument(..., help="Pergunta em português sobre o banco ativo."),
+    profile: ProfileOption = None,
+    as_json: bool = typer.Option(False, "--json", help="Imprime a resposta em JSON."),
+    show_prompt: bool = typer.Option(
+        False, "--mostrar-prompt", help="Imprime o prompt e sai, sem chamar o modelo."
+    ),
+) -> None:
+    """Gera SQL para a pergunta com o modelo local, valida e executa em modo somente leitura."""
+    settings = _load_settings()
+
+    def fail(error_type: str, message: str, code: int) -> typer.Exit:
+        # Em JSON, falhas antes do agente mantêm o mesmo formato (seção 10).
+        if as_json:
+            metadata = {"error_type": error_type, "profile": profile}
+            _emit_answer(AskResult("error", message, metadata=metadata), as_json=True)
+        else:
+            err_console.print(f"[red]Erro:[/red] {escape(message)}")
+        return typer.Exit(code=code)
+
+    try:
+        access = _access_policy(settings, profile)
+        with ReadOnlyDatabase.from_settings(settings) as db:
+            snapshot = SchemaIntrospector(db).introspect()
+            agent = NL2SQLAgent(
+                OllamaClient(settings),
+                db,
+                snapshot,
+                audit=AuditLog(settings.audit_log_path),
+                access=access,
+                profile=profile,
+                num_ctx=settings.ollama_num_ctx,
+                num_predict=settings.ollama_num_predict,
+                temperature=settings.ollama_temperature,
+                seed=settings.ollama_seed,
+            )
+            if show_prompt:
+                prompt = agent.prompt_for(question)
+                for message in prompt.messages:
+                    typer.echo(f"--- {message.role} ---\n{message.content}")
+                typer.echo(f"--- prompt {prompt.version}: {prompt.chars} caracteres ---")
+                return
+            result = agent.ask(question)
+    except DBError as exc:
+        raise fail(type(exc).__name__, str(exc), 1) from exc
+    except AccessPolicyError as exc:
+        raise fail("AccessPolicyError", str(exc), 2) from exc
+    except AuditError as exc:
+        raise fail("AuditError", str(exc), 1) from exc
+
+    _emit_answer(result, as_json)
+    if result.status in ("rejected", "error"):
         raise typer.Exit(code=1)
 
 

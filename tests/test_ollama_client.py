@@ -118,3 +118,19 @@ def test_model_not_found_is_translated() -> None:
     fake = FakeOllama(error=ollama.ResponseError("model not found", 404))
     with pytest.raises(LLMModelNotFoundError):
         make_client(fake).chat([Message("user", "oi")])
+
+
+def test_chat_passes_json_schema_as_format() -> None:
+    result = SimpleNamespace(
+        message=SimpleNamespace(content="{}"),
+        model="m",
+        prompt_eval_count=1,
+        eval_count=1,
+        done_reason="stop",
+    )
+    fake = FakeOllama(chat_result=result)
+    client = make_client(fake)
+    client.chat([Message("user", "oi")], json_schema={"type": "object"})
+    assert fake.chat_kwargs["format"] == {"type": "object"}
+    client.chat([Message("user", "oi")])
+    assert fake.chat_kwargs["format"] is None

@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from typing import Literal, Protocol
+from typing import Any, Literal, Protocol
 
 Role = Literal["system", "user", "assistant"]
 
@@ -36,6 +36,8 @@ class HealthStatus:
 
 
 class LLMClient(Protocol):
-    def chat(self, messages: Sequence[Message]) -> LLMResponse: ...
+    def chat(
+        self, messages: Sequence[Message], *, json_schema: Mapping[str, Any] | None = None
+    ) -> LLMResponse: ...
 
     def health_check(self) -> HealthStatus: ...

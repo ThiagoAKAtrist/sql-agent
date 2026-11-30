@@ -2,7 +2,7 @@
 
 Protótipo acadêmico de agente NL2SQL local.
 
-Estado atual: conexão com o LLM local (Ollama + Qwen), conexão somente leitura com o banco, introspecção de metadados, validador estrutural de SQL e execução segura de SQL escrito à mão. Ainda não há geração de SQL pelo modelo.
+Estado atual: conexão com o LLM local (Ollama + Qwen), conexão somente leitura com o banco, introspecção de metadados, validador estrutural de SQL, execução segura e um NL2SQL mínimo (comando `ask`). Ainda não há seleção de esquema, dicionário semântico nem benchmark.
 
 ```text
 src/sql_agent/
@@ -15,6 +15,7 @@ src/sql_agent/
   schema/models.py     # SchemaSnapshot, Table, Column, ForeignKey (imutáveis)
   schema/introspect.py # SchemaIntrospector: lê tabelas, vistas, colunas, PK, FK e comentários
   validation/          # SqlValidator (Camada 2): códigos, política de funções, conjunto autorizado
+  nl2sql/              # prompt versionado, resposta do modelo e fluxo da pergunta
   execution.py         # SafeExecutor: valida, registra e só então executa
   audit.py             # log de auditoria em JSON Lines
   benchmark/           # formato dos casos de avaliação e verificação dos gabaritos
@@ -90,6 +91,45 @@ não estão no snapshot, e `LIMIT` inválido. Injeta ou reduz o `LIMIT` externo 
   PostgreSQL, nomes sem aspas viram minúsculas. No SQLite nada diferencia.
 - O SQL final é regerado pelo sqlglot no dialeto ativo e reanalisado antes de ser aprovado.
 
+## Perguntas em linguagem natural
+
+```bash
+uv run sql-agent ask "Quais produtos custam mais de 50 reais?"
+uv run sql-agent ask --json "Quantas pessoas estão cadastradas?"
+uv run sql-agent ask --perfil atendente "Liste o nome e o e-mail dos clientes"
+uv run sql-agent ask --mostrar-prompt "..."   # vê o que seria enviado, sem chamar o modelo
+```
+
+O modelo local recebe só metadados (nunca linhas de dados) e devolve um JSON com a decisão e o
+SQL, que segue o mesmo caminho do `run`. Cada pergunta é independente. Respostas possíveis:
+
+| `status` | Significado |
+|---|---|
+| `success` | SQL validado e executado. Com `restriction_notice`, a resposta é parcial. |
+| `rejected` | Recusa do modelo ou bloqueio do validador (`metadata.rejected_by`). |
+| `clarification` | Pergunta ambígua. Refaça-a com a resposta; ela ainda não é guardada. |
+| `error` | Falha do modelo, do formato da resposta ou do banco. |
+
+- **Saída:** o JSON da seção 10 do roteiro, mais `columns`, `restriction_notice` e
+  `clarification_question`. `confidence_score` fica nulo.
+- **Prompt:** `nl2sql/prompts/v2.txt` (o `v1.txt` fica como registro). A auditoria grava a versão,
+  o hash, o modelo, a quantização, o perfil, a pergunta e a resposta do modelo.
+- **Contexto:** `OLLAMA_NUM_CTX` (8192). `metadata.prompt_tokens` mostra o tamanho medido; no
+  `kibeleza`, cerca de 2100 tokens. Um esquema que não caiba não é enviado.
+- **Colunas restritas:** o modelo vê o nome, marcado como restrito, e nunca os dados. Se ele ainda
+  assim listar uma delas no `SELECT` externo, o item é retirado antes da validação
+  (`metadata.restricted_columns_removed`). Em qualquer outra posição, a consulta é rejeitada.
+  Tabelas bloqueadas ficam fora do prompt.
+
+A explicação mostrada é escrita pelo modelo e pode não corresponder ao SQL. **Confira o SQL
+executado** antes de confiar no resultado.
+
+## Perfis de acesso
+
+`--perfil NOME` (em `ask`, `run` e `validate`) soma os bloqueios do perfil, lido de `perfis.toml`
+(ou `ACCESS_PROFILES_PATH`), aos do `.env`. Sem `--perfil`, nada muda. Não há filtro por linha.
+**Não é autenticação:** quem roda o comando escolhe o perfil. É uma simulação de RBAC.
+
 ## Execução segura
 
 ```bash
@@ -108,8 +148,8 @@ as mesmas regras sem executar.
   a linha extra só serve para marcar `truncated` e é descartada.
 - **Auditoria:** `AUDIT_LOG_PATH` recebe o SQL original, o SQL final, os códigos, as tabelas e
   colunas e os tempos, nunca os resultados. Se não der para gravar, nada é executado. Literais
-  escritos no SQL ficam no arquivo. Os campos de modelo e quantização serão preenchidos quando
-  houver geração de SQL.
+  escritos no SQL ou na pergunta ficam no arquivo. Modelo e quantização são preenchidos quando
+  o SQL vem do modelo.
 
 ## Casos de avaliação
 
@@ -121,6 +161,12 @@ uv run sql-agent check-cases   # confere os gabaritos no banco ativo, sem usar o
 
 ## Limitações conhecidas
 
+- O modelo de 7B erra interpretações (códigos, junções) e nem sempre percebe ambiguidade.
+- Ele acrescenta filtros não pedidos em colunas de códigos (por exemplo, só veículos com `disponivel = '1'`
+  em "liste todos os veículos"), e o resultado parece correto. Confira o `WHERE` do SQL executado.
+- Às vezes ele escreve comentários depois do SQL: a consulta é rejeitada, ou a resposta estoura
+  `OLLAMA_NUM_PREDICT` e vira erro.
+- Temperatura 0 e seed fixa não garantem a mesma saída: ela já variou conforme a pergunta anterior.
 - `ReadOnlyDatabase.execute_readonly` não valida o SQL: é a peça interna usada por `SafeExecutor`.
 - Uma vista que exponha uma coluna bloqueada com outro nome precisa ser bloqueada também.
 - O limite de bytes vale para a resposta devolvida; o driver ainda recebe a linha que o ultrapassa.

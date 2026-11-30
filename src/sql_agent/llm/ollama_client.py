@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import time
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from typing import Any
 
 import httpx
@@ -48,7 +48,10 @@ class OllamaClient:
             options["seed"] = s.ollama_seed
         return options
 
-    def chat(self, messages: Sequence[Message]) -> LLMResponse:
+    def chat(
+        self, messages: Sequence[Message], *, json_schema: Mapping[str, Any] | None = None
+    ) -> LLMResponse:
+        """Com `json_schema`, o Ollama restringe a resposta a um JSON desse formato."""
         started = time.perf_counter()
         try:
             response = self._client.chat(
@@ -56,6 +59,7 @@ class OllamaClient:
                 messages=[{"role": m.role, "content": m.content} for m in messages],
                 options=self._options(),
                 stream=False,
+                format=dict(json_schema) if json_schema is not None else None,
             )
         except Exception as exc:
             raise self._translate(exc) from exc

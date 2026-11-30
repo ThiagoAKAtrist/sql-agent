@@ -85,15 +85,19 @@ class SafeExecutor:
         *,
         audit: AuditLog,
         access: AccessPolicy | None = None,
+        profile: str | None = None,
     ) -> None:
         self._db = db
+        self._profile = profile
         self._database = snapshot.database
         self._audit = audit
         self._validator = build_validator(snapshot, db.dialect, db.max_rows, access)
 
-    def run(self, sql: str, *, model: ModelInfo | None = None) -> ExecutionResult:
+    def run(
+        self, sql: str, *, model: ModelInfo | None = None, request_id: str | None = None
+    ) -> ExecutionResult:
         """Valida e executa. Levanta `AuditError`, sem executar, se não puder registrar."""
-        request_id = uuid.uuid4().hex
+        request_id = request_id or uuid.uuid4().hex
         started = time.perf_counter()
         validation = self._validator.validate(sql)
         validation_ms = round((time.perf_counter() - started) * 1000)
@@ -110,6 +114,7 @@ class SafeExecutor:
                 "model": model.name if model else None,
                 "ok": validation.ok,
                 "original_sql": sql[:MAX_SQL_LENGTH],
+                "profile": self._profile,
                 "quantization": model.quantization if model else None,
                 "request_id": request_id,
                 "tables_used": list(validation.tables_used),

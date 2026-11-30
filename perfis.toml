@@ -1,0 +1,21 @@
+# Perfis de acesso de exemplo para a base fictícia `kibeleza`.
+# Uso: sql-agent ask --perfil atendente "..."
+# Não é autenticação: quem roda o comando escolhe o perfil. Sem --perfil, nada disto vale.
+
+[perfis.atendente]
+descricao = "Consulta vendas e produtos, sem dados de contato nem frota."
+tabelas_bloqueadas = ["veiculo", "funcionarioveiculo"]
+colunas_bloqueadas = ["pessoa.email", "pessoa.telefone"]
+
+[perfis.logistica]
+descricao = "Consulta frota e prazos, sem valores de venda nem dados de contato."
+tabelas_bloqueadas = ["tipopagamento"]
+colunas_bloqueadas = [
+    "pessoa.email",
+    "pessoa.telefone",
+    "negociacao.valortotal",
+    "negociacao.idtipopagamento",
+    "negociacaoproduto.valorunitario",
+    "negociacaoproduto.totalproduto",
+    "produto.valor",
+]
