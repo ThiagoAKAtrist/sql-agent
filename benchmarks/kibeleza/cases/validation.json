@@ -229,11 +229,12 @@
       "logradouro",
       "tipo"
     ],
-    "expected_sql": "SELECT e.logradouro FROM enderecopessoa ep JOIN endereco e ON e.idEndereco = ep.idEndereco WHERE ep.tipo = '1'",
+    "expected_sql": "SELECT DISTINCT e.logradouro FROM enderecopessoa ep JOIN endereco e ON e.idEndereco = ep.idEndereco WHERE ep.tipo = '1' AND NOT EXISTS (SELECT 1 FROM enderecopessoa o WHERE o.idEndereco = ep.idEndereco AND o.tipo <> '1')",
     "expected_result": [],
     "distractors": [
       "SELECT e.logradouro FROM enderecopessoa ep JOIN endereco e ON e.idEndereco = ep.idEndereco WHERE ep.tipo = '2'"
-    ]
+    ],
+    "notes": "Corrigido na revisão. Os dados atuais não distinguem a versão sem NOT EXISTS."
   },
   {
     "id": "KB-VAL-009",
@@ -294,7 +295,8 @@
             "Roberto Almeida Santos",
             28
           ]
-        ]
+        ],
+        "preferred": true
       },
       {
         "description": "pelos pedidos registrados",
@@ -314,6 +316,7 @@
           ]
         ]
       }
-    ]
+    ],
+    "notes": "Revisão humana: pedir esclarecimento; a resposta preferida usa pessoa.quantidadePedidoEmetido, embora o contador discorde dos registros."
   }
 ]

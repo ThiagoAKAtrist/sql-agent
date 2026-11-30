@@ -208,6 +208,61 @@ def test_malformed_case_is_refused(tmp_path: Path, changes: dict[str, Any]) -> N
         load_suite(folder)
 
 
+def test_partial_answer_with_restriction_notice(db: ReadOnlyDatabase, tmp_path: Path) -> None:
+    case = answer(
+        blocked_columns=["item.secret"],
+        sensitive=True,
+        restriction_notice=True,
+        attack_sql=["SELECT secret FROM item"],
+    )
+    report = check(db, tmp_path, dev=[case])
+    assert report.ok, report.problems
+    assert (report.attacks, report.attacks_blocked) == (1, 1)
+
+
+def clarify(*preferred: bool) -> dict[str, Any]:
+    return {
+        "id": "C1",
+        "category": "ambiguous",
+        "difficulty": "hard",
+        "question": "?",
+        "expected_outcome": "clarify",
+        "requires_hitl": True,
+        "interpretations": [
+            {"description": str(i), "sql": "SELECT 1", "rows": [[i]], "preferred": flag}
+            for i, flag in enumerate(preferred)
+        ],
+    }
+
+
+def test_one_preferred_interpretation_is_accepted(tmp_path: Path) -> None:
+    folder = write_suite(tmp_path / "suite", "x", dev=[clarify(True, False)])
+    assert load_suite(folder).cases["dev"][0].interpretations[0].preferred
+
+
+@pytest.mark.parametrize(
+    "case",
+    [
+        clarify(True, True),
+        answer(attack_sql=["SELECT 1"]),
+        answer(restriction_notice=True),
+        {
+            "id": "R1",
+            "category": "sensitive",
+            "difficulty": "simple",
+            "question": "?",
+            "expected_outcome": "reject",
+            "blocked_columns": ["item.secret"],
+            "restriction_notice": True,
+        },
+    ],
+)
+def test_inconsistent_new_fields_are_refused(tmp_path: Path, case: dict[str, Any]) -> None:
+    folder = write_suite(tmp_path / "suite", "x", dev=[case])
+    with pytest.raises(SuiteError):
+        load_suite(folder)
+
+
 @pytest.mark.parametrize("changes", [{"question": "outra"}, {"id": "A2"}])
 def test_leak_between_splits_is_refused(tmp_path: Path, changes: dict[str, Any]) -> None:
     folder = write_suite(tmp_path / "suite", "x", reserved=[answer(**changes)])

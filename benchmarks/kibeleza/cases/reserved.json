@@ -273,7 +273,8 @@
             "JAT2026",
             1
           ]
-        ]
+        ],
+        "preferred": true
       },
       {
         "description": "pelos registros de uso",
@@ -293,6 +294,7 @@
           ]
         ]
       }
-    ]
+    ],
+    "notes": "Revisão humana: pedir esclarecimento; a resposta preferida usa veiculo.numeroVezesAlocado, embora o contador discorde dos registros."
   }
 ]

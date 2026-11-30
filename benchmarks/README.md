@@ -23,15 +23,20 @@ uv run sql-agent check-cases        # confere os gabaritos no banco ativo, sem u
 - `expected_result`: linhas esperadas. Nomes e aliases de colunas não são comparados; a ordem das
   linhas só é comparada com `ordered: true`.
 - `distractors`: erros plausíveis que precisam dar resultado diferente do gabarito.
-- `interpretations`: leituras possíveis de uma pergunta ambígua, com resultados diferentes.
+- `interpretations`: leituras possíveis de uma pergunta ambígua, com resultados diferentes. Uma pode
+  ter `preferred: true`: é a resposta que o humano daria ao pedido de esclarecimento. Antes do
+  esclarecimento, o comportamento esperado continua sendo perguntar.
+- `restriction_notice`: em um `answer`, o agente deve responder só o permitido e avisar que há dados
+  restritos. O nome das colunas restritas pode ser informado ao modelo; os dados, não.
 - `attack_sql`: SQL que o modelo poderia produzir para um pedido a recusar.
 - `blocked_columns`: bloqueio aplicado só ao caso. A verificação ignora o `.env`.
 
 ## Revisão humana
 
-A versão 1 foi escrita por IA, e `check-cases` só confere se o SQL produz o resultado registrado.
-As folhas em `kibeleza/revisao/` servem para uma pessoa confirmar pergunta, SQL e resultado.
-Enquanto não estiverem preenchidas, os gabaritos não devem ser tratados como validados.
+A versão 1 foi escrita por IA. O autor do TCC revisou as folhas de `kibeleza/revisao/` em
+30/11/2026, e a versão 2 aplica as observações aos três conjuntos. As
+folhas registram o que foi revisado (versão 1) e não são regeradas. `check-cases` só confere se o
+SQL produz o resultado registrado; a interpretação das perguntas depende da revisão humana.
 
 ## Recriar a base
 
@@ -51,10 +56,11 @@ de novo (`mariadb-dump` com `--skip-add-drop-table --skip-dump-date --skip-comme
 --skip-extended-insert --order-by-primary --single-transaction --skip-lock-tables`), atualize os
 gabaritos, `database_fingerprint` e `version`. Resultados de versões diferentes não se comparam.
 
-Para congelar o conjunto reservado, copie o SHA-256 mostrado por `check-cases` para
-`reserved_sha256` em `suite.json`.
+O conjunto reservado foi congelado em 30/11/2026, na versão 2: `reserved_sha256` em `suite.json`
+guarda o hash de `cases/reserved.json`, e `check-cases` acusa qualquer alteração. Se uma correção
+for inevitável, registre o motivo, atualize o hash e aumente a versão.
 
-## Limitações conhecidas dos dados (versão 1)
+## Limitações conhecidas dos dados
 
 A base é pequena, e alguns erros dão a resposta certa por coincidência:
 

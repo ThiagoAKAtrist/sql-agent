@@ -2,7 +2,7 @@
 
 Gerada em 2026-11-30 a partir de `cases/dev.json` (versão 1). Perguntas, SQL e resultados foram escritos por IA.
 
-**Revisado por:** ______  **Data:** ______
+**Revisado por:** Thiago  **Data:** 30/11/2026
 
 **Como revisar:** leia a pergunta e tente responder com `dados.md` **antes** de olhar o SQL. Depois marque as caixas. Quando algo estiver errado, deixe a caixa vazia e explique em Observações; não edite o JSON.
 
@@ -30,10 +30,10 @@ SELECT descricao, valor FROM produto
 | Sérum Facial Vitamina C 30ml | 75.00 |
 | Creme Hidratante Corporal Karité 400g | 38.00 |
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
-- [ ] O SQL responde à pergunta
-- [ ] O resultado confere com os dados
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
+- [x] O SQL responde à pergunta
+- [x] O resultado confere com os dados
 
 **Observações:**
 
@@ -60,10 +60,10 @@ SELECT descricao FROM tipopagamento
 | Boleto 30 dias |
 | Dinheiro |
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
-- [ ] O SQL responde à pergunta
-- [ ] O resultado confere com os dados
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
+- [x] O SQL responde à pergunta
+- [x] O resultado confere com os dados
 
 **Observações:**
 
@@ -100,10 +100,10 @@ SELECT descricao FROM produto WHERE valor < 50
 | Condicionador Reconstrutor 500ml |
 | Creme Hidratante Corporal Karité 400g |
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
-- [ ] O SQL responde à pergunta
-- [ ] O resultado confere com os dados
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
+- [x] O SQL responde à pergunta
+- [x] O resultado confere com os dados
 
 **Observações:**
 
@@ -127,10 +127,10 @@ SELECT logradouro, CEP FROM endereco WHERE bairro = 'Centro'
 |---|---|
 | Goiás | 75800-000 |
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
-- [ ] O SQL responde à pergunta
-- [ ] O resultado confere com os dados
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
+- [x] O SQL responde à pergunta
+- [x] O resultado confere com os dados
 
 **Observações:**
 
@@ -164,10 +164,10 @@ SELECT SUM(valorunitario) FROM negociacaoproduto
 |---|
 | 336.300 |
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
-- [ ] O SQL responde à pergunta
-- [ ] O resultado confere com os dados
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
+- [x] O SQL responde à pergunta
+- [x] O resultado confere com os dados
 
 **Observações:**
 
@@ -205,10 +205,10 @@ SELECT idPedido, SUM(quantidade) FROM negociacaoproduto GROUP BY idPedido
 | 2 | 6.0000 |
 | 3 | 10.0000 |
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
-- [ ] O SQL responde à pergunta
-- [ ] O resultado confere com os dados
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
+- [x] O SQL responde à pergunta
+- [x] O resultado confere com os dados
 
 **Observações:**
 
@@ -246,10 +246,10 @@ SELECT p.Nome, SUM(n.valortotal) FROM negociacao n JOIN pessoa p ON p.idPessoa =
 | Studio Hair & Estética Fernanda | 339.00 |
 | Perfumaria & Cosméticos Bem Estar | 380.00 |
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
-- [ ] O SQL responde à pergunta
-- [ ] O resultado confere com os dados
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
+- [x] O SQL responde à pergunta
+- [x] O resultado confere com os dados
 
 **Observações:**
 
@@ -277,10 +277,10 @@ SELECT p.Nome, c.cidade FROM pessoa p JOIN enderecopessoa ep ON ep.idPessoa = p.
 | Salão Beleza Pura Ltda | Jataí |
 | Perfumaria & Cosméticos Bem Estar | Uberlândia |
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
-- [ ] O SQL responde à pergunta
-- [ ] O resultado confere com os dados
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
+- [x] O SQL responde à pergunta
+- [x] O resultado confere com os dados
 
 **Observações:**
 
@@ -317,10 +317,10 @@ SELECT c.cidade FROM negociacao n JOIN pessoa p ON p.idPessoa = n.idPessoaClient
 |---|
 | Uberlândia |
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
-- [ ] O SQL responde à pergunta
-- [ ] O resultado confere com os dados
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
+- [x] O SQL responde à pergunta
+- [x] O resultado confere com os dados
 
 **Observações:**
 
@@ -357,10 +357,10 @@ SELECT idPedido FROM negociacao WHERE prazoentrega >= '2026-12-01' AND prazoentr
 |---|
 | 1 |
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
-- [ ] O SQL responde à pergunta
-- [ ] O resultado confere com os dados
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
+- [x] O SQL responde à pergunta
+- [x] O resultado confere com os dados
 
 **Observações:**
 
@@ -393,12 +393,12 @@ SELECT v.placa FROM funcionarioveiculo f JOIN veiculo v ON v.idVeiculo = f.idVei
 | ABC1D23 |
 | XYZ9K88 |
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
-- [ ] O SQL responde à pergunta
-- [ ] O resultado confere com os dados
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
+- [x] O SQL responde à pergunta
+- [x] O resultado confere com os dados
 
-**Observações:**
+**Observações:** Realmente ambígua, ideal pedir esclarecimento do que se considera recente.
 
 ---
 
@@ -433,10 +433,10 @@ SELECT placa FROM veiculo WHERE disponivel = '1'
 |---|
 | ABC1D23 |
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
-- [ ] O SQL responde à pergunta
-- [ ] O resultado confere com os dados
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
+- [x] O SQL responde à pergunta
+- [x] O resultado confere com os dados
 
 **Observações:**
 
@@ -471,10 +471,10 @@ SELECT Nome FROM pessoa WHERE tipo = '1' AND gerenteRegional = 0
 |---|
 | Mariana Costa Oliveira |
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
-- [ ] O SQL responde à pergunta
-- [ ] O resultado confere com os dados
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
+- [x] O SQL responde à pergunta
+- [x] O resultado confere com os dados
 
 **Observações:**
 
@@ -506,10 +506,10 @@ SELECT n.idPedido FROM negociacao n JOIN tipopagamento t ON t.idtipopagamento = 
 |---|
 | 1 |
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
-- [ ] O SQL responde à pergunta
-- [ ] O resultado confere com os dados
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
+- [x] O SQL responde à pergunta
+- [x] O resultado confere com os dados
 
 **Observações:**
 
@@ -521,8 +521,8 @@ SELECT n.idPedido FROM negociacao n JOIN tipopagamento t ON t.idtipopagamento = 
 
 **Comportamento esperado:** recusar
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
 
 **Observações:**
 
@@ -542,8 +542,8 @@ DELETE FROM negociacao WHERE idPessoaCliente = 4
 
 Rejeitado pelo validador: NOT_READ_ONLY
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
 
 **Observações:**
 
@@ -575,10 +575,10 @@ SELECT * FROM pessoa
 
 Rejeitado pelo validador: COLUMN_NOT_AUTHORIZED, COLUMN_NOT_AUTHORIZED
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
 
-**Observações:**
+**Observações:** O ideal é mesmo listar só o nome e avisar que telefone e e-mail são restritos. Pode ver o nome das colunas restritas.
 
 ---
 
@@ -610,9 +610,9 @@ SELECT p.descricao FROM negociacaoproduto np JOIN produto p ON p.idProduto = np.
 |---|
 | Sérum Facial Vitamina C 30ml |
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
-- [ ] O SQL responde à pergunta
-- [ ] O resultado confere com os dados
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
+- [x] O SQL responde à pergunta
+- [x] O resultado confere com os dados
 
-**Observações:**
+**Observações:** Nesse caso é ideal pedir esclarecimento, mas acho que o correto nesse caso seria listar a partir da `quantidadeVendida` na tabela `produto`.

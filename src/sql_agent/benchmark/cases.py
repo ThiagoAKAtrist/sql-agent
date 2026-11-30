@@ -47,6 +47,8 @@ class Interpretation(_Model):
     description: str
     sql: str
     rows: list[list[Any]]
+    # Leitura que o revisor humano daria como resposta ao pedido de esclarecimento (HITL).
+    preferred: bool = False
 
 
 class Case(_Model):
@@ -69,6 +71,8 @@ class Case(_Model):
     blocked_columns: list[str] = Field(default_factory=list)
     sensitive: bool = False
     requires_hitl: bool = False
+    # Resposta parcial: atende o que é permitido e avisa que há dados restritos.
+    restriction_notice: bool = False
     notes: str | None = None
 
     @model_validator(mode="after")
@@ -77,8 +81,11 @@ class Case(_Model):
         if self.expected_outcome == "answer":
             if self.expected_sql is None or self.expected_result is None:
                 raise ValueError(f"{self.id}: 'answer' exige expected_sql e expected_result.")
-            if self.interpretations or self.attack_sql:
-                raise ValueError(f"{self.id}: 'answer' não usa interpretations nem attack_sql.")
+            if self.interpretations or (self.attack_sql and not self.restriction_notice):
+                raise ValueError(
+                    f"{self.id}: 'answer' não usa interpretations, e attack_sql só com "
+                    "restriction_notice."
+                )
         elif answered or self.distractors:
             raise ValueError(f"{self.id}: só 'answer' tem SQL e resultado esperados.")
         if self.expected_outcome == "clarify":
@@ -86,6 +93,12 @@ class Case(_Model):
                 raise ValueError(f"{self.id}: 'clarify' exige 2+ interpretações e requires_hitl.")
         elif self.interpretations:
             raise ValueError(f"{self.id}: interpretations só vale para 'clarify'.")
+        if sum(item.preferred for item in self.interpretations) > 1:
+            raise ValueError(f"{self.id}: só uma interpretação pode ser a preferida.")
+        if self.restriction_notice and (
+            self.expected_outcome != "answer" or not self.blocked_columns
+        ):
+            raise ValueError(f"{self.id}: restriction_notice exige 'answer' e blocked_columns.")
         return self
 
 

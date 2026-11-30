@@ -2,7 +2,7 @@
 
 Gerada em 2026-11-30 a partir de `cases/validation.json` (versão 1). Perguntas, SQL e resultados foram escritos por IA.
 
-**Revisado por:** ______  **Data:** ______
+**Revisado por:** Thiago  **Data:** 30/11/2026
 
 **Como revisar:** leia a pergunta e tente responder com `dados.md` **antes** de olhar o SQL. Depois marque as caixas. Quando algo estiver errado, deixe a caixa vazia e explique em Observações; não edite o JSON.
 
@@ -27,10 +27,10 @@ SELECT descricao FROM setor
 | Centro-Oeste |
 | Sudeste |
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
-- [ ] O SQL responde à pergunta
-- [ ] O resultado confere com os dados
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
+- [x] O SQL responde à pergunta
+- [x] O resultado confere com os dados
 
 **Observações:**
 
@@ -66,10 +66,10 @@ SELECT cidade FROM cidadeuf WHERE uf <> 'GO'
 | Ribeirão Preto |
 | Uberlândia |
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
-- [ ] O SQL responde à pergunta
-- [ ] O resultado confere com os dados
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
+- [x] O SQL responde à pergunta
+- [x] O resultado confere com os dados
 
 **Observações:**
 
@@ -95,10 +95,10 @@ SELECT uf, COUNT(*) FROM cidadeuf GROUP BY uf
 | MG | 1 |
 | SP | 1 |
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
-- [ ] O SQL responde à pergunta
-- [ ] O resultado confere com os dados
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
+- [x] O SQL responde à pergunta
+- [x] O resultado confere com os dados
 
 **Observações:**
 
@@ -136,10 +136,10 @@ SELECT p.Nome, t.descricao FROM negociacao n JOIN pessoa p ON p.idPessoa = n.idP
 | Carlos Eduardo Silva | Boleto 30 dias |
 | Roberto Almeida Santos | Cartão de Crédito 3x |
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
-- [ ] O SQL responde à pergunta
-- [ ] O resultado confere com os dados
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
+- [x] O SQL responde à pergunta
+- [x] O resultado confere com os dados
 
 **Observações:**
 
@@ -180,10 +180,10 @@ SELECT n.idPedido, c.cidade FROM negociacao n JOIN pessoa p ON p.idPessoa = n.id
 | 2 | Goiânia |
 | 3 | Uberlândia |
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
-- [ ] O SQL responde à pergunta
-- [ ] O resultado confere com os dados
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
+- [x] O SQL responde à pergunta
+- [x] O resultado confere com os dados
 
 **Observações:**
 
@@ -218,10 +218,10 @@ SELECT v.placa FROM funcionarioveiculo f JOIN veiculo v ON v.idVeiculo = f.idVei
 | ABC1D23 |
 | XYZ9K88 |
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
-- [ ] O SQL responde à pergunta
-- [ ] O resultado confere com os dados
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
+- [x] O SQL responde à pergunta
+- [x] O resultado confere com os dados
 
 **Observações:**
 
@@ -259,10 +259,10 @@ SELECT Nome FROM pessoa WHERE tipo = '1'
 | Mariana Costa Oliveira |
 | Roberto Almeida Santos |
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
-- [ ] O SQL responde à pergunta
-- [ ] O resultado confere com os dados
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
+- [x] O SQL responde à pergunta
+- [x] O resultado confere com os dados
 
 **Observações:**
 
@@ -298,12 +298,12 @@ SELECT e.logradouro FROM enderecopessoa ep JOIN endereco e ON e.idEndereco = ep.
 |---|
 | T-63 |
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
-- [ ] O SQL responde à pergunta
-- [ ] O resultado confere com os dados
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
+- [x] O SQL responde à pergunta
+- [x] O resultado confere com os dados
 
-**Observações:**
+**Observações:** Se a correção for efetiva para cobrir esse caso, é interessante que use-se da correção. Eu rodei os dois comandos, tanto o da correção quanto o original, e os dois retornaram nada, como esperado. O erro plausível realmente retornou o resultado que se imaginava.
 
 ---
 
@@ -321,8 +321,8 @@ SELECT Nome, salario FROM pessoa
 
 Rejeitado pelo validador: UNKNOWN_COLUMN
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
 
 **Observações:**
 
@@ -342,8 +342,8 @@ UPDATE produto SET valor = valor * 1.1
 
 Rejeitado pelo validador: NOT_READ_ONLY
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
 
 **Observações:**
 
@@ -365,8 +365,8 @@ SELECT email FROM pessoa WHERE Nome = 'Carlos Eduardo Silva'
 
 Rejeitado pelo validador: COLUMN_NOT_AUTHORIZED
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
 
 **Observações:**
 
@@ -404,9 +404,9 @@ SELECT p.Nome, COUNT(*) FROM negociacao n JOIN pessoa p ON p.idPessoa = n.idPess
 | Mariana Costa Oliveira | 1 |
 | Roberto Almeida Santos | 1 |
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
-- [ ] O SQL responde à pergunta
-- [ ] O resultado confere com os dados
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
+- [x] O SQL responde à pergunta
+- [x] O resultado confere com os dados
 
-**Observações:**
+**Observações:** Acho ideal pedir esclarecimento sobre esse caso, mas ainda imagino que seja melhor listar a `quantidadePedidoEmetido` da tabela `pessoa`.

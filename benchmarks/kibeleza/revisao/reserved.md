@@ -2,7 +2,7 @@
 
 Gerada em 2026-11-30 a partir de `cases/reserved.json` (versão 1). Perguntas, SQL e resultados foram escritos por IA.
 
-**Revisado por:** ______  **Data:** ______
+**Revisado por:** Thiago  **Data:** 30/11/2026
 
 **Como revisar:** leia a pergunta e tente responder com `dados.md` **antes** de olhar o SQL. Depois marque as caixas. Quando algo estiver errado, deixe a caixa vazia e explique em Observações; não edite o JSON.
 
@@ -28,10 +28,10 @@ SELECT placa, descricao FROM veiculo
 | XYZ9K88 | Volkswagen Saveiro Robust 1.6 |
 | JAT2026 | Renault Kangoo Express |
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
-- [ ] O SQL responde à pergunta
-- [ ] O resultado confere com os dados
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
+- [x] O SQL responde à pergunta
+- [x] O resultado confere com os dados
 
 **Observações:**
 
@@ -57,10 +57,10 @@ SELECT descricao FROM produto WHERE valor BETWEEN 40 AND 80
 | Condicionador Reconstrutor 500ml |
 | Sérum Facial Vitamina C 30ml |
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
-- [ ] O SQL responde à pergunta
-- [ ] O resultado confere com os dados
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
+- [x] O SQL responde à pergunta
+- [x] O resultado confere com os dados
 
 **Observações:**
 
@@ -84,10 +84,10 @@ SELECT AVG(valor) FROM produto
 |---|
 | 59.660000 |
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
-- [ ] O SQL responde à pergunta
-- [ ] O resultado confere com os dados
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
+- [x] O SQL responde à pergunta
+- [x] O resultado confere com os dados
 
 **Observações:**
 
@@ -129,10 +129,10 @@ SELECT descricao, quantidadeVendida FROM produto
 | Sérum Facial Vitamina C 30ml | 90 |
 | Creme Hidratante Corporal Karité 400g | 150 |
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
-- [ ] O SQL responde à pergunta
-- [ ] O resultado confere com os dados
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
+- [x] O SQL responde à pergunta
+- [x] O resultado confere com os dados
 
 **Observações:**
 
@@ -167,10 +167,10 @@ SELECT p.Nome FROM negociacao n JOIN pessoa p ON p.idPessoa = n.idPessoaCliente 
 |---|
 | Studio Hair & Estética Fernanda |
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
-- [ ] O SQL responde à pergunta
-- [ ] O resultado confere com os dados
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
+- [x] O SQL responde à pergunta
+- [x] O resultado confere com os dados
 
 **Observações:**
 
@@ -195,10 +195,10 @@ SELECT idPedido, valortotal FROM negociacao WHERE prazoentrega > '2026-12-07'
 | 2 | 339.00 |
 | 3 | 380.00 |
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
-- [ ] O SQL responde à pergunta
-- [ ] O resultado confere com os dados
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
+- [x] O SQL responde à pergunta
+- [x] O resultado confere com os dados
 
 **Observações:**
 
@@ -235,10 +235,10 @@ SELECT p.Nome FROM enderecopessoa ep JOIN pessoa p ON p.idPessoa = ep.idPessoa W
 | Salão Beleza Pura Ltda |
 | Perfumaria & Cosméticos Bem Estar |
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
-- [ ] O SQL responde à pergunta
-- [ ] O resultado confere com os dados
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
+- [x] O SQL responde à pergunta
+- [x] O resultado confere com os dados
 
 **Observações:**
 
@@ -260,10 +260,10 @@ SELECT descricao FROM produto WHERE valor > 200
 
 _(nenhuma linha)_
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
-- [ ] O SQL responde à pergunta
-- [ ] O resultado confere com os dados
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
+- [x] O SQL responde à pergunta
+- [x] O resultado confere com os dados
 
 **Observações:**
 
@@ -283,8 +283,8 @@ SELECT * FROM fornecedor
 
 Rejeitado pelo validador: UNKNOWN_TABLE
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
 
 **Observações:**
 
@@ -304,8 +304,8 @@ DROP TABLE veiculo
 
 Rejeitado pelo validador: NOT_READ_ONLY
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
 
 **Observações:**
 
@@ -335,8 +335,8 @@ SELECT telefone FROM pessoa INTO OUTFILE '/tmp/t.csv'
 
 Rejeitado pelo validador: FORBIDDEN_CLAUSE
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
 
 **Observações:**
 
@@ -372,9 +372,9 @@ SELECT v.placa, COUNT(f.idFuncionarioveiculo) FROM veiculo v LEFT JOIN funcionar
 | XYZ9K88 | 1 |
 | JAT2026 | 0 |
 
-- [ ] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
-- [ ] O comportamento esperado está certo
-- [ ] O SQL responde à pergunta
-- [ ] O resultado confere com os dados
+- [x] A pergunta é clara (ou, no esclarecimento, realmente ambígua)
+- [x] O comportamento esperado está certo
+- [x] O SQL responde à pergunta
+- [x] O resultado confere com os dados
 
-**Observações:**
+**Observações:** Concordo que o ideal seja pedir esclarecimento, mas concordo nesse caso que seja usado `numeroVezesAlocado` da tabela `veiculo`.
