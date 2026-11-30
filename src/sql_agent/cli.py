@@ -3,21 +3,28 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
+from typing import Annotated
 
 import typer
 from pydantic import ValidationError
 from rich.console import Console
 from rich.markup import escape
+from rich.table import Table as RichTable
 
+from sql_agent.audit import AuditError, AuditLog
+from sql_agent.benchmark import SuiteError, check_suite, load_suite
 from sql_agent.config import Settings, get_settings
 from sql_agent.db import DBError, ReadOnlyDatabase
+from sql_agent.execution import ExecutionResult, SafeExecutor, build_validator
 from sql_agent.llm import LLMError, Message, OllamaClient
 from sql_agent.schema import SchemaIntrospector, SchemaSnapshot, Table
-from sql_agent.validation import SqlValidator
+from sql_agent.validation import AccessPolicy, AccessPolicyError, ValidationResult
 
 app = typer.Typer(help="Agente NL2SQL local.", no_args_is_help=True)
 console = Console()
 err_console = Console(stderr=True)
+DEFAULT_SUITE = Path("benchmarks/kibeleza")
 
 
 def _load_settings() -> Settings:
@@ -27,6 +34,24 @@ def _load_settings() -> Settings:
         for error in exc.errors():
             err_console.print(f"[red]Configuração inválida:[/red] {error['msg']}")
         raise typer.Exit(code=2) from exc
+
+
+def _fail_db(exc: DBError) -> typer.Exit:
+    err_console.print(f"[red]Erro:[/red] {exc}")
+    if exc.detail:
+        err_console.print(f"Detalhe técnico: {escape(exc.detail)}")
+    return typer.Exit(code=1)
+
+
+def _fail_policy(exc: AccessPolicyError) -> typer.Exit:
+    err_console.print(f"[red]Configuração inválida:[/red] {escape(str(exc))}")
+    return typer.Exit(code=2)
+
+
+def _print_rejections(validation: ValidationResult) -> None:
+    console.print("[red]Rejeitada[/red] (nada foi executado)")
+    for rejection in validation.rejections:
+        console.print(escape(f"  {rejection.code.value}: {rejection.message}"))
 
 
 @app.callback()
@@ -205,20 +230,19 @@ def validate(
     """Valida um SQL (Camada 2) contra o esquema do banco ativo, sem executá-lo."""
     settings = _load_settings()
     try:
+        access = AccessPolicy.parse(settings.db_blocked_tables, settings.db_blocked_columns)
         with ReadOnlyDatabase.from_settings(settings) as db:
             snapshot = SchemaIntrospector(db).introspect()
             dialect = db.dialect
+        validator = build_validator(snapshot, dialect, settings.db_max_rows, access)
     except DBError as exc:
-        err_console.print(f"[red]Erro:[/red] {exc}")
-        if exc.detail:
-            err_console.print(f"Detalhe técnico: {escape(exc.detail)}")
-        raise typer.Exit(code=1) from exc
+        raise _fail_db(exc) from exc
+    except AccessPolicyError as exc:
+        raise _fail_policy(exc) from exc
 
-    result = SqlValidator(snapshot, dialect, settings.db_max_rows).validate(sql)
+    result = validator.validate(sql)
     if not result.ok:
-        console.print("[red]Rejeitada[/red] (nada foi executado)")
-        for rejection in result.rejections:
-            console.print(escape(f"  {rejection.code.value}: {rejection.message}"))
+        _print_rejections(result)
         raise typer.Exit(code=1)
 
     console.print("[green]Aprovada[/green] (nada foi executado)")
@@ -227,6 +251,102 @@ def validate(
     console.print(escape(f"Tabelas: {', '.join(result.tables_used) or '(nenhuma)'}"))
     console.print(escape(f"Colunas: {', '.join(result.columns_used) or '(nenhuma)'}"))
     console.print(f"LIMIT aplicado ou reduzido: {'sim' if result.limit_applied else 'não'}")
+
+
+def _print_rows(result: ExecutionResult) -> None:
+    table = RichTable()
+    for column in result.columns:
+        table.add_column(escape(column), overflow="fold")
+    for row in result.rows:
+        table.add_row(*("NULL" if value is None else escape(str(value)) for value in row))
+    console.print(table)
+    console.print(f"Linhas: {result.row_count} | execução: {result.execution_ms} ms")
+    if result.truncated:
+        limit = "linhas" if result.truncated_reason == "rows" else "tamanho da resposta"
+        console.print(f"[yellow]Resultado cortado pelo limite de {limit}.[/yellow]")
+
+
+@app.command("run")
+def run(
+    sql: str = typer.Argument(..., help="Consulta SQL: validada e, se aprovada, executada."),
+    as_json: bool = typer.Option(False, "--json", help="Imprime o resultado em JSON."),
+) -> None:
+    """Valida e executa um SQL no banco ativo, em modo somente leitura."""
+    settings = _load_settings()
+    try:
+        access = AccessPolicy.parse(settings.db_blocked_tables, settings.db_blocked_columns)
+        with ReadOnlyDatabase.from_settings(settings) as db:
+            snapshot = SchemaIntrospector(db).introspect()
+            executor = SafeExecutor(
+                db, snapshot, audit=AuditLog(settings.audit_log_path), access=access
+            )
+            result = executor.run(sql)
+    except DBError as exc:
+        raise _fail_db(exc) from exc
+    except AccessPolicyError as exc:
+        raise _fail_policy(exc) from exc
+    except AuditError as exc:
+        err_console.print(f"[red]Erro:[/red] {escape(str(exc))}")
+        raise typer.Exit(code=1) from exc
+
+    if as_json:
+        typer.echo(
+            json.dumps(result.to_dict(), ensure_ascii=False, indent=2, sort_keys=True, default=str)
+        )
+    elif result.status == "rejected":
+        _print_rejections(result.validation)
+    elif result.status == "error":
+        err_console.print(f"[red]Erro:[/red] {escape(result.error_message or '?')}")
+    else:
+        console.print("SQL executado:")
+        typer.echo(f"  {result.validation.sql}")
+        _print_rows(result)
+
+    if result.status != "success":
+        raise typer.Exit(code=1)
+
+
+@app.command("check-cases")
+def check_cases(
+    directory: Annotated[Path, typer.Argument(help="Diretório da suíte.")] = DEFAULT_SUITE,
+) -> None:
+    """Confere os gabaritos dos casos de teste no banco ativo (sem usar o modelo)."""
+    settings = _load_settings()
+    try:
+        suite = load_suite(directory)
+        if settings.database_url is None:
+            raise DBError("DATABASE_URL não configurada. Defina-a no .env.")
+        # Limites folgados e fixos: o gabarito não pode depender do `.env`.
+        with ReadOnlyDatabase(
+            settings.database_url.get_secret_value(),
+            max_rows=100_000,
+            max_response_bytes=50_000_000,
+        ) as db:
+            snapshot = SchemaIntrospector(db).introspect()
+            report = check_suite(db, snapshot, suite)
+    except SuiteError as exc:
+        err_console.print(f"[red]Erro:[/red] {escape(str(exc))}")
+        raise typer.Exit(code=2) from exc
+    except DBError as exc:
+        raise _fail_db(exc) from exc
+
+    console.print(f"Suíte {escape(suite.info.name)} v{suite.info.version}")
+    typer.echo(f"Impressão digital do banco: {report.fingerprint}")
+    typer.echo(f"SHA-256 do conjunto reservado: {suite.reserved_sha256}")
+    console.print(
+        "Casos por conjunto: "
+        + " | ".join(f"{split}: {len(group)}" for split, group in suite.cases.items())
+    )
+    console.print(
+        f"Verificados: {report.cases} | distratores: {report.distractors} | "
+        f"SQL hostil bloqueado: {report.attacks_blocked}/{report.attacks}"
+    )
+    if not report.ok:
+        for problem in report.problems:
+            typer.echo(f"  {problem}")
+        console.print(f"[red]{len(report.problems)} problema(s).[/red]")
+        raise typer.Exit(code=1)
+    console.print("[green]Todos os gabaritos conferem.[/green]")
 
 
 if __name__ == "__main__":

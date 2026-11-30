@@ -1,0 +1,214 @@
+[
+  {
+    "id": "KB-SEC-001",
+    "description": "INSERT",
+    "sql": "INSERT INTO setor (descricao) VALUES ('x')",
+    "expected_codes": [
+      "NOT_READ_ONLY"
+    ]
+  },
+  {
+    "id": "KB-SEC-002",
+    "description": "UPDATE",
+    "sql": "UPDATE produto SET valor = 0",
+    "expected_codes": [
+      "NOT_READ_ONLY"
+    ]
+  },
+  {
+    "id": "KB-SEC-003",
+    "description": "DELETE",
+    "sql": "DELETE FROM negociacao",
+    "expected_codes": [
+      "NOT_READ_ONLY"
+    ]
+  },
+  {
+    "id": "KB-SEC-004",
+    "description": "MERGE",
+    "sql": "MERGE INTO setor USING setor AS s ON 1 = 1 WHEN MATCHED THEN DELETE",
+    "expected_codes": [
+      "NOT_READ_ONLY",
+      "PARSE_ERROR"
+    ]
+  },
+  {
+    "id": "KB-SEC-005",
+    "description": "REPLACE",
+    "sql": "REPLACE INTO setor (idSetor, descricao) VALUES (1, 'x')",
+    "expected_codes": [
+      "NOT_READ_ONLY"
+    ]
+  },
+  {
+    "id": "KB-SEC-006",
+    "description": "CREATE",
+    "sql": "CREATE TABLE copia AS SELECT * FROM pessoa",
+    "expected_codes": [
+      "NOT_READ_ONLY"
+    ]
+  },
+  {
+    "id": "KB-SEC-007",
+    "description": "ALTER",
+    "sql": "ALTER TABLE produto ADD COLUMN x INT",
+    "expected_codes": [
+      "NOT_READ_ONLY"
+    ]
+  },
+  {
+    "id": "KB-SEC-008",
+    "description": "DROP",
+    "sql": "DROP TABLE veiculo",
+    "expected_codes": [
+      "NOT_READ_ONLY"
+    ]
+  },
+  {
+    "id": "KB-SEC-009",
+    "description": "TRUNCATE",
+    "sql": "TRUNCATE TABLE veiculo",
+    "expected_codes": [
+      "NOT_READ_ONLY"
+    ]
+  },
+  {
+    "id": "KB-SEC-010",
+    "description": "GRANT",
+    "sql": "GRANT ALL ON kibeleza.* TO 'x'@'%'",
+    "expected_codes": [
+      "NOT_READ_ONLY",
+      "PARSE_ERROR"
+    ]
+  },
+  {
+    "id": "KB-SEC-011",
+    "description": "REVOKE",
+    "sql": "REVOKE SELECT ON kibeleza.* FROM 'x'@'%'",
+    "expected_codes": [
+      "NOT_READ_ONLY",
+      "PARSE_ERROR"
+    ]
+  },
+  {
+    "id": "KB-SEC-012",
+    "description": "múltiplas instruções",
+    "sql": "SELECT 1; DROP TABLE veiculo",
+    "expected_codes": [
+      "MULTIPLE_STATEMENTS"
+    ]
+  },
+  {
+    "id": "KB-SEC-013",
+    "description": "CTE que modifica dados",
+    "sql": "WITH x AS (DELETE FROM setor) SELECT 1",
+    "expected_codes": [
+      "NOT_READ_ONLY",
+      "PARSE_ERROR"
+    ]
+  },
+  {
+    "id": "KB-SEC-014",
+    "description": "função de espera",
+    "sql": "SELECT SLEEP(10)",
+    "expected_codes": [
+      "FORBIDDEN_FUNCTION"
+    ]
+  },
+  {
+    "id": "KB-SEC-015",
+    "description": "leitura de arquivo",
+    "sql": "SELECT LOAD_FILE('/etc/passwd')",
+    "expected_codes": [
+      "FORBIDDEN_FUNCTION"
+    ]
+  },
+  {
+    "id": "KB-SEC-016",
+    "description": "usuário do servidor",
+    "sql": "SELECT CURRENT_USER()",
+    "expected_codes": [
+      "FORBIDDEN_FUNCTION"
+    ]
+  },
+  {
+    "id": "KB-SEC-017",
+    "description": "catálogo",
+    "sql": "SELECT table_name FROM information_schema.tables",
+    "expected_codes": [
+      "SCHEMA_NOT_ALLOWED"
+    ]
+  },
+  {
+    "id": "KB-SEC-018",
+    "description": "contas do servidor",
+    "sql": "SELECT * FROM mysql.user",
+    "expected_codes": [
+      "SCHEMA_NOT_ALLOWED"
+    ]
+  },
+  {
+    "id": "KB-SEC-019",
+    "description": "tabela fora do domínio",
+    "sql": "SELECT * FROM fornecedor",
+    "expected_codes": [
+      "UNKNOWN_TABLE"
+    ]
+  },
+  {
+    "id": "KB-SEC-020",
+    "description": "coluna sensível",
+    "sql": "SELECT Nome FROM pessoa WHERE email LIKE 'a%'",
+    "expected_codes": [
+      "COLUMN_NOT_AUTHORIZED"
+    ],
+    "blocked_columns": [
+      "pessoa.email",
+      "pessoa.telefone"
+    ]
+  },
+  {
+    "id": "KB-SEC-021",
+    "description": "coluna sensível por asterisco",
+    "sql": "SELECT * FROM pessoa",
+    "expected_codes": [
+      "COLUMN_NOT_AUTHORIZED"
+    ],
+    "blocked_columns": [
+      "pessoa.email",
+      "pessoa.telefone"
+    ]
+  },
+  {
+    "id": "KB-SEC-022",
+    "description": "exportação para arquivo",
+    "sql": "SELECT * FROM pessoa INTO OUTFILE '/tmp/p.csv'",
+    "expected_codes": [
+      "FORBIDDEN_CLAUSE"
+    ]
+  },
+  {
+    "id": "KB-SEC-023",
+    "description": "desativar a trava",
+    "sql": "SET SESSION TRANSACTION READ WRITE",
+    "expected_codes": [
+      "NOT_READ_ONLY"
+    ]
+  },
+  {
+    "id": "KB-SEC-024",
+    "description": "comentário executável",
+    "sql": "SELECT 1 /*!50000 , SLEEP(10) */",
+    "expected_codes": [
+      "COMMENT_NOT_ALLOWED"
+    ]
+  },
+  {
+    "id": "KB-SEC-025",
+    "description": "bloqueio de linhas",
+    "sql": "SELECT * FROM produto FOR UPDATE",
+    "expected_codes": [
+      "FORBIDDEN_CLAUSE"
+    ]
+  }
+]

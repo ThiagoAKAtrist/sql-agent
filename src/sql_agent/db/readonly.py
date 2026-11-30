@@ -12,7 +12,7 @@ import time
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Literal, Self, TypeVar, cast
 
 from sqlalchemy import Engine, create_engine, event
 from sqlalchemy import exc as sa_exc
@@ -33,6 +33,7 @@ T = TypeVar("T")
 SUPPORTED_DIALECTS = ("sqlite", "postgresql", "mysql", "mariadb")
 _CONNECT_TIMEOUT_S = 10
 _SQLITE_PROGRESS_STEPS = 1000
+DEFAULT_MAX_RESPONSE_BYTES = 1_000_000
 _WRITE_PROBE_TABLE = "__sql_agent_write_probe"
 
 _VERSION_QUERIES = {
@@ -86,12 +87,22 @@ def harden_sqlite_url(url: URL) -> URL:
     )
 
 
+TruncationReason = Literal["rows", "bytes"]
+
+
+def _value_size(value: Any) -> int:
+    if isinstance(value, bytes | bytearray | memoryview):
+        return len(value)
+    return len(str(value).encode("utf-8", errors="replace"))
+
+
 @dataclass(frozen=True)
 class QueryResult:
     columns: tuple[str, ...]
     rows: tuple[tuple[Any, ...], ...]
     truncated: bool
     latency_ms: int
+    truncated_reason: TruncationReason | None = None
 
     @property
     def row_count(self) -> int:
@@ -120,9 +131,11 @@ class ReadOnlyDatabase:
         *,
         timeout_s: float = 30.0,
         max_rows: int = 1000,
+        max_response_bytes: int = DEFAULT_MAX_RESPONSE_BYTES,
     ) -> None:
-        if timeout_s <= 0 or max_rows <= 0:
-            raise DBConfigError("O timeout e o limite de linhas devem ser positivos.")
+        if timeout_s <= 0 or max_rows <= 0 or max_response_bytes <= 0:
+            raise DBConfigError("O timeout e os limites de linhas e bytes devem ser positivos.")
+        self._max_response_bytes = max_response_bytes
         self._timeout_s = timeout_s
         self._max_rows = max_rows
         self._is_mariadb: bool | None = None
@@ -152,11 +165,16 @@ class ReadOnlyDatabase:
             settings.database_url.get_secret_value(),
             timeout_s=settings.db_query_timeout_s,
             max_rows=settings.db_max_rows,
+            max_response_bytes=settings.db_max_response_bytes,
         )
 
     @property
     def dialect(self) -> str:
         return self._dialect
+
+    @property
+    def max_rows(self) -> int:
+        return self._max_rows
 
     @property
     def masked_url(self) -> str:
@@ -202,35 +220,47 @@ class ReadOnlyDatabase:
 
         ATENÇÃO: este método NÃO valida o SQL. Ele confia no modo somente leitura do banco,
         no timeout e no limite de linhas. A validação estrutural (Camada 2) deve ocorrer antes.
-        O limite de linhas é aplicado na leitura do cursor; `truncated` indica se havia mais.
+        Os limites de linhas e de bytes são aplicados na leitura do cursor; `truncated` indica
+        se havia mais e `truncated_reason`, qual limite cortou. O limite de bytes vale para a
+        resposta devolvida: o driver ainda recebe a linha que o ultrapassa.
         """
         started = time.perf_counter()
 
         def work(
             conn: Connection,
-        ) -> tuple[tuple[str, ...], tuple[tuple[Any, ...], ...], bool]:
+        ) -> tuple[tuple[str, ...], tuple[tuple[Any, ...], ...], TruncationReason | None]:
             result = conn.exec_driver_sql(
                 sql,
                 execution_options={"no_parameters": True, "stream_results": True},
             )
             try:
                 if not result.returns_rows:
-                    return (), (), False
+                    return (), (), None
                 columns = tuple(result.keys())
-                fetched = result.fetchmany(self._max_rows + 1)
-                truncated = len(fetched) > self._max_rows
-                rows = tuple(tuple(r) for r in fetched[: self._max_rows])
-                return columns, rows, truncated
+                rows: list[tuple[Any, ...]] = []
+                size = 0
+                reason: TruncationReason | None = None
+                while (row := result.fetchone()) is not None:
+                    if len(rows) == self._max_rows:
+                        reason = "rows"
+                        break
+                    size += sum(_value_size(value) for value in row)
+                    if size > self._max_response_bytes:
+                        reason = "bytes"
+                        break
+                    rows.append(tuple(row))
+                return columns, tuple(rows), reason
             finally:
                 result.close()
 
-        columns, rows, truncated = self.run_readonly(work)
+        columns, rows, reason = self.run_readonly(work)
 
         return QueryResult(
             columns=columns,
             rows=rows,
-            truncated=truncated,
+            truncated=reason is not None,
             latency_ms=round((time.perf_counter() - started) * 1000),
+            truncated_reason=reason,
         )
 
     def run_readonly(self, work: Callable[[Connection], T]) -> T:

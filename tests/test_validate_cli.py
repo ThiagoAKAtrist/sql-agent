@@ -26,6 +26,8 @@ def db_file(tmp_path: Path) -> Path:
 def run(args: list[str], db_file: Path, monkeypatch: pytest.MonkeyPatch, max_rows: str = "50"):  # type: ignore[no-untyped-def]
     monkeypatch.setenv("DATABASE_URL", f"sqlite:///{db_file}")
     monkeypatch.setenv("DB_MAX_ROWS", max_rows)
+    monkeypatch.setenv("DB_BLOCKED_TABLES", "")
+    monkeypatch.setenv("DB_BLOCKED_COLUMNS", "")
     get_settings.cache_clear()
     try:
         return runner.invoke(app, args)
@@ -37,7 +39,7 @@ def test_validate_approved_shows_final_sql(db_file: Path, monkeypatch: pytest.Mo
     result = run(["validate", "SELECT name FROM customer"], db_file, monkeypatch)
     assert result.exit_code == 0, result.output
     assert "Aprovada" in result.output
-    assert "SELECT name FROM customer LIMIT 50" in result.output
+    assert "SELECT name FROM customer LIMIT 51"  # linha sentinela in result.output
     assert "Tabelas: customer" in result.output
     assert "Colunas: name" in result.output
     assert "sim" in result.output

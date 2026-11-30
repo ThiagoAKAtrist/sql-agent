@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ipaddress
 from functools import lru_cache
+from pathlib import Path
 from typing import Literal
 from urllib.parse import urlparse
 
@@ -48,6 +49,11 @@ class Settings(BaseSettings):
     database_url: SecretStr | None = None
     db_query_timeout_s: float = Field(default=30.0, gt=0)
     db_max_rows: int = Field(default=1000, gt=0)
+    db_max_response_bytes: int = Field(default=1_000_000, gt=0)
+    # Listas separadas por vírgula (ver `validation/access.py`).
+    db_blocked_tables: str = ""
+    db_blocked_columns: str = ""
+    audit_log_path: Path = Path("logs/audit.jsonl")
 
     local_only: bool = True
 

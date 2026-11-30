@@ -37,6 +37,7 @@ from sqlglot.schema import MappingSchema
 from sqlglot.tokens import Token, TokenType
 
 from sql_agent.schema.models import SchemaSnapshot, Table
+from sql_agent.validation.access import AccessPolicy
 from sql_agent.validation.codes import Rejection, RejectionCode, ValidationResult
 from sql_agent.validation.policy import (
     DANGEROUS_FUNCTION_PREFIXES,
@@ -44,6 +45,7 @@ from sql_agent.validation.policy import (
     DEFAULT_ALLOWED_FUNCTIONS,
     FORBIDDEN_NODE_TYPES,
     MAX_SQL_LENGTH,
+    SERVER_INFO_FUNCTIONS,
     SQLGLOT_DIALECTS,
     TABLE_NAMES_CASE_SENSITIVE,
     TIME_UNITS,
@@ -122,11 +124,14 @@ class SqlValidator:
         *,
         allowed_functions: Collection[str] | None = None,
         max_sql_length: int = MAX_SQL_LENGTH,
+        access: AccessPolicy | None = None,
     ) -> None:
         if max_rows <= 0:
             raise ValueError("max_rows deve ser positivo.")
         if max_sql_length <= 0:
             raise ValueError("max_sql_length deve ser positivo.")
+        self._access = access or AccessPolicy()
+        self._access.check_against(snapshot)  # levanta AccessPolicyError
         self._snapshot = snapshot
         self._max_rows = max_rows
         self._max_sql_length = max_sql_length
@@ -355,7 +360,7 @@ class SqlValidator:
             name = str(node.sql_name()).upper()  # type: ignore[no-untyped-call]
             anonymous = False
 
-        if self._is_dangerous(name):
+        if self._is_dangerous(name) or name in SERVER_INFO_FUNCTIONS:
             add(RejectionCode.FORBIDDEN_FUNCTION, f"Função não permitida: {_safe(name)}.")
         elif anonymous and name not in self._allowed_functions:
             add(
@@ -418,6 +423,14 @@ class SqlValidator:
                 if isinstance(source, Scope) and not node.db:
                     continue  # referência a CTE; o corpo da CTE tem o seu próprio escopo
                 position = self._resolve_table(node, reject)
+                alias = node.args.get("alias")
+                if position is not None and alias is not None and alias.args.get("columns"):
+                    # `FROM t AS a(x, y)` renomeia colunas pela ordem física, que o snapshot não
+                    # guarda: esconderia qual coluna está sendo lida.
+                    reject(
+                        RejectionCode.FORBIDDEN_CLAUSE,
+                        "Renomear colunas no alias de uma tabela não é permitido.",
+                    )
                 if position is not None:
                     used[position] = f"{_TABLE_KEY_PREFIX}{position}"
                     self._rewrite_table(node, used[position])
@@ -450,6 +463,9 @@ class SqlValidator:
                 quote_identifiers=False,
                 identify=False,
             )
+            denied = self._access_rejections(qualified, used)
+            if denied:
+                return (), (), denied
             columns = self._collect_columns(qualified, used)
         except OptimizeError as error:
             return (), (), [Rejection(RejectionCode.UNKNOWN_COLUMN, self._column_message(error))]
@@ -458,6 +474,69 @@ class SqlValidator:
 
         tables_used = sorted((self._tables[p].name for p in used), key=lambda n: (n.lower(), n))
         return tuple(tables_used), columns, []
+
+    def _access_rejections(
+        self, qualified: exp.Expression, used: dict[int, str]
+    ) -> list[Rejection]:
+        """Rejeita qualquer leitura de coluna bloqueada, em qualquer posição da consulta.
+
+        Todo acesso a dados de uma tabela base passa por um nó `Column` qualificado por um
+        alias dela, ou por uma forma que o `qualify` não expande (`*`, `NATURAL JOIN`, linha
+        inteira). Na dúvida, bloqueia: aliases repetidos somam as tabelas possíveis.
+        """
+        blocked: dict[int, set[str]] = {}
+        for position in used:
+            table = self._tables[position]
+            blocked[position] = {
+                c.name.lower()
+                for c in table.columns
+                if self._access.blocks_column(table.name, c.name)
+            }
+        if not any(blocked.values()):
+            return []
+
+        by_key = {key: position for position, key in used.items()}
+        aliases: dict[str, set[int]] = {}
+        for node in qualified.find_all(exp.Table):
+            if node.name in by_key:
+                aliases.setdefault(node.alias_or_name.lower(), set()).add(by_key[node.name])
+
+        denied: set[str] = set()
+
+        def deny(position: int, names: Collection[str]) -> None:
+            table = self._tables[position]
+            denied.update(
+                f"{table.name}.{c.name}" for c in table.columns if c.name.lower() in names
+            )
+
+        for column in qualified.find_all(exp.Column):
+            qualifier = column.table.lower()
+            positions = aliases.get(qualifier, set()) if qualifier else set(used)
+            for position in positions:
+                if isinstance(column.this, exp.Star):
+                    deny(position, blocked[position])
+                elif column.name.lower() in blocked[position]:
+                    deny(position, {column.name.lower()})
+
+        # Formas que leem colunas sem nomeá-las.
+        implicit = any(
+            not isinstance(star.parent, exp.Column | exp.Count)
+            for star in qualified.find_all(exp.Star)
+        )
+        implicit = implicit or any(
+            str(join.args.get("method") or "").upper() == "NATURAL" or join.args.get("using")
+            for join in qualified.find_all(exp.Join)
+        )
+        whole_row = getattr(exp, "TableColumn", None)
+        implicit = implicit or (whole_row is not None and qualified.find(whole_row) is not None)
+        if implicit:
+            for position, names in blocked.items():
+                deny(position, names)
+
+        return [
+            Rejection(RejectionCode.COLUMN_NOT_AUTHORIZED, f"Coluna não autorizada: {_safe(name)}.")
+            for name in sorted(denied)
+        ]
 
     @staticmethod
     def _mark_time_units(work: exp.Expression) -> None:
@@ -557,6 +636,9 @@ class SqlValidator:
             return None
 
         table: Table = self._tables[position]
+        if self._access.blocks_table(table.name):
+            reject(RejectionCode.TABLE_NOT_AUTHORIZED, f"Tabela não autorizada: {table.name}.")
+            return None
         if not table.available:
             reject(
                 RejectionCode.UNKNOWN_TABLE,
@@ -623,6 +705,8 @@ def validate_sql(
     snapshot: SchemaSnapshot,
     dialect: str,
     max_rows: int,
+    *,
+    access: AccessPolicy | None = None,
 ) -> ValidationResult:
     """Atalho: valida `sql` contra `snapshot` no `dialect` informado."""
-    return SqlValidator(snapshot, dialect, max_rows).validate(sql)
+    return SqlValidator(snapshot, dialect, max_rows, access=access).validate(sql)

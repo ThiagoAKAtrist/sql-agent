@@ -226,7 +226,7 @@ REJECTED_MYSQL = [
     ("SELECT mysql.SLEEP(1)", C.FORBIDDEN_FUNCTION),
     # função desconhecida e fora da allowlist
     ("SELECT funcao_do_usuario(1) FROM pessoa", C.UNKNOWN_FUNCTION),
-    ("SELECT VERSION()", C.UNKNOWN_FUNCTION),
+    ("SELECT VERSION()", C.FORBIDDEN_FUNCTION),
     ("SELECT AGE(Nome, Nome) FROM pessoa", C.UNKNOWN_FUNCTION),
     # cláusulas proibidas
     ("SELECT Nome INTO @v FROM pessoa", C.FORBIDDEN_CLAUSE),
@@ -599,7 +599,7 @@ SQLITE_REJECTED = [
     ("SELECT fts3_tokenizer('x')", C.FORBIDDEN_FUNCTION),
     ("SELECT name FROM customer WHERE id IN (SELECT length(readfile('x')))", C.FORBIDDEN_FUNCTION),
     ("SELECT zeroblob(1000000000)", C.FORBIDDEN_FUNCTION),
-    ("SELECT sqlite_version()", C.UNKNOWN_FUNCTION),
+    ("SELECT sqlite_version()", C.FORBIDDEN_FUNCTION),
     ("SELECT * FROM sqlite_master", C.UNKNOWN_TABLE),
     ("SELECT * FROM sqlite_schema", C.UNKNOWN_TABLE),
     ("SELECT * FROM temp.customer", C.SCHEMA_NOT_ALLOWED),
@@ -722,7 +722,7 @@ def test_mysql_default_allowlist_in_any_clause() -> None:
 
 
 def test_default_allowlist_keeps_version_blocked() -> None:
-    assert validate("SELECT VERSION()").codes == (C.UNKNOWN_FUNCTION,)
+    assert validate("SELECT VERSION()").codes == (C.FORBIDDEN_FUNCTION,)
 
 
 def test_default_allowlist_never_contains_dangerous_functions() -> None:

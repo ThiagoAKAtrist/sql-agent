@@ -2,7 +2,7 @@
 
 Protótipo acadêmico de agente NL2SQL local.
 
-Estado atual: conexão com o LLM local (Ollama + Qwen), conexão somente leitura com o banco, introspecção de metadados e validador estrutural de SQL. Ainda não há geração de SQL, e o validador ainda não está integrado à execução.
+Estado atual: conexão com o LLM local (Ollama + Qwen), conexão somente leitura com o banco, introspecção de metadados, validador estrutural de SQL e execução segura de SQL escrito à mão. Ainda não há geração de SQL pelo modelo.
 
 ```text
 src/sql_agent/
@@ -14,7 +14,10 @@ src/sql_agent/
   db/errors.py         # erros separados: timeout, sintaxe, autorização, indisponibilidade
   schema/models.py     # SchemaSnapshot, Table, Column, ForeignKey (imutáveis)
   schema/introspect.py # SchemaIntrospector: lê tabelas, vistas, colunas, PK, FK e comentários
-  validation/          # SqlValidator (Camada 2): códigos, política de funções e validação
+  validation/          # SqlValidator (Camada 2): códigos, política de funções, conjunto autorizado
+  execution.py         # SafeExecutor: valida, registra e só então executa
+  audit.py             # log de auditoria em JSON Lines
+  benchmark/           # formato dos casos de avaliação e verificação dos gabaritos
   cli.py               # comando `sql-agent`
 ```
 
@@ -87,13 +90,44 @@ não estão no snapshot, e `LIMIT` inválido. Injeta ou reduz o `LIMIT` externo 
   PostgreSQL, nomes sem aspas viram minúsculas. No SQLite nada diferencia.
 - O SQL final é regerado pelo sqlglot no dialeto ativo e reanalisado antes de ser aprovado.
 
-Limitações conhecidas desta etapa:
+## Execução segura
 
-- A Camada 2 está implementada, mas **ainda não está integrada** à execução: `ReadOnlyDatabase.execute_readonly` continua não validando o SQL.
-- Funções que o sqlglot não conhece e que não estão na allowlist do dialeto (como `VERSION`, de propósito) são bloqueadas. No PostgreSQL e no SQLite isso inclui `NOW`/`SYSDATE` e afins, até esses dialetos serem revisados.
+```bash
+uv run sql-agent run "SELECT descricao, valor FROM produto"
+uv run sql-agent run --json "SELECT COUNT(*) FROM pessoa"
+```
+
+`run` é o único caminho para SQL de usuário ou de modelo: introspecta, valida (Camada 2), grava a
+auditoria e só então executa o SQL final na conexão somente leitura (Camada 3). `validate` aplica
+as mesmas regras sem executar.
+
+- **Conjunto autorizado:** `DB_BLOCKED_TABLES` e `DB_BLOCKED_COLUMNS` (`tabela.coluna` ou
+  `*.coluna`). Nada é bloqueado por padrão. Uma coluna bloqueada é rejeitada em qualquer posição,
+  inclusive via `SELECT *`. Uma entrada que não existe no banco interrompe o comando.
+- **Limites:** `DB_MAX_ROWS` e `DB_MAX_RESPONSE_BYTES`. O SQL final usa `LIMIT DB_MAX_ROWS + 1`;
+  a linha extra só serve para marcar `truncated` e é descartada.
+- **Auditoria:** `AUDIT_LOG_PATH` recebe o SQL original, o SQL final, os códigos, as tabelas e
+  colunas e os tempos, nunca os resultados. Se não der para gravar, nada é executado. Literais
+  escritos no SQL ficam no arquivo. Os campos de modelo e quantização serão preenchidos quando
+  houver geração de SQL.
+
+## Casos de avaliação
+
+Base congelada, casos rotulados e SQL hostil ficam em [`benchmarks/`](benchmarks/README.md).
+
+```bash
+uv run sql-agent check-cases   # confere os gabaritos no banco ativo, sem usar o modelo
+```
+
+## Limitações conhecidas
+
+- `ReadOnlyDatabase.execute_readonly` não valida o SQL: é a peça interna usada por `SafeExecutor`.
+- Uma vista que exponha uma coluna bloqueada com outro nome precisa ser bloqueada também.
+- O limite de bytes vale para a resposta devolvida; o driver ainda recebe a linha que o ultrapassa.
+- Funções que revelam usuário, banco ou servidor (`CURRENT_USER`, `DATABASE`, `VERSION`...) são proibidas.
+- Funções que o sqlglot não conhece e que não estão na allowlist do dialeto são bloqueadas. No PostgreSQL e no SQLite isso inclui `NOW`/`SYSDATE` e afins, até esses dialetos serem revisados.
 - `SELECT ... FROM DUAL` e funções de tabela (`generate_series`, `JSON_TABLE`) são rejeitados.
 - A proteção completa exige também uma conta de banco com apenas `SELECT`, criada por você no SGBD.
-- O limite de linhas é aplicado na leitura do cursor, sem reescrever o SQL. A injeção de `LIMIT` virá com o validador.
 - Os testes de PostgreSQL e MySQL cobrem apenas a configuração de sessão e a classificação de erros, sem servidor real.
 
 ## Requisitos no WSL/Fedora

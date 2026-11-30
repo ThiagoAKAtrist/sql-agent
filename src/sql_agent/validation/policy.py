@@ -30,7 +30,7 @@ DEFAULT_ALLOWED_FUNCTIONS: dict[str, frozenset[str]] = {
     # Revisadas para o MariaDB/MySQL (alvo atual). Todas são de leitura e sem efeito colateral.
     # NOW, SYSDATE e CURTIME dependem do relógio: execuções repetidas podem diferir por isso,
     # o que deve ser considerado na análise de estabilidade (seção 9 do roteiro).
-    # VERSION fica de fora de propósito: revela a versão do servidor.
+    # Funções que revelam o servidor (como VERSION) estão em SERVER_INFO_FUNCTIONS.
     "mysql": frozenset(
         {
             "NOW",
@@ -119,6 +119,32 @@ TIME_UNITS: frozenset[str] = frozenset(
         "MONTH",
         "QUARTER",
         "YEAR",
+    }
+)
+
+# Funções que revelam usuário, banco ou servidor. Proibidas em todos os dialetos, mesmo quando o
+# sqlglot as conhece; a allowlist não as libera.
+SERVER_INFO_FUNCTIONS: frozenset[str] = frozenset(
+    {
+        "VERSION",
+        "SQLITE_VERSION",
+        "SQLITE_SOURCE_ID",
+        "USER",
+        "CURRENT_USER",
+        "SESSION_USER",
+        "SYSTEM_USER",
+        "CURRENT_ROLE",
+        "DATABASE",
+        "CURRENT_DATABASE",
+        "SCHEMA",
+        "CURRENT_SCHEMA",
+        "CURRENT_CATALOG",
+        "CONNECTION_ID",
+        "CURRENT_SETTING",
+        "INET_SERVER_ADDR",
+        "INET_SERVER_PORT",
+        "INET_CLIENT_ADDR",
+        "PG_BACKEND_PID",
     }
 )
 
