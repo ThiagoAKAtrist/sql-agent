@@ -99,6 +99,28 @@ class OllamaClient:
             parameter_size=details.parameter_size if details else None,
         )
 
+    def runtime_info(self) -> dict[str, Any]:
+        """Servidor, identificação do modelo e memória que ele ocupa, para o benchmark."""
+        model = self._settings.ollama_model
+        try:
+            reply = httpx.get(f"{self._settings.ollama_host.rstrip('/')}/api/version", timeout=10)
+            version = reply.raise_for_status().json().get("version")
+            installed = self._client.list().models
+            running = self._client.ps().models
+        except Exception as exc:
+            raise self._translate(exc) from exc
+        found = next((m for m in installed if m.model and _same_model(model, m.model)), None)
+        loaded = next((m for m in running if m.model and _same_model(model, m.model)), None)
+        details = found.details if found else None
+        return {
+            "server_version": version,
+            "model": model,
+            "digest": found.digest if found else None,
+            "quantization": details.quantization_level if details else None,
+            "model_bytes": int(loaded.size) if loaded and loaded.size else None,
+            "vram_bytes": int(loaded.size_vram) if loaded and loaded.size_vram else None,
+        }
+
     def _translate(self, exc: Exception) -> LLMError:
         host = self._settings.ollama_host
         if isinstance(exc, ollama.ResponseError):

@@ -2,7 +2,7 @@
 
 Protótipo acadêmico de agente NL2SQL local.
 
-Estado atual: conexão com o LLM local (Ollama + Qwen), conexão somente leitura com o banco, introspecção de metadados, validador estrutural de SQL, execução segura e um NL2SQL mínimo (comando `ask`). Ainda não há seleção de esquema, dicionário semântico nem benchmark.
+Estado atual: conexão com o LLM local (Ollama + Qwen), conexão somente leitura com o banco, introspecção de metadados, validador estrutural de SQL, execução segura e um NL2SQL mínimo (comando `ask`). Há também um benchmark sobre casos rotulados. Ainda não há seleção de esquema nem dicionário semântico.
 
 ```text
 src/sql_agent/
@@ -18,7 +18,7 @@ src/sql_agent/
   nl2sql/              # prompt versionado, resposta do modelo e fluxo da pergunta
   execution.py         # SafeExecutor: valida, registra e só então executa
   audit.py             # log de auditoria em JSON Lines
-  benchmark/           # formato dos casos de avaliação e verificação dos gabaritos
+  benchmark/           # casos de avaliação, verificação dos gabaritos, métricas e relatório
   cli.py               # comando `sql-agent`
 ```
 
@@ -157,6 +157,7 @@ Base congelada, casos rotulados e SQL hostil ficam em [`benchmarks/`](benchmarks
 
 ```bash
 uv run sql-agent check-cases   # confere os gabaritos no banco ativo, sem usar o modelo
+uv run sql-agent benchmark     # mede o agente (dev e validação)
 ```
 
 ## Limitações conhecidas

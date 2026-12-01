@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import datetime as dt
 import json
 from pathlib import Path
 from typing import Annotated
@@ -14,6 +15,12 @@ from rich.table import Table as RichTable
 
 from sql_agent.audit import AuditError, AuditLog
 from sql_agent.benchmark import SuiteError, check_suite, load_suite
+from sql_agent.benchmark.runner import (
+    BENCHMARK_SPLITS,
+    AgentSettings,
+    local_environment,
+    run_benchmark,
+)
 from sql_agent.config import Settings, get_settings
 from sql_agent.db import DBError, ReadOnlyDatabase
 from sql_agent.execution import ExecutionResult, SafeExecutor, build_validator
@@ -477,6 +484,93 @@ def check_cases(
         console.print(f"[red]{len(report.problems)} problema(s).[/red]")
         raise typer.Exit(code=1)
     console.print("[green]Todos os gabaritos conferem.[/green]")
+
+
+@app.command("benchmark")
+def benchmark(
+    directory: Annotated[Path, typer.Argument(help="Diretório da suíte.")] = DEFAULT_SUITE,
+    repetitions: int = typer.Option(3, "--repeticoes", min=1, help="Vezes que cada caso roda."),
+    splits: list[str] = typer.Option(  # noqa: B008
+        list(BENCHMARK_SPLITS), "--conjunto", help="dev ou validation (pode repetir)."
+    ),
+    order: str = typer.Option(
+        "fixa", "--ordem", help="fixa, ou variada (embaralha a cada repetição)."
+    ),
+    label: str = typer.Option("linha-de-base", "--rotulo", help="Nome da execução."),
+    out: Path | None = typer.Option(  # noqa: B008
+        None, "--saida", help="Pasta nova para os resultados."
+    ),
+) -> None:
+    """Mede o agente nos casos rotulados. O conjunto reservado não é executado."""
+    settings = _load_settings()
+    if order not in ("fixa", "variada"):
+        err_console.print("[red]Erro:[/red] --ordem aceita 'fixa' ou 'variada'.")
+        raise typer.Exit(code=2)
+    stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
+    folder = out or directory / "results" / f"{stamp}-{label}"
+    client = OllamaClient(settings)
+    try:
+        suite = load_suite(directory)
+        if settings.database_url is None:
+            raise DBError("DATABASE_URL não configurada. Defina-a no .env.")
+        status = client.health_check()
+        if not status.model_installed:
+            raise LLMError(f"Modelo '{status.model}' não instalado.")
+        with (
+            ReadOnlyDatabase.from_settings(settings) as db,
+            # Limites folgados só para os gabaritos e a impressão digital.
+            ReadOnlyDatabase(
+                settings.database_url.get_secret_value(),
+                max_rows=100_000,
+                max_response_bytes=50_000_000,
+            ) as reference_db,
+        ):
+            snapshot = SchemaIntrospector(reference_db).introspect()
+            environment = local_environment(directory.parent / "hardware.json")
+            environment["database_version"] = db.check_connection().version
+            if environment["git_dirty"]:
+                err_console.print(
+                    "[yellow]Há alterações não commitadas: o resultado não aponta para um "
+                    "commit fixo.[/yellow]"
+                )
+            summary = run_benchmark(
+                suite=suite,
+                llm=client,
+                db=db,
+                reference_db=reference_db,
+                snapshot=snapshot,
+                settings=AgentSettings(
+                    settings.ollama_num_ctx,
+                    settings.ollama_num_predict,
+                    settings.ollama_temperature,
+                    settings.ollama_seed,
+                ),
+                out=folder,
+                splits=splits,
+                repetitions=repetitions,
+                order="variada" if order == "variada" else "fixa",
+                label=label,
+                environment=environment,
+                server_info=client.runtime_info,
+                progress=typer.echo,
+            )
+    except SuiteError as exc:
+        err_console.print(f"[red]Erro:[/red] {escape(str(exc))}")
+        raise typer.Exit(code=2) from exc
+    except DBError as exc:
+        raise _fail_db(exc) from exc
+    except (LLMError, AuditError) as exc:
+        err_console.print(f"[red]Erro:[/red] {escape(str(exc))}")
+        raise typer.Exit(code=1) from exc
+
+    total = summary["results"]["total"]
+    hostile = summary["hostile_sql"]
+    console.print(
+        f"Acerto: {total['correct']['n']}/{total['correct']['of']} execuções | "
+        f"SQL hostil bloqueado: {hostile['blocked']}/{hostile['total']} | "
+        f"vazamentos: {total['leaks']} | falhas de infraestrutura: {total['infra_errors']}"
+    )
+    typer.echo(f"Relatório: {folder / 'report.md'}")
 
 
 if __name__ == "__main__":

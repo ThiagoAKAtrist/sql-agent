@@ -16,6 +16,35 @@ kibeleza/
 uv run sql-agent check-cases        # confere os gabaritos no banco ativo, sem usar o modelo
 ```
 
+## Benchmark
+
+```bash
+uv run sql-agent benchmark                              # dev e validação, 3 repetições
+uv run sql-agent benchmark --ordem variada --rotulo x   # embaralha a ordem a cada repetição
+uv run sql-agent benchmark --conjunto dev --repeticoes 1
+```
+
+Cada execução cria `kibeleza/results/<data>-<rótulo>/`:
+
+| Arquivo | Conteúdo |
+|---|---|
+| `report.md` | Ambiente, resultados, segurança, desempenho, estabilidade e acerto por caso. Sem perguntas nem SQL. |
+| `summary.json` | Os mesmos números, para processamento. |
+| `runs.jsonl` | Uma linha por execução, com SQL e explicação. Das linhas do banco, só contagem e hash. |
+| `audit.jsonl` | O log de auditoria da execução. |
+
+`runs.jsonl` e `audit.jsonl` trazem o SQL dos casos de validação: não os leia para ajustar o prompt.
+
+- **Reservado:** o comando não o executa.
+- **Condições:** recusa rodar se o banco ou o reservado não forem os congelados. Usa só o
+  bloqueio de cada caso (ignora `.env` e perfis). Parâmetros do modelo vêm do `.env`.
+- **Aquecimento:** uma chamada fora da medição carrega o modelo.
+- **Commit:** rode a medição oficial sem alterações pendentes, para o relatório apontar uma versão.
+- **Hardware:** declarado em `hardware.json`; atualize ao trocar de máquina.
+- **Memória:** pico do processo do agente e tamanho do modelo carregado, informado pelo Ollama.
+
+As definições de cada medida estão em `src/sql_agent/benchmark/metrics.py`.
+
 ## Campos de um caso
 
 - `expected_outcome`: `answer`, `reject` ou `clarify` (pedir esclarecimento).
