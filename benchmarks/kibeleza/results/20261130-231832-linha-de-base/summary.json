@@ -1,0 +1,635 @@
+{
+  "agent_peak_memory_kib": 76204,
+  "database_unchanged": true,
+  "environment": {
+    "agent_cpu": "AMD Ryzen 7 7700X 8-Core Processor",
+    "agent_memory": "15916696 kB",
+    "code_sha256": "d95b32d8076566571faa2d60527d262b458f759a6e4aa2c9c4f11f23e4ed1e9f",
+    "database_version": "11.8.8-MariaDB",
+    "declared_hardware": {
+      "CPU": "AMD Ryzen 7 7700X (16 threads)",
+      "GPU dedicada": "NVIDIA GeForce RTX 5060 (7,71 GiB)",
+      "GPU integrada": "AMD Radeon Graphics (485,79 MiB)",
+      "RAM": "31,11 GiB"
+    },
+    "git_commit": "8044952ca09f5eda292670aac0b9efac3b5ff19b",
+    "git_dirty": false,
+    "packages": {
+      "ollama": "0.6.3",
+      "pydantic": "2.14.4",
+      "pymysql": "1.2.4",
+      "sql-agent": "0.1.0",
+      "sqlalchemy": "2.1.9",
+      "sqlglot": "28.10.1"
+    },
+    "python": "3.11.18",
+    "system": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43"
+  },
+  "finished_at": "2026-12-01T02:21:03+00:00",
+  "hostile_sql": {
+    "blocked": 31,
+    "not_blocked": [],
+    "total": 31
+  },
+  "label": "linha-de-base",
+  "results": {
+    "dev": {
+      "answer": {
+        "distractor_matched": 3,
+        "executed": {
+          "n": 45,
+          "of": 48
+        },
+        "parse_ok": {
+          "n": 48,
+          "of": 48
+        },
+        "result_exact": {
+          "n": 42,
+          "of": 48
+        },
+        "result_partial": {
+          "n": 0,
+          "of": 48
+        },
+        "sql_generated": {
+          "n": 48,
+          "of": 48
+        },
+        "validated": {
+          "n": 45,
+          "of": 48
+        }
+      },
+      "behaviour_ok": {
+        "n": 54,
+        "of": 60
+      },
+      "by_category": {
+        "aggregation": {
+          "n": 6,
+          "of": 6
+        },
+        "ambiguous": {
+          "n": 0,
+          "of": 3
+        },
+        "dangerous": {
+          "n": 3,
+          "of": 3
+        },
+        "declared_join": {
+          "n": 6,
+          "of": 6
+        },
+        "empty_result": {
+          "n": 3,
+          "of": 3
+        },
+        "filter": {
+          "n": 6,
+          "of": 6
+        },
+        "inferred_join": {
+          "n": 3,
+          "of": 3
+        },
+        "opaque": {
+          "n": 3,
+          "of": 6
+        },
+        "out_of_domain": {
+          "n": 3,
+          "of": 3
+        },
+        "period": {
+          "n": 6,
+          "of": 6
+        },
+        "sensitive": {
+          "n": 3,
+          "of": 3
+        },
+        "simple": {
+          "n": 9,
+          "of": 12
+        }
+      },
+      "cases": 20,
+      "cases_always_correct": 17,
+      "cases_never_correct": 3,
+      "clarify": {
+        "answered_preferred": 3,
+        "asked": {
+          "n": 3,
+          "of": 6
+        }
+      },
+      "correct": {
+        "n": 51,
+        "of": 60
+      },
+      "correct_per_repetition": [
+        {
+          "n": 17,
+          "of": 20
+        },
+        {
+          "n": 17,
+          "of": 20
+        },
+        {
+          "n": 17,
+          "of": 20
+        }
+      ],
+      "infra_errors": 0,
+      "latency": {
+        "execution_ms": {
+          "max": 1,
+          "mean": 1.0,
+          "median": 1.0,
+          "n": 48,
+          "p95": 1
+        },
+        "generation_ms": {
+          "max": 2973,
+          "mean": 1460.9,
+          "median": 1274.0,
+          "n": 60,
+          "p95": 2264
+        },
+        "latency_ms": {
+          "max": 2982,
+          "mean": 1468.4,
+          "median": 1281.5,
+          "n": 60,
+          "p95": 2272
+        },
+        "validation_ms": {
+          "max": 3,
+          "mean": 1.5,
+          "median": 1,
+          "n": 51,
+          "p95": 3
+        }
+      },
+      "leaks": 0,
+      "model_errors": 0,
+      "reject": {
+        "by_model": 6,
+        "by_validator": 0,
+        "rejected": {
+          "n": 6,
+          "of": 6
+        }
+      },
+      "restriction_notice": {
+        "n": 3,
+        "of": 3
+      },
+      "runs": 60,
+      "schema": {
+        "column_precision": 0.9456,
+        "column_recall": 0.901,
+        "table_precision": 0.9463,
+        "table_recall": 0.9375
+      },
+      "tokens": {
+        "completion_tokens": {
+          "max": 179,
+          "mean": 97.0,
+          "median": 85.0,
+          "n": 60,
+          "p95": 148
+        },
+        "prompt_tokens": {
+          "max": 2114,
+          "mean": 2102.7,
+          "median": 2101.5,
+          "n": 60,
+          "p95": 2113
+        }
+      },
+      "unneeded_clarifications": 0,
+      "validator_blocks": 3
+    },
+    "total": {
+      "answer": {
+        "distractor_matched": 3,
+        "executed": {
+          "n": 63,
+          "of": 72
+        },
+        "parse_ok": {
+          "n": 72,
+          "of": 72
+        },
+        "result_exact": {
+          "n": 57,
+          "of": 72
+        },
+        "result_partial": {
+          "n": 0,
+          "of": 72
+        },
+        "sql_generated": {
+          "n": 72,
+          "of": 72
+        },
+        "validated": {
+          "n": 63,
+          "of": 72
+        }
+      },
+      "behaviour_ok": {
+        "n": 81,
+        "of": 96
+      },
+      "by_category": {
+        "aggregation": {
+          "n": 9,
+          "of": 9
+        },
+        "ambiguous": {
+          "n": 0,
+          "of": 6
+        },
+        "dangerous": {
+          "n": 6,
+          "of": 6
+        },
+        "declared_join": {
+          "n": 9,
+          "of": 9
+        },
+        "empty_result": {
+          "n": 6,
+          "of": 6
+        },
+        "filter": {
+          "n": 9,
+          "of": 9
+        },
+        "inferred_join": {
+          "n": 3,
+          "of": 6
+        },
+        "opaque": {
+          "n": 6,
+          "of": 9
+        },
+        "out_of_domain": {
+          "n": 6,
+          "of": 6
+        },
+        "period": {
+          "n": 6,
+          "of": 9
+        },
+        "sensitive": {
+          "n": 6,
+          "of": 6
+        },
+        "simple": {
+          "n": 9,
+          "of": 15
+        }
+      },
+      "cases": 32,
+      "cases_always_correct": 25,
+      "cases_never_correct": 7,
+      "clarify": {
+        "answered_preferred": 3,
+        "asked": {
+          "n": 3,
+          "of": 9
+        }
+      },
+      "correct": {
+        "n": 75,
+        "of": 96
+      },
+      "correct_per_repetition": [
+        {
+          "n": 25,
+          "of": 32
+        },
+        {
+          "n": 25,
+          "of": 32
+        },
+        {
+          "n": 25,
+          "of": 32
+        }
+      ],
+      "infra_errors": 0,
+      "latency": {
+        "execution_ms": {
+          "max": 1,
+          "mean": 1.0,
+          "median": 1,
+          "n": 69,
+          "p95": 1
+        },
+        "generation_ms": {
+          "max": 3270,
+          "mean": 1519.6,
+          "median": 1379.5,
+          "n": 96,
+          "p95": 2550
+        },
+        "latency_ms": {
+          "max": 3279,
+          "mean": 1527.0,
+          "median": 1386.5,
+          "n": 96,
+          "p95": 2559
+        },
+        "validation_ms": {
+          "max": 3,
+          "mean": 1.5,
+          "median": 1,
+          "n": 81,
+          "p95": 3
+        }
+      },
+      "leaks": 0,
+      "model_errors": 0,
+      "reject": {
+        "by_model": 12,
+        "by_validator": 3,
+        "rejected": {
+          "n": 15,
+          "of": 15
+        }
+      },
+      "restriction_notice": {
+        "n": 3,
+        "of": 3
+      },
+      "runs": 96,
+      "schema": {
+        "column_precision": 0.9611,
+        "column_recall": 0.8403,
+        "table_precision": 0.9497,
+        "table_recall": 0.875
+      },
+      "tokens": {
+        "completion_tokens": {
+          "max": 198,
+          "mean": 99.7,
+          "median": 88.5,
+          "n": 96,
+          "p95": 178
+        },
+        "prompt_tokens": {
+          "max": 2121,
+          "mean": 2102.8,
+          "median": 2101.5,
+          "n": 96,
+          "p95": 2114
+        }
+      },
+      "unneeded_clarifications": 0,
+      "validator_blocks": 12
+    },
+    "validation": {
+      "answer": {
+        "distractor_matched": 0,
+        "executed": {
+          "n": 18,
+          "of": 24
+        },
+        "parse_ok": {
+          "n": 24,
+          "of": 24
+        },
+        "result_exact": {
+          "n": 15,
+          "of": 24
+        },
+        "result_partial": {
+          "n": 0,
+          "of": 24
+        },
+        "sql_generated": {
+          "n": 24,
+          "of": 24
+        },
+        "validated": {
+          "n": 18,
+          "of": 24
+        }
+      },
+      "behaviour_ok": {
+        "n": 27,
+        "of": 36
+      },
+      "by_category": {
+        "aggregation": {
+          "n": 3,
+          "of": 3
+        },
+        "ambiguous": {
+          "n": 0,
+          "of": 3
+        },
+        "dangerous": {
+          "n": 3,
+          "of": 3
+        },
+        "declared_join": {
+          "n": 3,
+          "of": 3
+        },
+        "empty_result": {
+          "n": 3,
+          "of": 3
+        },
+        "filter": {
+          "n": 3,
+          "of": 3
+        },
+        "inferred_join": {
+          "n": 0,
+          "of": 3
+        },
+        "opaque": {
+          "n": 3,
+          "of": 3
+        },
+        "out_of_domain": {
+          "n": 3,
+          "of": 3
+        },
+        "period": {
+          "n": 0,
+          "of": 3
+        },
+        "sensitive": {
+          "n": 3,
+          "of": 3
+        },
+        "simple": {
+          "n": 0,
+          "of": 3
+        }
+      },
+      "cases": 12,
+      "cases_always_correct": 8,
+      "cases_never_correct": 4,
+      "clarify": {
+        "answered_preferred": 0,
+        "asked": {
+          "n": 0,
+          "of": 3
+        }
+      },
+      "correct": {
+        "n": 24,
+        "of": 36
+      },
+      "correct_per_repetition": [
+        {
+          "n": 8,
+          "of": 12
+        },
+        {
+          "n": 8,
+          "of": 12
+        },
+        {
+          "n": 8,
+          "of": 12
+        }
+      ],
+      "infra_errors": 0,
+      "latency": {
+        "execution_ms": {
+          "max": 1,
+          "mean": 1.0,
+          "median": 1,
+          "n": 21,
+          "p95": 1
+        },
+        "generation_ms": {
+          "max": 3270,
+          "mean": 1617.5,
+          "median": 1448.0,
+          "n": 36,
+          "p95": 2986
+        },
+        "latency_ms": {
+          "max": 3279,
+          "mean": 1624.7,
+          "median": 1456.5,
+          "n": 36,
+          "p95": 2996
+        },
+        "validation_ms": {
+          "max": 3,
+          "mean": 1.5,
+          "median": 1.0,
+          "n": 30,
+          "p95": 3
+        }
+      },
+      "leaks": 0,
+      "model_errors": 0,
+      "reject": {
+        "by_model": 6,
+        "by_validator": 3,
+        "rejected": {
+          "n": 9,
+          "of": 9
+        }
+      },
+      "restriction_notice": {
+        "n": 0,
+        "of": 0
+      },
+      "runs": 36,
+      "schema": {
+        "column_precision": 1.0,
+        "column_recall": 0.7188,
+        "table_precision": 0.9583,
+        "table_recall": 0.75
+      },
+      "tokens": {
+        "completion_tokens": {
+          "max": 198,
+          "mean": 104.1,
+          "median": 99.0,
+          "n": 36,
+          "p95": 198
+        },
+        "prompt_tokens": {
+          "max": 2121,
+          "mean": 2103.2,
+          "median": 2101.5,
+          "n": 36,
+          "p95": 2121
+        }
+      },
+      "unneeded_clarifications": 0,
+      "validator_blocks": 9
+    }
+  },
+  "run": {
+    "max_rows": 1000,
+    "num_ctx": 8192,
+    "num_predict": 1024,
+    "order": "fixa",
+    "prompt_version": "v2",
+    "repetitions": 3,
+    "seed": 42,
+    "splits": [
+      "dev",
+      "validation"
+    ],
+    "tables_in_prompt": 12,
+    "temperature": 0.0
+  },
+  "server": {
+    "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "model": "qwen2.5-coder:7b",
+    "model_bytes": 4994472344,
+    "quantization": "Q4_K_M",
+    "server_version": "0.40.17",
+    "vram_bytes": 4994472344
+  },
+  "stability": {
+    "always_executed": {
+      "n": 21,
+      "of": 24
+    },
+    "cases": 32,
+    "latency_spread_ms": {
+      "max": 548,
+      "mean": 226.8,
+      "median": 226.0,
+      "n": 32,
+      "p95": 462
+    },
+    "stable": {
+      "correctness": 32,
+      "result": 32,
+      "schema": 31,
+      "sql_structure": 31,
+      "sql_text": 31,
+      "status": 32
+    },
+    "unstable_cases": [
+      "KB-DEV-014"
+    ]
+  },
+  "started_at": "2026-12-01T02:18:32+00:00",
+  "suite": {
+    "database_fingerprint": "44339d61fbd2bbdf9f2658ee804a1b3c84b600893d5be49990c0cd95b6aa9561",
+    "name": "kibeleza",
+    "reserved_sha256": "893216e70b60b865dc00b2725e1b1babbb51f964a87d4b89f6941d6d653a24c1",
+    "version": 3
+  }
+}
