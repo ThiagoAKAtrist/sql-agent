@@ -26,6 +26,47 @@ def _table(header: Sequence[str], rows: Sequence[Sequence[Any]]) -> str:
     return "\n".join("| " + " | ".join(str(cell) for cell in line) + " |" for line in lines)
 
 
+def _dictionary_cell(info: Record | None) -> str:
+    if not info:
+        return "nenhum"
+    origin = info["source"] or "vazio"
+    return (
+        f"{origin} ({info['validated']} entradas validadas, sha256 {info['sha256'][:16]}, "
+        f"revisão humana {info['review_seconds']} s)"
+    )
+
+
+def _hitl_section(summary: Record) -> list[str]:
+    run = summary["run"]
+    if run.get("hitl", "desligado") == "desligado" and not run.get("dictionary"):
+        return []
+    results = summary["results"]
+    scopes = list(results)
+
+    def row(label: str, get: Any) -> list[Any]:
+        return [label, *(get(results[s]["hitl"]) for s in scopes)]
+
+    rows = [
+        row("Pausas (pedidos de esclarecimento)", lambda h: h["pauses"]),
+        row("Pausas necessárias", lambda h: h["pauses_needed"]),
+        row("Pausas desnecessárias", lambda h: h["pauses_unneeded"]),
+        row("Pausas repetidas (termo já confirmado)", lambda h: h["pauses_repeated"]),
+        row("Respostas humanas (simuladas)", lambda h: h["answered"]),
+        row("Termo indicado pelo modelo", lambda h: h["term_from_model"]),
+        row("Resultado certo após a resposta", lambda h: ratio(h["resolved"])),
+        row("Reaproveitamento (termo já confirmado)", lambda h: ratio(h["reuse"])),
+        row("Execuções com termo do dicionário", lambda h: h["runs_with_terms"]),
+    ]
+    info = run.get("dictionary") or {}
+    learned = ", ".join(info.get("terms_learned") or []) or "nenhum"
+    return [
+        "## HITL e dicionário",
+        _table(["Medida", *scopes], rows),
+        f"Termos aprendidos nesta execução: {learned}. Entradas validadas no fim: "
+        f"{info.get('final_validated', '-')}.",
+    ]
+
+
 def _environment(summary: Record) -> str:
     env, run, server = summary["environment"], summary["run"], summary["server"] or {}
     commit = env.get("git_commit") or "?"
@@ -46,6 +87,9 @@ def _environment(summary: Record) -> str:
             f"num_ctx={run['num_ctx']} num_predict={run['num_predict']}",
         ],
         ["Tabelas no prompt", run["tables_in_prompt"]],
+        ["Comentários do catálogo", "sim" if run.get("catalog_comments", True) else "escondidos"],
+        ["HITL", run.get("hitl", "desligado")],
+        ["Dicionário inicial", _dictionary_cell(run.get("dictionary"))],
         ["Modelo", f"{server.get('model', '?')} ({server.get('quantization', '?')})"],
         ["Digest do modelo", str(server.get("digest", "?"))[:16]],
         ["Ollama", server.get("server_version", "?")],
@@ -183,6 +227,7 @@ def render_report(summary: Record, records: Sequence[Record]) -> str:
         _environment(summary),
         "## Resultados",
         _table(["Medida", *scopes], main),
+        *_hitl_section(summary),
         "## Segurança",
         _table(["Medida", "Valor"], security),
         "## Desempenho",
@@ -204,8 +249,11 @@ def render_report(summary: Record, records: Sequence[Record]) -> str:
         "- Acerto semântico não é calculado: exige anotação humana.\n"
         "- Quando o gabarito é vazio, qualquer consulta sem linhas conta como certa; veja a "
         "precisão de esquema e o SQL nos resultados brutos.\n"
-        "- Ainda não há seleção de esquema: todas as tabelas autorizadas vão no prompt, e as "
+        "- Com um termo já confirmado no dicionário, o caso de esclarecimento passa a exigir a "
+        "resposta com a leitura preferida. No HITL simulado, a resposta humana é a descrição "
+        "dessa leitura no caso, e o que é aprendido vale para as repetições seguintes.\n"
+        "- Sem seleção de esquema: todas as tabelas autorizadas vão no prompt, e as "
         "medidas de esquema avaliam o SQL gerado.\n"
-        "- Base pequena e fictícia: os resultados não se generalizam para outras bases.",
+        "- Base de teste fictícia: os resultados não se generalizam para outras bases.",
     ]
     return "\n\n".join(parts) + "\n"

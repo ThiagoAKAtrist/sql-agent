@@ -2,7 +2,7 @@
 
 Protótipo acadêmico de agente NL2SQL local.
 
-Estado atual: conexão com o LLM local (Ollama + Qwen), conexão somente leitura com o banco, introspecção de metadados, validador estrutural de SQL, execução segura e um NL2SQL mínimo (comando `ask`). Há também um benchmark sobre casos rotulados. Ainda não há seleção de esquema nem dicionário semântico.
+Estado atual: conexão com o LLM local (Ollama + Qwen), conexão somente leitura com o banco, introspecção de metadados, validador estrutural de SQL, execução segura, NL2SQL (comando `ask`), dicionário semântico com esclarecimento humano (HITL) e um benchmark sobre casos rotulados. Todas as tabelas autorizadas vão no prompt (não há seleção de esquema): o limite é a janela de contexto do modelo (`OLLAMA_NUM_CTX`), e um esquema que não caiba é recusado antes de chegar ao modelo.
 
 ```text
 src/sql_agent/
@@ -98,22 +98,24 @@ uv run sql-agent ask "Quais produtos custam mais de 50 reais?"
 uv run sql-agent ask --json "Quantas pessoas estão cadastradas?"
 uv run sql-agent ask --perfil atendente "Liste o nome e o e-mail dos clientes"
 uv run sql-agent ask --mostrar-prompt "..."   # vê o que seria enviado, sem chamar o modelo
+uv run sql-agent ask "Qual o produto mais vendido?" --esclarecimento "pelo contador do cadastro"
 ```
 
 O modelo local recebe só metadados (nunca linhas de dados) e devolve um JSON com a decisão e o
-SQL, que segue o mesmo caminho do `run`. Cada pergunta é independente. Respostas possíveis:
+SQL, que segue o mesmo caminho do `run`. Respostas possíveis:
 
 | `status` | Significado |
 |---|---|
 | `success` | SQL validado e executado. Com `restriction_notice`, a resposta é parcial. |
 | `rejected` | Recusa do modelo ou bloqueio do validador (`metadata.rejected_by`). |
-| `clarification` | Pergunta ambígua. Refaça-a com a resposta; ela ainda não é guardada. |
+| `clarification` | Pergunta ambígua, sem resposta humana (ver abaixo). |
 | `error` | Falha do modelo, do formato da resposta ou do banco. |
 
-- **Saída:** o JSON da seção 10 do roteiro, mais `columns`, `restriction_notice` e
-  `clarification_question`. `confidence_score` fica nulo.
-- **Prompt:** `nl2sql/prompts/v2.txt` (o `v1.txt` fica como registro). A auditoria grava a versão,
-  o hash, o modelo, a quantização, o perfil, a pergunta e a resposta do modelo.
+- **Saída:** o JSON da seção 10 do roteiro, mais `columns`, `restriction_notice`,
+  `clarification_question` e `ambiguous_term`. `confidence_score` fica nulo.
+- **Prompt:** `nl2sql/prompts/v3.txt` (v2 mais o bloco de definições do dicionário; `v1` e `v2`
+  ficam como registro). A auditoria grava a versão, o hash, o modelo, a quantização, o perfil, a
+  pergunta, a resposta do modelo e o hash do dicionário.
 - **Contexto:** `OLLAMA_NUM_CTX` (8192). `metadata.prompt_tokens` mostra o tamanho medido; no
   `kibeleza`, cerca de 2100 tokens. Um esquema que não caiba não é enviado.
 - **Colunas restritas:** o modelo vê o nome, marcado como restrito, e nunca os dados. Se ele ainda
@@ -123,6 +125,61 @@ SQL, que segue o mesmo caminho do `run`. Cada pergunta é independente. Resposta
 
 A explicação mostrada é escrita pelo modelo e pode não corresponder ao SQL. **Confira o SQL
 executado** antes de confiar no resultado.
+
+## Esclarecimento humano (HITL)
+
+Quando o modelo pede esclarecimento, o agente pergunta a você no terminal (ou usa
+`--esclarecimento`; `--termo` corrige o termo). A resposta vira um **termo validado** do
+dicionário e a pergunta é refeita. Perguntas futuras que citem o termo (ou um sinônimo) recebem a
+definição no prompt e não pausam de novo. A expressão em dúvida (`ambiguous_term`) é pedida ao
+modelo numa chamada separada e só é aceita se estiver na pergunta. Cada resposta é registrada na
+auditoria (evento `hitl`) e em `hitl_interventions`. `--sem-dicionario` desliga tudo isso.
+
+## Dicionário semântico
+
+Um arquivo por banco em `dicionarios/<base>.json` (`DICTIONARY_DIR`, ou `DICTIONARY_PATH` para um
+arquivo fixo). Cada entrada descreve uma tabela, uma coluna ou um termo: rótulo, significado,
+sinônimos, unidade, códigos (`valores`), colunas equivalentes, contexto, fonte (catálogo, modelo,
+humano, esclarecimento), status (sugerido, validado, rejeitado), data e tempo humano gasto. Mudar
+uma entrada guarda a versão anterior no histórico.
+
+```bash
+uv run sql-agent dicionario pendencias          # o que merece atenção (códigos e siglas sem comentário)
+uv run sql-agent dicionario sugerir             # o modelo local propõe significados (ficam "sugerido")
+uv run sql-agent dicionario revisar             # aceitar, editar, rejeitar ou pular cada sugestão
+uv run sql-agent dicionario definir veiculo.disponivel --valor 0=disponível --valor 1=em uso
+uv run sql-agent dicionario definir "mais vendido" --termo --significado "pelo contador do cadastro"
+uv run sql-agent dicionario listar --status validado
+uv run sql-agent dicionario historico veiculo.disponivel
+uv run sql-agent dicionario rejeitar veiculo.disponivel
+```
+
+- **No prompt:** só entradas validadas, de objetos existentes e autorizados. A entrada substitui o
+  comentário do catálogo daquele objeto, de forma enxuta: significado, códigos, unidade e colunas
+  equivalentes (rótulo e sinônimos ficam de fora para poupar tokens). Termos entram só quando a
+  pergunta os cita. Nada de tabela bloqueada, coluna restrita ou termo ligado a elas.
+- **Custo:** com todas as 90 colunas do `kibeleza` no dicionário, o prompt passa de ~2100 para
+  ~3200 tokens, de 8192. Bases bem maiores precisariam de seleção de esquema, que está fora
+  do escopo.
+- **Sugestões:** usam só metadados, nunca dados, e erram (o modelo inventou "incluindo impostos e
+  descontos" para um valor total). Nada sugerido vai ao prompt sem a sua revisão.
+- **Sem documentação:** `ask --sem-comentarios` e `benchmark --sem-comentarios` escondem os
+  comentários do catálogo, para simular uma base sem documentação e medir o efeito do dicionário.
+
+## Várias bases
+
+Sem opção, vale o `.env`. Para outra base, crie `.env.NOME` só com o que muda (no mínimo
+`DATABASE_URL`, e os bloqueios e o perfil dessa base) e use a opção global `--base`:
+
+```bash
+uv run sql-agent --base outra introspect
+uv run sql-agent --base outra dicionario sugerir
+uv run sql-agent --base outra ask "..."
+```
+
+O `.env.NOME` é lido por cima do `.env` e não é versionado (`.gitignore`). O dicionário da base
+fica em `dicionarios/NOME.json` e guarda o nome e o dialeto do banco: usá-lo com outro banco é
+recusado.
 
 ## Perfis de acesso
 
@@ -162,7 +219,9 @@ uv run sql-agent benchmark     # mede o agente (dev e validação)
 
 ## Limitações conhecidas
 
-- O modelo de 7B erra interpretações (códigos, junções) e nem sempre percebe ambiguidade.
+- O modelo de 7B erra interpretações (códigos, junções) e nem sempre percebe ambiguidade. O HITL
+  só age quando ele pede esclarecimento; quando ele responde direto a uma pergunta ambígua, não
+  há pausa.
 - Ele acrescenta filtros não pedidos em colunas de códigos (por exemplo, só veículos com `disponivel = '1'`
   em "liste todos os veículos"), e o resultado parece correto. Confira o `WHERE` do SQL executado.
 - Às vezes ele escreve comentários depois do SQL: a consulta é rejeitada, ou a resposta estoura

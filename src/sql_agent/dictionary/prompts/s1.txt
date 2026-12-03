@@ -1,0 +1,18 @@
+Você ajuda a documentar um banco de dados relacional ({dialeto}). Responda somente com o JSON pedido, em português.
+
+Para a tabela abaixo, proponha:
+- em "rotulo", um nome curto e legível para a tabela, e em "significado", uma frase dizendo o que cada registro representa;
+- em "colunas", um item para cada coluna listada, com:
+  * "coluna": o nome exato da coluna;
+  * "rotulo": um nome curto e legível;
+  * "significado": uma frase sobre o que a coluna guarda;
+  * "sinonimos": palavras que um usuário poderia usar para se referir à coluna (pode ficar vazio);
+  * "unidade": a unidade de medida ou moeda, quando o nome ou o comentário indicarem (senão, vazio);
+  * "valores": os códigos e o que cada um significa, apenas quando o comentário da coluna os define (senão, lista vazia).
+
+Use só o que o nome, o tipo, as chaves e os comentários indicam. Quando não for possível saber o significado, deixe "significado" vazio em vez de adivinhar. Não invente códigos. Uma pessoa vai revisar cada sugestão antes de ela ser usada.
+
+Outras tabelas do banco: {tabelas}
+
+Tabela:
+{tabela}

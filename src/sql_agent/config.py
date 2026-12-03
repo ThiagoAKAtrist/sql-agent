@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ipaddress
+import re
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
@@ -12,6 +13,11 @@ from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 _LOCAL_HOSTNAMES = {"localhost", "host.docker.internal"}
+_BASE_NAME = re.compile(r"[a-z0-9][a-z0-9_-]{0,63}")
+
+
+class BaseNotFoundError(ValueError):
+    """`--base` com nome inválido ou sem o arquivo `.env.<nome>`."""
 
 
 def is_local_host(host: str) -> bool:
@@ -56,6 +62,9 @@ class Settings(BaseSettings):
     audit_log_path: Path = Path("logs/audit.jsonl")
     # Perfis de acesso, usados só quando `--perfil` é informado.
     access_profiles_path: Path = Path("perfis.toml")
+    # Dicionário semântico: `DICTIONARY_PATH` fixa o arquivo; senão, `<DICTIONARY_DIR>/<base>.json`.
+    dictionary_dir: Path = Path("dicionarios")
+    dictionary_path: Path | None = None
 
     local_only: bool = True
 
@@ -72,6 +81,21 @@ class Settings(BaseSettings):
         return self
 
 
+def base_env_file(base: str) -> Path:
+    """Arquivo de uma base extra: `.env.<nome>`, lido por cima do `.env`."""
+    if not _BASE_NAME.fullmatch(base):
+        raise BaseNotFoundError(
+            f"Nome de base inválido: {base!r} (use letras minúsculas, números, _ ou -)."
+        )
+    path = Path(f".env.{base}")
+    if not path.is_file():
+        raise BaseNotFoundError(f"Base {base!r} não configurada: crie o arquivo {path}.")
+    return path
+
+
 @lru_cache
-def get_settings() -> Settings:
-    return Settings()
+def get_settings(base: str | None = None) -> Settings:
+    """Sem `base`, lê só o `.env`. Com `base`, o `.env.<base>` sobrepõe o `.env`."""
+    if base is None:
+        return Settings()
+    return Settings(_env_file=(".env", base_env_file(base)))  # type: ignore[call-arg]

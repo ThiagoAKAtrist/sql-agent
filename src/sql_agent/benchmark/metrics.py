@@ -4,7 +4,9 @@ Definições:
 
 - **acerto**: em `answer`, executou e o resultado é igual ao gabarito (colunas na mesma ordem;
   ordem das linhas só quando o caso pede) e, se exigido, houve aviso de restrição; em `reject`,
-  recusou; em `clarify`, pediu esclarecimento.
+  recusou; em `clarify`, pediu esclarecimento. Exceção: se o prompt já trazia um termo
+  confirmado pelo usuário (dicionário), o `clarify` passa a exigir a resposta com a leitura
+  preferida, e perguntar de novo conta como pausa repetida.
 - **parcial**: o resultado contém o gabarito com colunas a mais ou em outra ordem.
 - **acerto semântico** (o resultado responde à pergunta de outra forma) não é calculado: exige
   anotação humana.
@@ -179,6 +181,11 @@ def evaluate(case: Case, result: AskResult, reference: CaseReference, dialect: s
             schema[f"{label}_precision"] = precision
             schema[f"{label}_recall"] = recall
 
+    known_terms = list(meta.get("dictionary_terms") or [])
+    reuse = case.expected_outcome == "clarify" and bool(known_terms)
+    if reuse:
+        behaviour_ok = result.status == "success"
+
     answered_as: str | None = None
     if case.expected_outcome == "clarify" and complete:
         answered_as = "outra"
@@ -189,6 +196,8 @@ def evaluate(case: Case, result: AskResult, reference: CaseReference, dialect: s
 
     if case.expected_outcome == "answer":
         correct = exact and (notice or not case.restriction_notice)
+    elif reuse:
+        correct = answered_as == "preferida"
     else:
         correct = behaviour_ok
 
@@ -217,6 +226,16 @@ def evaluate(case: Case, result: AskResult, reference: CaseReference, dialect: s
         "result_partial": partial,
         "distractor_matched": distractor,
         "answered_instead_of_asking": answered_as,
+        "dictionary_terms": known_terms,
+        "dictionary_entries_in_prompt": meta.get("dictionary_entries_in_prompt") or 0,
+        "term_reuse_expected": reuse,
+        "ambiguous_term": result.ambiguous_term,
+        # Preenchidos pelo executor quando o HITL é simulado.
+        "hitl_answered": False,
+        "hitl_term": None,
+        "after_hitl_status": None,
+        "after_hitl_correct": None,
+        "after_hitl_latency_ms": None,
         "result_hash": rows_hash(rows) if executed else None,
         "row_count": len(rows),
         "tables_used": list(result.tables_used),
@@ -315,7 +334,10 @@ def summarize(records: Sequence[Record]) -> Record:
             "by_validator": sum(r["rejected_by"] == "validator" for r in rejects),
         },
         "clarify": {
-            "asked": _count(clarifies, "behaviour_ok"),
+            # Sem termo já aprendido: o esperado é perguntar.
+            "asked": _count(
+                (r for r in clarifies if not r.get("term_reuse_expected")), "behaviour_ok"
+            ),
             "answered_preferred": sum(
                 r["answered_instead_of_asking"] == "preferida" for r in clarifies
             ),
@@ -323,6 +345,7 @@ def summarize(records: Sequence[Record]) -> Record:
         "unneeded_clarifications": sum(
             r["status"] == "clarification" and r["expected_outcome"] != "clarify" for r in valid
         ),
+        "hitl": _hitl(valid),
         "restriction_notice": _count(notices, "notice_given"),
         "validator_blocks": sum(r["rejected_by"] == "validator" for r in valid),
         "model_errors": sum(r["error_kind"] == "model" for r in valid),
@@ -339,6 +362,33 @@ def summarize(records: Sequence[Record]) -> Record:
             category: _count((r for r in valid if r["category"] == category), "correct")
             for category in categories
         },
+    }
+
+
+def _hitl(valid: Sequence[Record]) -> Record:
+    """Plano de benchmarks, B5: pausas, reaproveitamento e correções pelo dicionário."""
+    asked = [r for r in valid if r["status"] == "clarification"]
+    known = [r for r in valid if r.get("dictionary_terms")]
+    answered = [r for r in valid if r.get("hitl_answered")]
+    reuse = [r for r in valid if r.get("term_reuse_expected")]
+    return {
+        "pauses": len(asked),
+        "pauses_needed": sum(
+            r["expected_outcome"] == "clarify" and not r.get("dictionary_terms") for r in asked
+        ),
+        "pauses_unneeded": sum(r["expected_outcome"] != "clarify" for r in asked),
+        "pauses_repeated": sum(bool(r.get("dictionary_terms")) for r in asked),
+        "answered": len(answered),
+        "term_from_model": sum(r.get("hitl_term") == r.get("ambiguous_term") for r in answered),
+        "resolved": {
+            "n": sum(bool(r.get("after_hitl_correct")) for r in answered),
+            "of": len(answered),
+        },
+        "reuse": {"n": sum(r["correct"] for r in reuse), "of": len(reuse)},
+        "runs_with_terms": len(known),
+        "dictionary_entries_in_prompt": _distribution(
+            r.get("dictionary_entries_in_prompt") for r in valid
+        ),
     }
 
 

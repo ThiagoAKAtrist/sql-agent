@@ -1,0 +1,5 @@
+Um assistente que consulta um banco de dados recebeu a pergunta abaixo e, antes de responder, pediu este esclarecimento: "{esclarecimento}"
+
+Copie da pergunta, sem alterar nenhuma letra, a expressão curta (de uma a quatro palavras) que causa a dúvida. Responda somente com o JSON pedido.
+
+Pergunta: {pergunta}

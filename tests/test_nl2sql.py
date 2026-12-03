@@ -416,6 +416,7 @@ def invoke(args: list[str], db_file: Path, monkeypatch: pytest.MonkeyPatch, llm:
     monkeypatch.setenv("DB_BLOCKED_COLUMNS", "")
     monkeypatch.setenv("ACCESS_PROFILES_PATH", str(profiles))
     monkeypatch.setenv("AUDIT_LOG_PATH", str(db_file.parent / "audit.jsonl"))
+    monkeypatch.setenv("DICTIONARY_DIR", str(db_file.parent / "dicionarios"))
     monkeypatch.setattr(cli, "OllamaClient", lambda settings: llm)
     get_settings.cache_clear()
     try:

@@ -1,12 +1,14 @@
-# Roteiro Corrigido de Desenvolvimento — Agente Inteligente Local para Bancos Relacionais Legados
+# Roteiro Corrigido de Desenvolvimento — Agente Inteligente Local para Bancos de Dados Relacionais
 
 ## 1. Finalidade e limitações do protótipo
 
-Este documento corrige e complementa o roteiro original. O objetivo é desenvolver um protótipo acadêmico funcional para consulta em linguagem natural de um banco legado real, com proteção de dados e validação experimental reproduzível.
+Este documento corrige e complementa o roteiro original. O objetivo é desenvolver um protótipo acadêmico funcional para consulta em linguagem natural de um banco de dados relacional, com proteção de dados e validação experimental reproduzível.
 
-Deve-se evitar apresentar o sistema como universal ou plenamente autônomo sobre qualquer banco de dados. O protótipo deve operar inicialmente sobre uma base de teste pública, depois sobre uma base anonimizada selecionada e sob um conjunto documentado de dialetos e tipos de consulta, ou considerando uma base legada, não teria documentação.
+Escopo: o protótipo é avaliado sobre bases de teste com dados fictícios (`kibeleza` e uma base maior, prevista para os testes finais), e sob um conjunto documentado de dialetos e tipos de consulta. O esquema autorizado é enviado inteiro ao modelo, então o tamanho da base é limitado pela janela de contexto. Bancos legados extensos (centenas de tabelas, sem documentação nem chaves declaradas) ficam fora do escopo e são tratados como trabalho futuro.
 
-Resultados ruins ainda são resultados. Em caso de resultados não satisfatórios com as bases legadas e robustas, considerar os resultados como um marco e definir trabalhos futuros para melhorar a precisão e a robustez do sistema.
+Deve-se evitar apresentar o sistema como universal ou plenamente autônomo sobre qualquer banco de dados.
+
+Resultados ruins ainda são resultados. Em caso de resultados não satisfatórios, considerá-los um marco e definir trabalhos futuros para melhorar a precisão e a robustez do sistema.
 
 ---
 
@@ -15,7 +17,7 @@ Resultados ruins ainda são resultados. Em caso de resultados não satisfatório
 - **Linguagem:** Python 3.11+.
 - **ORM e conexão:** SQLAlchemy.
 - **LLM local padrão:** Ollama com `qwen2.5-coder:7b` em quantização `Q4_K_M`.
-- **SGBDs-alvo:** iniciar com MariaDB/MySQL, PostgreSQL e SQLite conforme a base real disponível; adicionar outros dialetos somente após definir compatibilidade e testes específicos.
+- **SGBDs-alvo:** MariaDB/MySQL (base de teste), com suporte a PostgreSQL e SQLite; adicionar outros dialetos somente após definir compatibilidade e testes específicos.
 - **Temperatura:** configurar como `0.0`, mas tratá-la como redução da aleatoriedade, não como garantia de resposta correta.
 - **Arquitetura:** um único agente centralizado com ferramentas explícitas. Não utilizar multiagentes ou enxame.
 - **Configuração:** provedores selecionados por `.env`, sem credenciais armazenadas no repositório.
@@ -25,9 +27,9 @@ Resultados ruins ainda são resultados. Em caso de resultados não satisfatório
 
 ## 3. Limitação de contexto e seleção de esquema
 
-Um banco legado com centenas de tabelas não deve ter todo o DDL enviado ao modelo.
+No `kibeleza` (12 tabelas), todo o esquema autorizado cabe no prompt (cerca de 2.100 tokens, ou 3.200 com o dicionário, numa janela de 8.192), então o protótipo não faz seleção de esquema. Ele mede o tamanho do prompt e se recusa a enviar um esquema que não caiba na janela.
 
-O fluxo recomendado é:
+Para bancos com centenas de tabelas, fora do escopo deste trabalho, todo o DDL não deve ser enviado ao modelo. O fluxo abaixo fica registrado como trabalho futuro:
 
 1. Introspectar tabelas, colunas, tipos, restrições e comentários disponíveis.
 2. Normalizar nomes técnicos e remover artefatos que não sejam necessários.
@@ -47,7 +49,7 @@ Boas práticas:
 - registrar quais tabelas foram selecionadas e rejeitadas em logs técnicos;
 - evitar enviar dados completos ou amostras livres em tabelas com dados sensíveis.
 
-A qualidade dessa seleção deve ser uma métrica separada da precisão da geração SQL. O sistema deverá ser considerado incorreto quando selecionar tabelas erradas mesmo que o SQL esteja sintaticamente válido.
+No protótipo, a precisão e a cobertura de tabelas e colunas são medidas sobre o SQL gerado, separadas da precisão do resultado. O sistema deverá ser considerado incorreto quando usar tabelas erradas mesmo que o SQL esteja sintaticamente válido.
 
 ---
 
@@ -61,7 +63,7 @@ O agente deve obter:
 - chaves primárias;
 - chaves estrangeiras declaradas;
 - comentários do catálogo, quando existirem;
-- candidatos a relacionamentos implícitos;
+- relacionamentos não declarados, quando confirmados por uma pessoa (registrados no dicionário como colunas equivalentes);
 - amostras limitadas e somente quando autorizadas.
 
 O dicionário persistente deve conter, por banco:
@@ -204,7 +206,7 @@ O fluxo de geração deve:
 
 1. receber a pergunta do usuário;
 2. recuperar o contexto semântico;
-3. selecionar o subconjunto relevante de esquema;
+3. montar a descrição do esquema autorizado (sem seleção de subconjunto, ver seção 3);
 4. consultar relações e dicionários validados;
 5. solicitar HITL quando necessário;
 6. gerar SQL em um formato marcado;
@@ -288,7 +290,7 @@ Em caso de rejeição ou erro, manter o mesmo formato com `status`, mensagem seg
 
 A avaliação deve combinar correção técnica e usabilidade por métodos observáveis:
 
-- precisão do esquema selecionado;
+- precisão do esquema usado no SQL gerado;
 - acerto da sintaxe;
 - acerto do resultado;
 - taxa de execução bem-sucedida;

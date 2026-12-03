@@ -1,20 +1,26 @@
 """Fluxo NL2SQL mínimo (seção 8): pergunta, prompt, modelo, validação, execução, JSON.
 
-O SQL do modelo só chega ao banco por `SafeExecutor`. Ainda não há seleção de esquema,
-dicionário nem resposta ao pedido de esclarecimento.
+O SQL do modelo só chega ao banco por `SafeExecutor`. O dicionário semântico (etapa 5) entra
+no prompt; quando o modelo pede esclarecimento, `resolve` guarda a resposta humana como termo
+validado e refaz a pergunta. Todas as tabelas autorizadas vão no prompt (sem seleção de esquema).
 """
 
 from __future__ import annotations
 
+import dataclasses
+import json
+import re
 import time
 import uuid
 from collections.abc import Sequence
+from importlib import resources
 from typing import Any
 
 from sql_agent.audit import AuditLog
 from sql_agent.db import ReadOnlyDatabase
+from sql_agent.dictionary import Dictionary, DictionaryError, build_context, mentions
 from sql_agent.execution import ExecutionResult, ModelInfo, SafeExecutor
-from sql_agent.llm import LLMClient, LLMError, LLMModelNotFoundError, LLMResponse
+from sql_agent.llm import LLMClient, LLMError, LLMModelNotFoundError, LLMResponse, Message
 from sql_agent.nl2sql.prompt import Prompt, build_prompt
 from sql_agent.nl2sql.reply import REPLY_SCHEMA, ModelReply, ReplyError, clean_sql, parse_reply
 from sql_agent.nl2sql.restricted import drop_restricted_projections
@@ -26,6 +32,15 @@ MAX_QUESTION_LENGTH = 2000
 # Estimativa folgada de caracteres por token, só para barrar prompts grandes demais.
 _CHARS_PER_TOKEN = 3
 _MAX_LOGGED_RESPONSE = 20_000
+# Chamada separada, só quando há pedido de esclarecimento: um campo a mais na resposta
+# principal fez o modelo degenerar (etapa 5), como já ocorrera na etapa 3.
+TERM_PROMPT_VERSION = "termo_v1"
+_TERM_SCHEMA = {
+    "type": "object",
+    "properties": {"termo": {"type": "string"}},
+    "required": ["termo"],
+}
+_TERM_FIELD = re.compile(r"\{(pergunta|esclarecimento)\}")
 
 
 def restricted_requested(
@@ -58,6 +73,8 @@ class NL2SQLAgent:
         num_predict: int,
         temperature: float,
         seed: int | None,
+        dictionary: Dictionary | None = None,
+        catalog_comments: bool = True,
     ) -> None:
         self._llm = llm
         self._db = db
@@ -69,13 +86,29 @@ class NL2SQLAgent:
         self._num_predict = num_predict
         self._temperature = temperature
         self._seed = seed
+        self._dictionary = dictionary
+        self._catalog_comments = catalog_comments
         # Também valida a política contra o esquema, antes de qualquer chamada ao modelo.
         self._executor = SafeExecutor(
             db, snapshot, audit=audit, access=self._access, profile=profile
         )
 
+    @property
+    def dictionary(self) -> Dictionary | None:
+        return self._dictionary
+
     def prompt_for(self, question: str) -> Prompt:
-        return build_prompt(question, self._snapshot, self._db.dialect, self._access)
+        context = None
+        if self._dictionary is not None:
+            context = build_context(self._dictionary, self._snapshot, self._access, question)
+        return build_prompt(
+            question,
+            self._snapshot,
+            self._db.dialect,
+            self._access,
+            context=context,
+            catalog_comments=self._catalog_comments,
+        )
 
     def ask(self, question: str) -> AskResult:
         """Levanta `AuditError`, sem executar nada, se não puder registrar."""
@@ -116,6 +149,10 @@ class NL2SQLAgent:
             prompt_sha256=prompt.sha256,
             prompt_chars=prompt.chars,
             tables_in_prompt=list(prompt.tables),
+            catalog_comments=self._catalog_comments,
+            dictionary_sha256=self._dictionary.sha256() if self._dictionary else None,
+            dictionary_entries_in_prompt=prompt.dictionary_entries,
+            dictionary_terms=list(prompt.dictionary_terms),
         )
         # O Ollama corta em silêncio o que excede a janela; melhor não enviar.
         if prompt.chars / _CHARS_PER_TOKEN > self._num_ctx - self._num_predict:
@@ -153,7 +190,24 @@ class NL2SQLAgent:
             return failure("ReplyError", str(exc))
 
         self._log_generation(question, metadata, response.text, reply, None)
-        return finish(self._act(reply, model, request_id, metadata))
+        return finish(self._act(question, reply, model, request_id, metadata))
+
+    def _ambiguous_term(
+        self, question: str, clarification: str, metadata: dict[str, Any]
+    ) -> str | None:
+        """Pede ao modelo a expressão da pergunta que causa a dúvida. Falha vira `None`."""
+        template = (
+            resources.files("sql_agent.nl2sql") / "prompts" / f"{TERM_PROMPT_VERSION}.txt"
+        ).read_text(encoding="utf-8")
+        fields = {"pergunta": question, "esclarecimento": clarification}
+        text = _TERM_FIELD.sub(lambda m: fields[m.group(1)], template)
+        try:
+            response = self._llm.chat([Message("user", text)], json_schema=_TERM_SCHEMA)
+            term = str(json.loads(response.text)["termo"]).strip().strip("\"'")
+        except (LLMError, ValueError, KeyError, TypeError):
+            return None
+        metadata["term_ms"] = response.latency_ms
+        return term if term and mentions(question, term) else None
 
     def _log_generation(
         self,
@@ -176,7 +230,12 @@ class NL2SQLAgent:
         )
 
     def _act(
-        self, reply: ModelReply, model: ModelInfo, request_id: str, metadata: dict[str, Any]
+        self,
+        question: str,
+        reply: ModelReply,
+        model: ModelInfo,
+        request_id: str,
+        metadata: dict[str, Any],
     ) -> AskResult:
         sql: str | None = None
         removed: tuple[str, ...] = ()
@@ -210,10 +269,12 @@ class NL2SQLAgent:
                 metadata=metadata,
             )
         if sql is None:  # só resta "esclarecer"
+            clarification = reply.pergunta_esclarecimento.strip() or explanation
             return AskResult(
                 "clarification",
                 explanation,
-                clarification_question=reply.pergunta_esclarecimento.strip() or explanation,
+                clarification_question=clarification,
+                ambiguous_term=self._ambiguous_term(question, clarification, metadata),
                 restriction_notice=notice,
                 metadata=metadata,
             )
@@ -263,4 +324,72 @@ class NL2SQLAgent:
             rows=run.rows,
             restriction_notice=notice,
             metadata=metadata,
+        )
+
+    def resolve(
+        self,
+        question: str,
+        clarification: AskResult,
+        answer: str,
+        *,
+        term: str | None = None,
+        review_seconds: float | None = None,
+    ) -> AskResult:
+        """Guarda a resposta humana a um pedido de esclarecimento e refaz a pergunta.
+
+        A resposta vira um termo validado do dicionário (fonte "esclarecimento") e passa a ir no
+        prompt de qualquer pergunta que cite o termo. Se o termo já existia, a versão anterior
+        fica no histórico. Levanta `DictionaryError` sem dicionário, sem termo ou sem resposta,
+        e `AuditError` (antes de gravar o dicionário) se não puder registrar.
+        """
+        if self._dictionary is None:
+            raise DictionaryError("Não há dicionário para guardar a resposta.")
+        if clarification.status != "clarification":
+            raise DictionaryError("Só um pedido de esclarecimento pode ser respondido.")
+        answer = answer.strip()
+        chosen = (term or clarification.ambiguous_term or "").strip()
+        if not answer or not chosen:
+            raise DictionaryError("Informe a resposta e o termo que ela define.")
+        # O termo precisa aparecer na pergunta, senão a resposta nunca seria reaproveitada.
+        if not mentions(question, chosen):
+            raise DictionaryError(f"O termo {chosen!r} não aparece na pergunta.")
+
+        record = {
+            "term": chosen,
+            "question": clarification.clarification_question,
+            "human_response": answer,
+            "original_question": question,
+            "validated": True,
+        }
+        self._audit.write(
+            "hitl",
+            {
+                **record,
+                "request_id": clarification.metadata.get("request_id"),
+                "database": self._snapshot.database,
+                "review_seconds": review_seconds,
+            },
+        )
+        self._dictionary.update(
+            "term",
+            chosen,
+            source="clarification",
+            status="validated",
+            changes={"meaning": answer, "context": ()},
+            review_seconds=review_seconds,
+            origin={
+                "question": question,
+                "clarification": clarification.clarification_question or "",
+            },
+        )
+        self._dictionary.save()
+
+        result = self.ask(question)
+        context = result.tables_used if result.status == "success" else ()
+        if context:
+            self._dictionary.attach_context("term", chosen, context)
+            self._dictionary.save()
+        intervention = {**record, "context": list(context)}
+        return dataclasses.replace(
+            result, hitl_interventions=(*clarification.hitl_interventions, intervention)
         )

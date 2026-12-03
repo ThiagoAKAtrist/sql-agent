@@ -2,6 +2,11 @@
 
 A política de acesso vem só de cada caso (o `.env` e os perfis não são usados). O conjunto
 reservado não pode ser escolhido aqui: ele é da avaliação final.
+
+Com dicionário ou HITL simulado, o dicionário de trabalho fica na pasta de resultados
+(`dicionario-inicial.json` e `dicionario-final.json`); o arquivo do usuário não é alterado.
+No HITL simulado, a "pessoa" responde a um pedido de esclarecimento com a descrição da leitura
+preferida do caso, e o que for aprendido vale para os casos e repetições seguintes.
 """
 
 from __future__ import annotations
@@ -22,10 +27,16 @@ from typing import Any, Literal
 
 from sql_agent.audit import AuditLog
 from sql_agent.benchmark.cases import Case, Suite, SuiteError
-from sql_agent.benchmark.check import database_fingerprint, normalize_rows, normalize_value
+from sql_agent.benchmark.check import (
+    database_fingerprint,
+    normalize_rows,
+    normalize_value,
+    same_rows,
+)
 from sql_agent.benchmark.metrics import CaseReference, Record, evaluate, stability, summarize
 from sql_agent.benchmark.report import render_report
 from sql_agent.db import ReadOnlyDatabase
+from sql_agent.dictionary import Dictionary, DictionaryError
 from sql_agent.execution import SafeExecutor
 from sql_agent.llm import LLMClient, LLMError
 from sql_agent.nl2sql import PROMPT_VERSION, AskResult, NL2SQLAgent
@@ -165,6 +176,9 @@ def run_benchmark(
     environment: Mapping[str, Any] | None = None,
     server_info: Callable[[], dict[str, Any]] | None = None,
     progress: Callable[[str], None] = lambda _: None,
+    dictionary_file: Path | None = None,
+    hitl: bool = False,
+    catalog_comments: bool = True,
 ) -> Record:
     """Roda `repetitions` vezes os casos e grava em `out`, que não pode existir ainda."""
     if not splits or set(splits) - set(BENCHMARK_SPLITS):
@@ -176,17 +190,40 @@ def run_benchmark(
     fingerprint = database_fingerprint(reference_db, snapshot)
     if fingerprint != suite.info.database_fingerprint:
         raise SuiteError("O banco não é o congelado pela suíte (impressão digital diferente).")
+    if dictionary_file is not None and not dictionary_file.is_file():
+        raise SuiteError(f"Dicionário não encontrado: {dictionary_file}.")
+    dictionary: Dictionary | None = None
+    if dictionary_file is not None or hitl:
+        try:
+            dictionary = Dictionary.load(
+                dictionary_file or out / "dicionario-inicial.json",
+                database=snapshot.database,
+                dialect=db.dialect,
+            )
+        except DictionaryError as exc:
+            raise SuiteError(str(exc)) from exc
     try:
         out.mkdir(parents=True, exist_ok=False)
     except FileExistsError as exc:
         raise SuiteError(f"A pasta de resultados já existe: {out}.") from exc
+    initial: Record | None = None
+    if dictionary is not None:
+        dictionary.path = out / "dicionario-inicial.json"
+        dictionary.save()
+        initial = {
+            "source": str(dictionary_file) if dictionary_file else None,
+            "sha256": dictionary.sha256(),
+            "validated": len(dictionary.entries(status="validated")),
+            "review_seconds": dictionary.review_seconds(),
+        }
+        dictionary.path = out / "dicionario-final.json"
 
     planned: list[Planned] = [(split, case) for split in splits for case in suite.cases[split]]
     references = {case.id: build_reference(reference_db, snapshot, case) for _, case in planned}
     audit = AuditLog(out / "audit.jsonl")
 
-    def ask(case: Case, log: AuditLog) -> AskResult:
-        agent = NL2SQLAgent(
+    def agent_for(case: Case, log: AuditLog) -> NL2SQLAgent:
+        return NL2SQLAgent(
             llm,
             db,
             snapshot,
@@ -196,8 +233,38 @@ def run_benchmark(
             num_predict=settings.num_predict,
             temperature=settings.temperature,
             seed=settings.seed,
+            dictionary=dictionary,
+            catalog_comments=catalog_comments,
         )
-        return agent.ask(case.question)
+
+    def ask(case: Case, log: AuditLog) -> AskResult:
+        return agent_for(case, log).ask(case.question)
+
+    def answer_clarification(case: Case, result: AskResult, record: Record) -> None:
+        """HITL simulado: só há resposta quando o caso tem uma leitura preferida."""
+        preferred = next((i for i in case.interpretations if i.preferred), None)
+        wanted = next((rows for ok, rows in references[case.id].interpretations if ok), None)
+        if preferred is None or wanted is None:
+            return
+        term = result.ambiguous_term or case.question
+        try:
+            resolved = agent_for(case, audit).resolve(
+                case.question, result, preferred.description, term=term
+            )
+        except DictionaryError:
+            term = case.question  # termo do modelo fora da pergunta: usa a pergunta inteira
+            resolved = agent_for(case, audit).resolve(
+                case.question, result, preferred.description, term=term
+            )
+        record.update(
+            hitl_answered=True,
+            hitl_term=term,
+            after_hitl_status=resolved.status,
+            after_hitl_correct=resolved.status == "success"
+            and not resolved.metadata.get("truncated")
+            and same_rows(wanted, normalize_rows(resolved.rows), ordered=case.ordered),
+            after_hitl_latency_ms=resolved.metadata.get("latency_ms"),
+        )
 
     started = dt.datetime.now(dt.UTC)
     # Aquecimento fora da medição: carrega o modelo. Usa o último caso para que, na ordem fixa,
@@ -214,6 +281,8 @@ def run_benchmark(
             for position, (split, case) in enumerate(sequence):
                 result = ask(case, audit)
                 record = evaluate(case, result, references[case.id], db.dialect)
+                if hitl and result.status == "clarification":
+                    answer_clarification(case, result, record)
                 record.update(
                     split=split,
                     repetition=repetition,
@@ -257,6 +326,16 @@ def run_benchmark(
             "num_predict": settings.num_predict,
             "max_rows": db.max_rows,
             "tables_in_prompt": last["tables_in_prompt"] if last else None,
+            "catalog_comments": catalog_comments,
+            "hitl": "simulado" if hitl else "desligado",
+            "dictionary": None
+            if dictionary is None or initial is None
+            else {
+                **initial,
+                "final_sha256": dictionary.sha256(),
+                "final_validated": len(dictionary.entries(status="validated")),
+                "terms_learned": sorted({r["hitl_term"] for r in records if r["hitl_answered"]}),
+            },
         },
         "environment": dict(environment or {}),
         "server": server,

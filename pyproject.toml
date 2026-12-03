@@ -1,7 +1,7 @@
 [project]
 name = "sql-agent"
 version = "0.1.0"
-description = "Local NL2SQL agent for legacy relational databases"
+description = "Local NL2SQL agent for relational databases"
 requires-python = ">=3.11,<3.15"
 dependencies = [
     "sqlalchemy>=2.0,<3",

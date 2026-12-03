@@ -22,6 +22,9 @@ uv run sql-agent check-cases        # confere os gabaritos no banco ativo, sem u
 uv run sql-agent benchmark                              # dev e validação, 3 repetições
 uv run sql-agent benchmark --ordem variada --rotulo x   # embaralha a ordem a cada repetição
 uv run sql-agent benchmark --conjunto dev --repeticoes 1
+uv run sql-agent benchmark --dicionario dicionarios/kibeleza.json --rotulo com-dicionario
+uv run sql-agent benchmark --hitl simulado --rotulo hitl
+uv run sql-agent benchmark --sem-comentarios --rotulo sem-documentacao
 ```
 
 Cada execução cria `kibeleza/results/<data>-<rótulo>/`:
@@ -42,6 +45,15 @@ Cada execução cria `kibeleza/results/<data>-<rótulo>/`:
 - **Commit:** rode a medição oficial sem alterações pendentes, para o relatório apontar uma versão.
 - **Hardware:** declarado em `hardware.json`; atualize ao trocar de máquina.
 - **Memória:** pico do processo do agente e tamanho do modelo carregado, informado pelo Ollama.
+
+- **Dicionário:** `--dicionario` copia o arquivo para `dicionario-inicial.json` na pasta de
+  resultados; o seu arquivo não muda. Sem a opção, não há dicionário.
+- **HITL simulado:** quando o agente pede esclarecimento num caso com leitura `preferred`, a
+  "pessoa" responde com a `description` dessa leitura. O termo aprendido vale para os casos e
+  repetições seguintes, e o estado final fica em `dicionario-final.json`. Um caso `clarify` cujo
+  termo já está no dicionário passa a exigir a resposta com a leitura preferida; perguntar de novo
+  conta como pausa repetida. Casos sem leitura preferida (como o `KB-DEV-011`) não são respondidos.
+- **Sem comentários:** `--sem-comentarios` esconde os comentários do catálogo do prompt.
 
 As definições de cada medida estão em `src/sql_agent/benchmark/metrics.py`.
 

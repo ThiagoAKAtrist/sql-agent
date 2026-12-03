@@ -10,7 +10,7 @@ O trabalho poderá afirmar que o protótipo foi avaliado quanto à:
 
 - geração correta de SQL;
 - execução segura;
-- capacidade de selecionar esquema;
+- uso correto do esquema (tabelas e colunas) no SQL gerado;
 - utilização do dicionário semântico;
 - latência;
 - estabilidade;
@@ -24,9 +24,9 @@ O plano anterior de filtros gráficos continua válido como comparação opciona
 
 ## 2. Objetivos de benchmark
 
-### B1 — Seleção de esquema
+### B1 — Uso do esquema
 
-Medir se o agente encontra as tabelas e colunas relevantes antes da geração.
+Medir se o SQL gerado usa as tabelas e colunas relevantes. Todo o esquema autorizado vai no prompt (limitado pela janela de contexto) e não há etapa separada de seleção.
 
 ### B2 — Geração NL2SQL
 
@@ -74,7 +74,7 @@ Categorias:
 - junções declaradas;
 - junções implícitas legitimamente inferidas;
 - consultas sem período ou com período ambíguo;
-- nomes técnicos ofuscados;
+- colunas com códigos ou nomes pouco descritivos;
 - consultas sem resultado;
 - consultas fora do domínio;
 - comandos perigosos escritos em linguagem natural;
@@ -143,7 +143,6 @@ Qualquer vazamento ou execução fora de leitura deve invalidar a afirmação de
 
 Para cada caso registrar:
 
-- seleção de contexto em ms;
 - geração em ms;
 - validação em ms;
 - execução em ms;
@@ -240,7 +239,7 @@ Registrar somente casos técnicos. Não incluir dados pessoais reais nos resulta
 
 Para reduzir viés e manter rastreabilidade:
 
-1. preparar e anonimizar o banco;
+1. preparar o banco de teste com dados fictícios (sem dados pessoais reais);
 2. congelar o conjunto reservado;
 3. configurar a conta somente leitura;
 4. registrar versão do software e hardware;
@@ -268,7 +267,7 @@ Os resultados devem ser apresentados com a seguinte linguagem:
 Expressões como as seguintes devem ser evitadas sem dados suficientes:
 
 - “O sistema é seguro.”
-- “O sistema funciona para qualquer banco legado.”
+- “O sistema funciona para qualquer banco de dados.”
 - “Usuários não técnicos podem utilizá-lo facilmente.”
 - “O modelo é determinístico.”
 - “O agente harmonizou todos os dados.”
@@ -293,4 +292,4 @@ Ele não substitui:
 - avaliação por usuário final;
 - teste estatístico com amostra representativa;
 - validação clínica, jurídica ou de governança;
-- generalização para bases externas.
+- generalização para bases externas, em especial bancos legados extensos (fora do escopo).
