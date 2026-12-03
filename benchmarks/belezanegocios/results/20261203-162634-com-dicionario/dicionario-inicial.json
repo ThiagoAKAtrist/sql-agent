@@ -1,0 +1,4193 @@
+{
+  "database": "belezanegocios",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Cidade",
+          "meaning": "Nome da cidade.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "3b8e644fc6a377df",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "local",
+            "cidade"
+          ],
+          "target": "cidadeuf.cidade",
+          "unit": "",
+          "updated_at": "2026-12-03T16:55:28+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Cidade",
+      "meaning": "Nome da cidade.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "3b8e644fc6a377df",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 3.3,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "local",
+        "cidade"
+      ],
+      "target": "cidadeuf.cidade",
+      "unit": "",
+      "updated_at": "2026-12-03T19:14:51+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Código de Usuário",
+          "meaning": "Identificador único do usuário que alterou o registro.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "3b8e644fc6a377df",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "id_usuario"
+          ],
+          "target": "cidadeuf.codigoUsuario",
+          "unit": "",
+          "updated_at": "2026-12-03T16:55:28+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Código de Usuário",
+      "meaning": "Identificador único do usuário que alterou o registro.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "3b8e644fc6a377df",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 14.3,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "id_usuario"
+      ],
+      "target": "cidadeuf.codigoUsuario",
+      "unit": "",
+      "updated_at": "2026-12-03T18:46:01+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Data de Alteração",
+          "meaning": "Data e hora em que o registro foi atualizado pela última vez.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "3b8e644fc6a377df",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "data_alteracao"
+          ],
+          "target": "cidadeuf.dataAlteracao",
+          "unit": "",
+          "updated_at": "2026-12-03T16:55:28+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Data de Alteração",
+      "meaning": "Data e hora em que o registro foi atualizado pela última vez.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "3b8e644fc6a377df",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 1.6,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "data_alteracao"
+      ],
+      "target": "cidadeuf.dataAlteracao",
+      "unit": "",
+      "updated_at": "2026-12-03T19:14:53+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "ID da Cidade e UF",
+          "meaning": "Identificador único da cidade e seu estado federativo.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "3b8e644fc6a377df",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "id"
+          ],
+          "target": "cidadeuf.idCidadeUF",
+          "unit": "",
+          "updated_at": "2026-12-03T16:55:28+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "ID da Cidade e UF",
+      "meaning": "Identificador único da cidade e seu estado federativo.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "3b8e644fc6a377df",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 1.9,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "id"
+      ],
+      "target": "cidadeuf.idCidadeUF",
+      "unit": "",
+      "updated_at": "2026-12-03T19:14:55+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "UF",
+          "meaning": "Sigla do estado federativo.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "3b8e644fc6a377df",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "estado",
+            "sigla"
+          ],
+          "target": "cidadeuf.uf",
+          "unit": "",
+          "updated_at": "2026-12-03T16:55:28+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "UF",
+      "meaning": "Sigla do estado federativo.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "3b8e644fc6a377df",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 2.0,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "estado",
+        "sigla"
+      ],
+      "target": "cidadeuf.uf",
+      "unit": "",
+      "updated_at": "2026-12-03T19:14:56+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Bairro",
+          "meaning": "O bairro onde o endereço está localizado.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "177f751f8ed2aef7",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "distrito",
+            "vila"
+          ],
+          "target": "endereco.bairro",
+          "unit": "",
+          "updated_at": "2026-12-03T16:55:35+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Bairro",
+      "meaning": "O bairro onde o endereço está localizado.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "177f751f8ed2aef7",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 1.6,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "distrito",
+        "vila"
+      ],
+      "target": "endereco.bairro",
+      "unit": "",
+      "updated_at": "2026-12-03T19:14:58+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "CEP",
+          "meaning": "O código de endereçamento postal do endereço.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "177f751f8ed2aef7",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "código postal"
+          ],
+          "target": "endereco.CEP",
+          "unit": "",
+          "updated_at": "2026-12-03T16:55:35+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "CEP",
+      "meaning": "O código de endereçamento postal do endereço.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "177f751f8ed2aef7",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 3.9,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "código postal"
+      ],
+      "target": "endereco.CEP",
+      "unit": "",
+      "updated_at": "2026-12-03T19:15:02+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Código do Usuário",
+          "meaning": "O código do usuário associado ao endereço.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "177f751f8ed2aef7",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "id usuário"
+          ],
+          "target": "endereco.codigoUsuario",
+          "unit": "",
+          "updated_at": "2026-12-03T16:55:35+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Código do Usuário",
+      "meaning": "Identificador único do usuário que alterou o registro.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "177f751f8ed2aef7",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 33.4,
+      "source": "human",
+      "status": "validated",
+      "synonyms": [
+        "id usuário"
+      ],
+      "target": "endereco.codigoUsuario",
+      "unit": "",
+      "updated_at": "2026-12-03T18:46:47+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Data de Alteração",
+          "meaning": "A data e hora em que o endereço foi alterado pela última vez.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "177f751f8ed2aef7",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "data de atualização"
+          ],
+          "target": "endereco.dataAlteracao",
+          "unit": "",
+          "updated_at": "2026-12-03T16:55:35+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Data de Alteração",
+      "meaning": "A data e hora em que o endereço foi alterado pela última vez.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "177f751f8ed2aef7",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 4.1,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "data de atualização"
+      ],
+      "target": "endereco.dataAlteracao",
+      "unit": "",
+      "updated_at": "2026-12-03T19:15:06+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "ID da Cidade/UF",
+          "meaning": "O identificador da cidade ou estado onde o endereço está localizado.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "177f751f8ed2aef7",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "id cidade",
+            "id estado"
+          ],
+          "target": "endereco.idCidadeUF",
+          "unit": "",
+          "updated_at": "2026-12-03T16:55:35+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "ID da Cidade/UF",
+      "meaning": "O identificador da cidade ou estado onde o endereço está localizado.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "177f751f8ed2aef7",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 1.8,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "id cidade",
+        "id estado"
+      ],
+      "target": "endereco.idCidadeUF",
+      "unit": "",
+      "updated_at": "2026-12-03T19:15:08+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "ID do Endereço",
+          "meaning": "O identificador único do endereço.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "177f751f8ed2aef7",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "id"
+          ],
+          "target": "endereco.idEndereco",
+          "unit": "",
+          "updated_at": "2026-12-03T16:55:35+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "ID do Endereço",
+      "meaning": "O identificador único do endereço.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "177f751f8ed2aef7",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 3.6,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "id"
+      ],
+      "target": "endereco.idEndereco",
+      "unit": "",
+      "updated_at": "2026-12-03T19:15:11+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Logradouro",
+          "meaning": "O nome do logradouro onde o endereço está localizado.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "177f751f8ed2aef7",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "rua",
+            "avenida",
+            "praça"
+          ],
+          "target": "endereco.logradouro",
+          "unit": "",
+          "updated_at": "2026-12-03T16:55:35+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Logradouro",
+      "meaning": "O nome do logradouro onde o endereço está localizado.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "177f751f8ed2aef7",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 2.9,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "rua",
+        "avenida",
+        "praça"
+      ],
+      "target": "endereco.logradouro",
+      "unit": "",
+      "updated_at": "2026-12-03T19:15:14+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Tipo de Logradouro",
+          "meaning": "O tipo de logradouro (Rua, Avenida, Praça, etc.).",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "177f751f8ed2aef7",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "tipo de rua",
+            "tipo de logradouro"
+          ],
+          "target": "endereco.tipologradouro",
+          "unit": "",
+          "updated_at": "2026-12-03T16:55:35+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Tipo de Logradouro",
+      "meaning": "O tipo de logradouro (Rua, Avenida, Praça, etc.).",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "177f751f8ed2aef7",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 7.2,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "tipo de rua",
+        "tipo de logradouro"
+      ],
+      "target": "endereco.tipologradouro",
+      "unit": "",
+      "updated_at": "2026-12-03T19:15:22+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Complemento",
+          "meaning": "Informações adicionais sobre o endereço.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "9e16836716765f50",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [],
+          "target": "enderecopessoa.complemento",
+          "unit": "",
+          "updated_at": "2026-12-03T16:55:41+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Complemento",
+      "meaning": "Informações adicionais sobre o endereço.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "9e16836716765f50",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 2.0,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [],
+      "target": "enderecopessoa.complemento",
+      "unit": "",
+      "updated_at": "2026-12-03T19:15:24+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Data de Alteração",
+          "meaning": "Data e hora em que o registro foi alterado pela última vez.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "9e16836716765f50",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [],
+          "target": "enderecopessoa.dataAlteracao",
+          "unit": "",
+          "updated_at": "2026-12-03T16:55:41+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Data de Alteração",
+      "meaning": "Data e hora em que o registro foi alterado pela última vez.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "9e16836716765f50",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 2.2,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [],
+      "target": "enderecopessoa.dataAlteracao",
+      "unit": "",
+      "updated_at": "2026-12-03T19:15:26+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "ID Endereço",
+          "meaning": "Identificador do endereço completo.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "9e16836716765f50",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [],
+          "target": "enderecopessoa.idEndereco",
+          "unit": "",
+          "updated_at": "2026-12-03T16:55:41+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "ID Endereço",
+      "meaning": "Identificador do endereço completo.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "9e16836716765f50",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 1.5,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [],
+      "target": "enderecopessoa.idEndereco",
+      "unit": "",
+      "updated_at": "2026-12-03T19:15:27+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "ID Endereço Pessoa",
+          "meaning": "Identificador único do registro de endereço de pessoa.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "9e16836716765f50",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [],
+          "target": "enderecopessoa.idenderecopessoa",
+          "unit": "",
+          "updated_at": "2026-12-03T16:55:41+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "ID Endereço Pessoa",
+      "meaning": "Identificador único do registro de endereço de pessoa.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "9e16836716765f50",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 8.4,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [],
+      "target": "enderecopessoa.idenderecopessoa",
+      "unit": "",
+      "updated_at": "2026-12-03T19:15:36+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "ID Pessoa",
+          "meaning": "Identificador da pessoa à qual o endereço pertence.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "9e16836716765f50",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "ID Usuário"
+          ],
+          "target": "enderecopessoa.idPessoa",
+          "unit": "",
+          "updated_at": "2026-12-03T16:55:41+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "ID Pessoa",
+      "meaning": "Identificador da pessoa à qual o endereço pertence.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "9e16836716765f50",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 2.4,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "ID Usuário"
+      ],
+      "target": "enderecopessoa.idPessoa",
+      "unit": "",
+      "updated_at": "2026-12-03T19:15:38+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Número",
+          "meaning": "Número da casa ou apartamento no endereço.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "9e16836716765f50",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [],
+          "target": "enderecopessoa.numero",
+          "unit": "",
+          "updated_at": "2026-12-03T16:55:41+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Número",
+      "meaning": "Número da casa ou apartamento no endereço.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "9e16836716765f50",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 2.8,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [],
+      "target": "enderecopessoa.numero",
+      "unit": "",
+      "updated_at": "2026-12-03T19:15:41+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Tipo de Endereço",
+          "meaning": "Identifica o tipo de endereço da pessoa (Cobrança, Entrega, Ambos).",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "9e16836716765f50",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "Tipo Endereço"
+          ],
+          "target": "enderecopessoa.tipo",
+          "unit": "",
+          "updated_at": "2026-12-03T16:55:41+00:00",
+          "values": {
+            "1": "Cobrança",
+            "2": "Entrega",
+            "3": "Ambos"
+          }
+        }
+      ],
+      "kind": "column",
+      "label": "Tipo de Endereço",
+      "meaning": "Identifica o tipo de endereço da pessoa (Cobrança, Entrega, Ambos).",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "9e16836716765f50",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 13.2,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "Tipo Endereço"
+      ],
+      "target": "enderecopessoa.tipo",
+      "unit": "",
+      "updated_at": "2026-12-03T19:15:54+00:00",
+      "values": {
+        "1": "Cobrança",
+        "2": "Entrega",
+        "3": "Ambos"
+      }
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Data de Alteração",
+          "meaning": "Data e hora em que o registro foi atualizado pela última vez.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "b31f19d990a0dace",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [],
+          "target": "funcionarioveiculo.dataAlteracao",
+          "unit": "",
+          "updated_at": "2026-12-03T16:55:47+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Data de Alteração",
+      "meaning": "Data e hora em que o registro foi atualizado pela última vez.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "b31f19d990a0dace",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 7.6,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [],
+      "target": "funcionarioveiculo.dataAlteracao",
+      "unit": "",
+      "updated_at": "2026-12-03T19:16:02+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "ID Funcionário Veículo",
+          "meaning": "Identificador único do relacionamento entre funcionário e veículo.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "b31f19d990a0dace",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [],
+          "target": "funcionarioveiculo.idFuncionarioveiculo",
+          "unit": "",
+          "updated_at": "2026-12-03T16:55:47+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "ID Funcionário Veículo",
+      "meaning": "Identificador único do relacionamento entre funcionário e veículo.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "b31f19d990a0dace",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 2.3,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [],
+      "target": "funcionarioveiculo.idFuncionarioveiculo",
+      "unit": "",
+      "updated_at": "2026-12-03T19:16:04+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "ID Pessoa",
+          "meaning": "Identificador da pessoa associada ao veículo.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "b31f19d990a0dace",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "ID Funcionário"
+          ],
+          "target": "funcionarioveiculo.idPessoa",
+          "unit": "",
+          "updated_at": "2026-12-03T16:55:47+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "ID Pessoa",
+      "meaning": "Identificador da pessoa associada ao veículo.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "b31f19d990a0dace",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 1.6,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "ID Funcionário"
+      ],
+      "target": "funcionarioveiculo.idPessoa",
+      "unit": "",
+      "updated_at": "2026-12-03T19:16:06+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "ID Veículo",
+          "meaning": "Identificador do veículo associado ao funcionário.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "b31f19d990a0dace",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [],
+          "target": "funcionarioveiculo.idVeiculo",
+          "unit": "",
+          "updated_at": "2026-12-03T16:55:47+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "ID Veículo",
+      "meaning": "Identificador do veículo associado ao funcionário.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "b31f19d990a0dace",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 1.9,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [],
+      "target": "funcionarioveiculo.idVeiculo",
+      "unit": "",
+      "updated_at": "2026-12-03T19:16:07+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Início de Uso",
+          "meaning": "Data e hora em que o veículo foi atribuído ao funcionário.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "b31f19d990a0dace",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [],
+          "target": "funcionarioveiculo.inicio_uso",
+          "unit": "",
+          "updated_at": "2026-12-03T16:55:47+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Início de Uso",
+      "meaning": "Data e hora em que o veículo foi atribuído ao funcionário.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "b31f19d990a0dace",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 2.6,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [],
+      "target": "funcionarioveiculo.inicio_uso",
+      "unit": "",
+      "updated_at": "2026-12-03T19:16:10+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Término de Uso",
+          "meaning": "Data e hora em que o veículo foi devolvido ao estoque ou retirado do uso do funcionário.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "b31f19d990a0dace",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [],
+          "target": "funcionarioveiculo.termino_uso",
+          "unit": "",
+          "updated_at": "2026-12-03T16:55:47+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Término de Uso",
+      "meaning": "Data e hora em que o veículo foi devolvido ao estoque ou retirado do uso do funcionário.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "b31f19d990a0dace",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 0.9,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [],
+      "target": "funcionarioveiculo.termino_uso",
+      "unit": "",
+      "updated_at": "2026-12-03T19:16:11+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Código de Usuário",
+          "meaning": "Código do usuário que realizou a negociação.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "7f371648fcbf02a1",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "ID do usuário",
+            "código do usuário"
+          ],
+          "target": "negociacao.codigoUsuario",
+          "unit": "",
+          "updated_at": "2026-12-03T16:55:55+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Código de Usuário",
+      "meaning": "Identificador único do usuário que alterou o registro.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "7f371648fcbf02a1",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 23.5,
+      "source": "human",
+      "status": "validated",
+      "synonyms": [
+        "ID do usuário",
+        "código do usuário"
+      ],
+      "target": "negociacao.codigoUsuario",
+      "unit": "",
+      "updated_at": "2026-12-03T18:48:18+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Data de Alteração",
+          "meaning": "Data e hora em que a negociação foi última alterada.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "7f371648fcbf02a1",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "data de atualização",
+            "data de modificação"
+          ],
+          "target": "negociacao.dataAlteracao",
+          "unit": "data e hora",
+          "updated_at": "2026-12-03T16:55:55+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Data de Alteração",
+      "meaning": "Data e hora em que a negociação foi última alterada.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "7f371648fcbf02a1",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 3.1,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "data de atualização",
+        "data de modificação"
+      ],
+      "target": "negociacao.dataAlteracao",
+      "unit": "data e hora",
+      "updated_at": "2026-12-03T19:16:14+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "ID Pedido",
+          "meaning": "Identificador único da negociação.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "7f371648fcbf02a1",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "número de pedido",
+            "ordem de compra"
+          ],
+          "target": "negociacao.idPedido",
+          "unit": "",
+          "updated_at": "2026-12-03T16:55:55+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "ID Pedido",
+      "meaning": "Identificador único da negociação.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "7f371648fcbf02a1",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 5.0,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "número de pedido",
+        "ordem de compra"
+      ],
+      "target": "negociacao.idPedido",
+      "unit": "",
+      "updated_at": "2026-12-03T19:16:19+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "ID Cliente",
+          "meaning": "Identificador da pessoa que realizou a negociação.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "7f371648fcbf02a1",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "ID do cliente",
+            "ID do comprador"
+          ],
+          "target": "negociacao.idPessoaCliente",
+          "unit": "",
+          "updated_at": "2026-12-03T16:55:55+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "ID Cliente",
+      "meaning": "Identificador da pessoa que realizou a negociação.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "7f371648fcbf02a1",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 3.2,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "ID do cliente",
+        "ID do comprador"
+      ],
+      "target": "negociacao.idPessoaCliente",
+      "unit": "",
+      "updated_at": "2026-12-03T19:16:22+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "ID Vendedor",
+          "meaning": "Identificador da pessoa que realizou a negociação.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "7f371648fcbf02a1",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "ID do vendedor",
+            "ID do revendedor"
+          ],
+          "target": "negociacao.idPessoaVendedor",
+          "unit": "",
+          "updated_at": "2026-12-03T16:55:55+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "ID Vendedor",
+      "meaning": "Identificador da pessoa que realizou a negociação.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "7f371648fcbf02a1",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 1.8,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "ID do vendedor",
+        "ID do revendedor"
+      ],
+      "target": "negociacao.idPessoaVendedor",
+      "unit": "",
+      "updated_at": "2026-12-03T19:16:24+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "ID Setor",
+          "meaning": "Identificador do setor responsável pela negociação.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "7f371648fcbf02a1",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "ID do departamento",
+            "ID da área"
+          ],
+          "target": "negociacao.idSetor",
+          "unit": "",
+          "updated_at": "2026-12-03T16:55:55+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "ID Setor",
+      "meaning": "Identificador do setor responsável pela negociação.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "7f371648fcbf02a1",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 11.2,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "ID do departamento",
+        "ID da área"
+      ],
+      "target": "negociacao.idSetor",
+      "unit": "",
+      "updated_at": "2026-12-03T19:16:35+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "ID Tipo Pagamento",
+          "meaning": "Identificador do tipo de pagamento utilizado na negociação.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "7f371648fcbf02a1",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "ID do método de pagamento",
+            "ID do tipo de pagamento"
+          ],
+          "target": "negociacao.idtipopagamento",
+          "unit": "",
+          "updated_at": "2026-12-03T16:55:55+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "ID Tipo Pagamento",
+      "meaning": "Identificador do tipo de pagamento utilizado na negociação.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "7f371648fcbf02a1",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 6.0,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "ID do método de pagamento",
+        "ID do tipo de pagamento"
+      ],
+      "target": "negociacao.idtipopagamento",
+      "unit": "",
+      "updated_at": "2026-12-03T19:16:41+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Prazo de Entrega",
+          "meaning": "Data em que o cliente espera receber o produto.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "7f371648fcbf02a1",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "data de entrega",
+            "data de recebimento"
+          ],
+          "target": "negociacao.prazoentrega",
+          "unit": "data",
+          "updated_at": "2026-12-03T16:55:55+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Prazo de Entrega",
+      "meaning": "Data em que o cliente espera receber o produto.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "7f371648fcbf02a1",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 5.5,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "data de entrega",
+        "data de recebimento"
+      ],
+      "target": "negociacao.prazoentrega",
+      "unit": "data",
+      "updated_at": "2026-12-03T19:16:47+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Valor Total",
+          "meaning": "Valor total da negociação, incluindo impostos e descontos.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "7f371648fcbf02a1",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "valor final",
+            "total"
+          ],
+          "target": "negociacao.valortotal",
+          "unit": "R$",
+          "updated_at": "2026-12-03T16:55:55+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Valor Total",
+      "meaning": "Valor total da negociação, incluindo impostos e descontos.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "7f371648fcbf02a1",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 6.4,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "valor final",
+        "total"
+      ],
+      "target": "negociacao.valortotal",
+      "unit": "R$",
+      "updated_at": "2026-12-03T19:16:53+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Código do Usuário",
+          "meaning": "Identificador do usuário que realizou a alteração no registro.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "6875d0c070064652",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "Código Usuário"
+          ],
+          "target": "negociacaoproduto.codigoUsuario",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:02+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Código do Usuário",
+      "meaning": "Identificador do usuário que realizou a alteração no registro.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "6875d0c070064652",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 9.0,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "Código Usuário"
+      ],
+      "target": "negociacaoproduto.codigoUsuario",
+      "unit": "",
+      "updated_at": "2026-12-03T19:17:02+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Data de Alteração",
+          "meaning": "Data e hora em que o registro foi alterado pela última vez.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "6875d0c070064652",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "Data Alteração"
+          ],
+          "target": "negociacaoproduto.dataAlteracao",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:02+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Data de Alteração",
+      "meaning": "Data e hora em que o registro foi alterado pela última vez.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "6875d0c070064652",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 1.6,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "Data Alteração"
+      ],
+      "target": "negociacaoproduto.dataAlteracao",
+      "unit": "",
+      "updated_at": "2026-12-03T19:17:04+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "ID do Pedido",
+          "meaning": "Identificador do pedido ao qual o item pertence.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "6875d0c070064652",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "ID Pedido"
+          ],
+          "target": "negociacaoproduto.idPedido",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:02+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "ID do Pedido",
+      "meaning": "Identificador do pedido ao qual o item pertence.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "6875d0c070064652",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 1.3,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "ID Pedido"
+      ],
+      "target": "negociacaoproduto.idPedido",
+      "unit": "",
+      "updated_at": "2026-12-03T19:17:05+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "ID do Item de Pedido",
+          "meaning": "Identificador único para cada item de pedido.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "6875d0c070064652",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "ID Item"
+          ],
+          "target": "negociacaoproduto.idPedidoProduto",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:02+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "ID do Item de Pedido",
+      "meaning": "Identificador único para cada item de pedido.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "6875d0c070064652",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 1.8,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "ID Item"
+      ],
+      "target": "negociacaoproduto.idPedidoProduto",
+      "unit": "",
+      "updated_at": "2026-12-03T19:17:07+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "ID do Produto",
+          "meaning": "Identificador do produto incluído no pedido.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "6875d0c070064652",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "ID Produto"
+          ],
+          "target": "negociacaoproduto.idProduto",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:02+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "ID do Produto",
+      "meaning": "Identificador do produto incluído no pedido.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "6875d0c070064652",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 1.2,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "ID Produto"
+      ],
+      "target": "negociacaoproduto.idProduto",
+      "unit": "",
+      "updated_at": "2026-12-03T19:17:08+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Quantidade",
+          "meaning": "Quantidade de unidades do produto no pedido.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "6875d0c070064652",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "Qtde"
+          ],
+          "target": "negociacaoproduto.quantidade",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:02+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Quantidade",
+      "meaning": "Quantidade de unidades do produto no pedido.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "6875d0c070064652",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 1.2,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "Qtde"
+      ],
+      "target": "negociacaoproduto.quantidade",
+      "unit": "",
+      "updated_at": "2026-12-03T19:17:09+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Total do Produto",
+          "meaning": "Valor total do produto no pedido (quantidade * valor unitário).",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "6875d0c070064652",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "Total"
+          ],
+          "target": "negociacaoproduto.totalproduto",
+          "unit": "R$",
+          "updated_at": "2026-12-03T16:56:02+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Total do Produto",
+      "meaning": "Valor total do produto no pedido (quantidade * valor unitário).",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "6875d0c070064652",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 6.8,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "Total"
+      ],
+      "target": "negociacaoproduto.totalproduto",
+      "unit": "R$",
+      "updated_at": "2026-12-03T19:17:16+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Valor Unitário",
+          "meaning": "Preço unitário do produto no pedido.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "6875d0c070064652",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "Preço Unitário"
+          ],
+          "target": "negociacaoproduto.valorunitario",
+          "unit": "R$",
+          "updated_at": "2026-12-03T16:56:02+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Valor Unitário",
+      "meaning": "Preço unitário do produto no pedido.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "6875d0c070064652",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 1.9,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "Preço Unitário"
+      ],
+      "target": "negociacaoproduto.valorunitario",
+      "unit": "R$",
+      "updated_at": "2026-12-03T19:17:18+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Data de Alteração",
+          "meaning": "Data e hora em que o registro da pessoa foi atualizado pela última vez.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "77728fd166e5e28f",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [],
+          "target": "pessoa.dataAlteracao",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:11+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Data de Alteração",
+      "meaning": "Data e hora em que o registro da pessoa foi atualizado pela última vez.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "77728fd166e5e28f",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 3.8,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [],
+      "target": "pessoa.dataAlteracao",
+      "unit": "",
+      "updated_at": "2026-12-03T19:17:22+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "E-mail",
+          "meaning": "Endereço de e-mail da pessoa.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "77728fd166e5e28f",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "email",
+            "e-mail"
+          ],
+          "target": "pessoa.email",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:11+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "E-mail",
+      "meaning": "Endereço de e-mail da pessoa.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "77728fd166e5e28f",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 1.2,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "email",
+        "e-mail"
+      ],
+      "target": "pessoa.email",
+      "unit": "",
+      "updated_at": "2026-12-03T19:17:23+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Gerente Regional",
+          "meaning": "Indica se a pessoa é o gerente da região a qual está vinculado.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "77728fd166e5e28f",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "gerente",
+            "coordenador"
+          ],
+          "target": "pessoa.gerenteRegional",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:11+00:00",
+          "values": {
+            "0": "Não é gerente",
+            "1": "É gerente"
+          }
+        }
+      ],
+      "kind": "column",
+      "label": "Gerente Regional",
+      "meaning": "Indica se a pessoa é o gerente da região a qual está vinculado.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "77728fd166e5e28f",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 11.2,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "gerente",
+        "coordenador"
+      ],
+      "target": "pessoa.gerenteRegional",
+      "unit": "",
+      "updated_at": "2026-12-03T19:17:34+00:00",
+      "values": {
+        "0": "Não é gerente",
+        "1": "É gerente"
+      }
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "ID da Pessoa",
+          "meaning": "Identificador único da pessoa no sistema.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "77728fd166e5e28f",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "ID",
+            "pessoaID"
+          ],
+          "target": "pessoa.idPessoa",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:11+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "ID da Pessoa",
+      "meaning": "Identificador único da pessoa no sistema.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "77728fd166e5e28f",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 3.6,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "ID",
+        "pessoaID"
+      ],
+      "target": "pessoa.idPessoa",
+      "unit": "",
+      "updated_at": "2026-12-03T19:17:38+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "ID da Região/Setor",
+          "meaning": "Identificador da região/setor à qual a pessoa está vinculada.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "77728fd166e5e28f",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "região",
+            "setor"
+          ],
+          "target": "pessoa.idRegiaoSetor",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:11+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "ID da Região/Setor",
+      "meaning": "Identificador da região/setor à qual a pessoa está vinculada.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "77728fd166e5e28f",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 4.2,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "região",
+        "setor"
+      ],
+      "target": "pessoa.idRegiaoSetor",
+      "unit": "",
+      "updated_at": "2026-12-03T19:17:42+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Nome",
+          "meaning": "Nome completo da pessoa.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "77728fd166e5e28f",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "nome",
+            "full name"
+          ],
+          "target": "pessoa.Nome",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:11+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Nome",
+      "meaning": "Nome completo da pessoa.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "77728fd166e5e28f",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 1.0,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "nome",
+        "full name"
+      ],
+      "target": "pessoa.Nome",
+      "unit": "",
+      "updated_at": "2026-12-03T19:17:43+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Quantidade de Pedidos Emitidos",
+          "meaning": "Quantidade de pedidos que o vendedor já realizou no sistema.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "77728fd166e5e28f",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "pedidos",
+            "vendas"
+          ],
+          "target": "pessoa.quantidadePedidoEmetido",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:11+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Quantidade de Pedidos Emitidos",
+      "meaning": "Quantidade de pedidos que o vendedor já realizou no sistema.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "77728fd166e5e28f",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 12.7,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "pedidos",
+        "vendas"
+      ],
+      "target": "pessoa.quantidadePedidoEmetido",
+      "unit": "",
+      "updated_at": "2026-12-03T19:17:56+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Telefone",
+          "meaning": "Número de telefone da pessoa.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "77728fd166e5e28f",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "tel",
+            "contact"
+          ],
+          "target": "pessoa.telefone",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:11+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Telefone",
+      "meaning": "Número de telefone da pessoa.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "77728fd166e5e28f",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 5.4,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "tel",
+        "contact"
+      ],
+      "target": "pessoa.telefone",
+      "unit": "",
+      "updated_at": "2026-12-03T19:18:01+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Tipo",
+          "meaning": "Identifica o tipo do cadastro da pessoa, sendo 1 para funcionário e 2 para cliente.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "77728fd166e5e28f",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "categoria",
+            "tipo de pessoa"
+          ],
+          "target": "pessoa.tipo",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:11+00:00",
+          "values": {
+            "1": "Funcionário",
+            "2": "Cliente"
+          }
+        }
+      ],
+      "kind": "column",
+      "label": "Tipo",
+      "meaning": "Identifica o tipo do cadastro da pessoa, sendo 1 para funcionário e 2 para cliente.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "77728fd166e5e28f",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 6.8,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "categoria",
+        "tipo de pessoa"
+      ],
+      "target": "pessoa.tipo",
+      "unit": "",
+      "updated_at": "2026-12-03T19:18:08+00:00",
+      "values": {
+        "1": "Funcionário",
+        "2": "Cliente"
+      }
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Código do Usuário",
+          "meaning": "Identificador do usuário que criou ou alterou o produto.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "6d2f30198f88281c",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "ID do Usuário"
+          ],
+          "target": "produto.codigoUsuario",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:16+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Código do Usuário",
+      "meaning": "Identificador do usuário operador do que realizou a criação ou alteração no sistema.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "6d2f30198f88281c",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 36.9,
+      "source": "human",
+      "status": "validated",
+      "synonyms": [
+        "ID do Usuário"
+      ],
+      "target": "produto.codigoUsuario",
+      "unit": "",
+      "updated_at": "2026-12-03T19:20:15+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Data de Alteração",
+          "meaning": "Data e hora em que o produto foi atualizado pela última vez.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "6d2f30198f88281c",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "Data de Modificação"
+          ],
+          "target": "produto.dataAlteracao",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:16+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Data de Alteração",
+      "meaning": "Data e hora em que o produto foi atualizado pela última vez.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "6d2f30198f88281c",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 2.9,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "Data de Modificação"
+      ],
+      "target": "produto.dataAlteracao",
+      "unit": "",
+      "updated_at": "2026-12-03T19:20:18+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Descrição",
+          "meaning": "Detalhes sobre o produto, como nome, características e especificações.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "6d2f30198f88281c",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "Nome do Produto"
+          ],
+          "target": "produto.descricao",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:16+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Descrição",
+      "meaning": "Detalhes sobre o produto, como nome, características e especificações.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "6d2f30198f88281c",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 6.2,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "Nome do Produto"
+      ],
+      "target": "produto.descricao",
+      "unit": "",
+      "updated_at": "2026-12-03T19:20:25+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "ID do Produto",
+          "meaning": "Identificador único do produto no sistema.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "6d2f30198f88281c",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "Código do Produto"
+          ],
+          "target": "produto.idProduto",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:16+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "ID do Produto",
+      "meaning": "Identificador único do produto no sistema.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "6d2f30198f88281c",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 1.6,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "Código do Produto"
+      ],
+      "target": "produto.idProduto",
+      "unit": "",
+      "updated_at": "2026-12-03T19:20:26+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Quantidade Vendida",
+          "meaning": "Número total de unidades do produto que foram vendidas.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "6d2f30198f88281c",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "Quantidade"
+          ],
+          "target": "produto.quantidadeVendida",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:16+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Quantidade Vendida",
+      "meaning": "Número total de unidades do produto que foram vendidas.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "6d2f30198f88281c",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 3.6,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "Quantidade"
+      ],
+      "target": "produto.quantidadeVendida",
+      "unit": "",
+      "updated_at": "2026-12-03T19:20:30+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Valor",
+          "meaning": "Preço do produto em reais.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "6d2f30198f88281c",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "Preço"
+          ],
+          "target": "produto.valor",
+          "unit": "R$",
+          "updated_at": "2026-12-03T16:56:16+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Valor",
+      "meaning": "Preço do produto em reais.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "6d2f30198f88281c",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 1.5,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "Preço"
+      ],
+      "target": "produto.valor",
+      "unit": "R$",
+      "updated_at": "2026-12-03T19:20:31+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Código do Usuário",
+          "meaning": "Identificador do usuário que realizou a alteração.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "51b7d5598250966d",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [],
+          "target": "regiaosetor.codigoUsuario",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:20+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Código do Usuário",
+      "meaning": "Identificador do usuário que realizou a alteração.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "51b7d5598250966d",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 2.9,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [],
+      "target": "regiaosetor.codigoUsuario",
+      "unit": "",
+      "updated_at": "2026-12-03T19:20:34+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Data da Alteração",
+          "meaning": "Data e hora em que a registro foi atualizado pela última vez.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "51b7d5598250966d",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [],
+          "target": "regiaosetor.dataAlteracao",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:20+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Data da Alteração",
+      "meaning": "Data e hora em que a registro foi atualizado pela última vez.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "51b7d5598250966d",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 1.4,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [],
+      "target": "regiaosetor.dataAlteracao",
+      "unit": "",
+      "updated_at": "2026-12-03T19:20:36+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "ID da Cidade/UF",
+          "meaning": "Identificador da cidade ou unidade federativa associada.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "51b7d5598250966d",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "cidade",
+            "uf"
+          ],
+          "target": "regiaosetor.idCidadeUF",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:20+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "ID da Cidade/UF",
+      "meaning": "Identificador da cidade ou unidade federativa associada.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "51b7d5598250966d",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 1.7,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "cidade",
+        "uf"
+      ],
+      "target": "regiaosetor.idCidadeUF",
+      "unit": "",
+      "updated_at": "2026-12-03T19:20:37+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "ID da Região Setor",
+          "meaning": "Identificador único da associação entre região e setor.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "51b7d5598250966d",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [],
+          "target": "regiaosetor.idRegiaoSetor",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:20+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "ID da Região Setor",
+      "meaning": "Identificador único da associação entre região e setor.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "51b7d5598250966d",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 2.0,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [],
+      "target": "regiaosetor.idRegiaoSetor",
+      "unit": "",
+      "updated_at": "2026-12-03T19:20:39+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "ID do Setor",
+          "meaning": "Identificador do setor associado à região.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "51b7d5598250966d",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "setor"
+          ],
+          "target": "regiaosetor.idSetor",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:20+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "ID do Setor",
+      "meaning": "Identificador do setor associado à região.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "51b7d5598250966d",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 2.2,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "setor"
+      ],
+      "target": "regiaosetor.idSetor",
+      "unit": "",
+      "updated_at": "2026-12-03T19:20:42+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Código do Usuário",
+          "meaning": "Identificador único do usuário que alterou o registro.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "288262623d53ae68",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "ID do Usuário"
+          ],
+          "target": "setor.codigoUsuario",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:24+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Código do Usuário",
+      "meaning": "Identificador único do usuário que alterou o registro.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "288262623d53ae68",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 1.8,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "ID do Usuário"
+      ],
+      "target": "setor.codigoUsuario",
+      "unit": "",
+      "updated_at": "2026-12-03T19:20:43+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Data de Alteração",
+          "meaning": "Data e hora em que o registro foi atualizado pela última vez.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "288262623d53ae68",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "Data de Modificação"
+          ],
+          "target": "setor.dataAlteracao",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:24+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Data de Alteração",
+      "meaning": "Data e hora em que o registro foi atualizado pela última vez.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "288262623d53ae68",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 1.7,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "Data de Modificação"
+      ],
+      "target": "setor.dataAlteracao",
+      "unit": "",
+      "updated_at": "2026-12-03T19:20:45+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Descrição",
+          "meaning": "Nome ou descrição do setor.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "288262623d53ae68",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "Nome do Setor"
+          ],
+          "target": "setor.descricao",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:24+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Descrição",
+      "meaning": "Nome ou descrição do setor.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "288262623d53ae68",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 1.7,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "Nome do Setor"
+      ],
+      "target": "setor.descricao",
+      "unit": "",
+      "updated_at": "2026-12-03T19:20:47+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "ID do Setor",
+          "meaning": "Identificador único do setor.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "288262623d53ae68",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "Código do Setor"
+          ],
+          "target": "setor.idSetor",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:24+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "ID do Setor",
+      "meaning": "Identificador único do setor.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "288262623d53ae68",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 2.1,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "Código do Setor"
+      ],
+      "target": "setor.idSetor",
+      "unit": "",
+      "updated_at": "2026-12-03T19:20:49+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Código do Usuário",
+          "meaning": "Código do usuário que alterou a descrição do tipo de pagamento.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "facbbbbabfe5f71e",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "Código Usuário",
+            "ID Usuário"
+          ],
+          "target": "tipopagamento.codigoUsuario",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:28+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Código do Usuário",
+      "meaning": "Código do usuário que alterou a descrição do tipo de pagamento.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "facbbbbabfe5f71e",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 8.9,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "Código Usuário",
+        "ID Usuário"
+      ],
+      "target": "tipopagamento.codigoUsuario",
+      "unit": "",
+      "updated_at": "2026-12-03T19:20:58+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Data de Alteração",
+          "meaning": "Data e hora em que a descrição do tipo de pagamento foi alterada.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "facbbbbabfe5f71e",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "Data Alteração",
+            "Data Atualização"
+          ],
+          "target": "tipopagamento.dataAlteracao",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:28+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Data de Alteração",
+      "meaning": "Data e hora em que a descrição do tipo de pagamento foi alterada.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "facbbbbabfe5f71e",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 1.8,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "Data Alteração",
+        "Data Atualização"
+      ],
+      "target": "tipopagamento.dataAlteracao",
+      "unit": "",
+      "updated_at": "2026-12-03T19:21:00+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Descrição",
+          "meaning": "Descrição detalhada do tipo de pagamento.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "facbbbbabfe5f71e",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "Descrição Tipo Pagamento",
+            "Descrição Pagamento"
+          ],
+          "target": "tipopagamento.descricao",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:28+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Descrição",
+      "meaning": "Descrição detalhada do tipo de pagamento.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "facbbbbabfe5f71e",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 2.7,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "Descrição Tipo Pagamento",
+        "Descrição Pagamento"
+      ],
+      "target": "tipopagamento.descricao",
+      "unit": "",
+      "updated_at": "2026-12-03T19:21:02+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "ID do Tipo de Pagamento",
+          "meaning": "Identificador único para cada tipo de pagamento.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "facbbbbabfe5f71e",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "ID Tipo Pagamento",
+            "ID Pagamento"
+          ],
+          "target": "tipopagamento.idtipopagamento",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:28+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "ID do Tipo de Pagamento",
+      "meaning": "Identificador único para cada tipo de pagamento.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "facbbbbabfe5f71e",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 2.4,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "ID Tipo Pagamento",
+        "ID Pagamento"
+      ],
+      "target": "tipopagamento.idtipopagamento",
+      "unit": "",
+      "updated_at": "2026-12-03T19:21:05+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Código do Usuário",
+          "meaning": "Identifica o usuário associado ao veículo.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "b34eac13a2d29120",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "idUsuario"
+          ],
+          "target": "veiculo.codigoUsuario",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:34+00:00",
+          "values": {}
+        },
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Rótulo para auditoria para identificar o usuário operador que realizou cadastros ou modificações naquele registro",
+          "meaning": "Rótulo para auditoria para identificar o usuário operador que realizou cadastros ou modificações naquele registro",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "b34eac13a2d29120",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": 495.6,
+          "source": "human",
+          "status": "validated",
+          "synonyms": [
+            "idUsuario"
+          ],
+          "target": "veiculo.codigoUsuario",
+          "unit": "",
+          "updated_at": "2026-12-03T17:06:15+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Código do Usuário",
+      "meaning": "Campo de auditoria para identificar o usuário operador que realizou cadastros ou modificações naquele registro",
+      "origin": {},
+      "relations": [],
+      "review_seconds": null,
+      "source": "human",
+      "status": "validated",
+      "synonyms": [
+        "idUsuario"
+      ],
+      "target": "veiculo.codigoUsuario",
+      "unit": "",
+      "updated_at": "2026-12-03T17:27:53+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Data de Alteração",
+          "meaning": "Data e hora em que o registro do veículo foi atualizado pela última vez.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "b34eac13a2d29120",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [],
+          "target": "veiculo.dataAlteracao",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:34+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Data de Alteração",
+      "meaning": "Data e hora em que o registro do veículo foi atualizado pela última vez.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "b34eac13a2d29120",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 13.1,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [],
+      "target": "veiculo.dataAlteracao",
+      "unit": "",
+      "updated_at": "2026-12-03T17:06:28+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Descrição",
+          "meaning": "Informações adicionais sobre o veículo.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "b34eac13a2d29120",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [],
+          "target": "veiculo.descricao",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:34+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Descrição",
+      "meaning": "Informações adicionais sobre o veículo.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "b34eac13a2d29120",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 15.7,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [],
+      "target": "veiculo.descricao",
+      "unit": "",
+      "updated_at": "2026-12-03T17:06:44+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Disponível",
+          "meaning": "Indica se o veículo está disponível para alocação (0 - Sim, 1 - Não).",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "b34eac13a2d29120",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "alocado",
+            "status"
+          ],
+          "target": "veiculo.disponivel",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:34+00:00",
+          "values": {
+            "0": "Sim (Sem vinculo ativo)",
+            "1": "Não (encontra-se com vinculo ativo)"
+          }
+        }
+      ],
+      "kind": "column",
+      "label": "Disponível",
+      "meaning": "Indica se o veículo está disponível para alocação (0 - Sim, 1 - Não).",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "b34eac13a2d29120",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 7.7,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "alocado",
+        "status"
+      ],
+      "target": "veiculo.disponivel",
+      "unit": "",
+      "updated_at": "2026-12-03T17:06:52+00:00",
+      "values": {
+        "0": "Sim (Sem vinculo ativo)",
+        "1": "Não (encontra-se com vinculo ativo)"
+      }
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "ID do Veículo",
+          "meaning": "Identificador único do veículo.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "b34eac13a2d29120",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [
+            "veiculoId"
+          ],
+          "target": "veiculo.idVeiculo",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:34+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "ID do Veículo",
+      "meaning": "Identificador único do veículo.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "b34eac13a2d29120",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 3.9,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [
+        "veiculoId"
+      ],
+      "target": "veiculo.idVeiculo",
+      "unit": "",
+      "updated_at": "2026-12-03T17:06:56+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Número de Vezes Alocado",
+          "meaning": "Quantidade de vezes que o veículo foi alocado.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "b34eac13a2d29120",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [],
+          "target": "veiculo.numeroVezesAlocado",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:34+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Número de Vezes Alocado",
+      "meaning": "Quantidade de vezes que o veículo foi alocado.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "b34eac13a2d29120",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 2.7,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [],
+      "target": "veiculo.numeroVezesAlocado",
+      "unit": "",
+      "updated_at": "2026-12-03T17:06:58+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "column",
+          "label": "Placa",
+          "meaning": "Placa do veículo.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "b34eac13a2d29120",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [],
+          "target": "veiculo.placa",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:34+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "column",
+      "label": "Placa",
+      "meaning": "Placa do veículo.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "b34eac13a2d29120",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 3.1,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [],
+      "target": "veiculo.placa",
+      "unit": "",
+      "updated_at": "2026-12-03T17:07:01+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "table",
+          "label": "Cidade e UF",
+          "meaning": "Representa uma cidade e seu estado federativo.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "3b8e644fc6a377df",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [],
+          "target": "cidadeuf",
+          "unit": "",
+          "updated_at": "2026-12-03T16:55:28+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "table",
+      "label": "Cidade e UF",
+      "meaning": "Representa uma cidade e seu estado federativo.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "3b8e644fc6a377df",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 3.2,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [],
+      "target": "cidadeuf",
+      "unit": "",
+      "updated_at": "2026-12-03T19:21:08+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "table",
+          "label": "Endereço",
+          "meaning": "Representa um endereço de uma pessoa ou local.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "177f751f8ed2aef7",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [],
+          "target": "endereco",
+          "unit": "",
+          "updated_at": "2026-12-03T16:55:35+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "table",
+      "label": "Endereço",
+      "meaning": "Representa um endereço de uma pessoa ou local.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "177f751f8ed2aef7",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 1.1,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [],
+      "target": "endereco",
+      "unit": "",
+      "updated_at": "2026-12-03T19:21:09+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "table",
+          "label": "Endereço de Pessoa",
+          "meaning": "Representa um endereço associado a uma pessoa.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "9e16836716765f50",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [],
+          "target": "enderecopessoa",
+          "unit": "",
+          "updated_at": "2026-12-03T16:55:41+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "table",
+      "label": "Endereço de Pessoa",
+      "meaning": "Representa um endereço associado a uma pessoa.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "9e16836716765f50",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 1.3,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [],
+      "target": "enderecopessoa",
+      "unit": "",
+      "updated_at": "2026-12-03T19:21:10+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "table",
+          "label": "Funcionário Veículo",
+          "meaning": "Relacionamento entre um funcionário e um veículo que ele utiliza.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "b31f19d990a0dace",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [],
+          "target": "funcionarioveiculo",
+          "unit": "",
+          "updated_at": "2026-12-03T16:55:47+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "table",
+      "label": "Funcionário Veículo",
+      "meaning": "Relacionamento entre um funcionário e um veículo que ele utiliza.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "b31f19d990a0dace",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 1.2,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [],
+      "target": "funcionarioveiculo",
+      "unit": "",
+      "updated_at": "2026-12-03T19:21:12+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "table",
+          "label": "Negociação",
+          "meaning": "Representa uma transação comercial entre um cliente e um vendedor.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "7f371648fcbf02a1",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [],
+          "target": "negociacao",
+          "unit": "",
+          "updated_at": "2026-12-03T16:55:55+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "table",
+      "label": "Negociação",
+      "meaning": "Representa uma transação comercial entre um cliente e um vendedor.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "7f371648fcbf02a1",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 1.0,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [],
+      "target": "negociacao",
+      "unit": "",
+      "updated_at": "2026-12-03T19:21:13+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "table",
+          "label": "Itens de Pedido",
+          "meaning": "Representa os produtos individuais incluídos em um pedido de negociação.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "6875d0c070064652",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [],
+          "target": "negociacaoproduto",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:02+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "table",
+      "label": "Itens de Pedido",
+      "meaning": "Representa os produtos individuais incluídos em um pedido de negociação.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "6875d0c070064652",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 0.8,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [],
+      "target": "negociacaoproduto",
+      "unit": "",
+      "updated_at": "2026-12-03T19:21:13+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "table",
+          "label": "Pessoas",
+          "meaning": "Representa os registros de todas as pessoas do sistema, incluindo funcionários e clientes.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "77728fd166e5e28f",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [],
+          "target": "pessoa",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:11+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "table",
+      "label": "Pessoas",
+      "meaning": "Representa os registros de todas as pessoas do sistema, incluindo funcionários e clientes.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "77728fd166e5e28f",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 1.3,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [],
+      "target": "pessoa",
+      "unit": "",
+      "updated_at": "2026-12-03T19:21:15+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "table",
+          "label": "Produto",
+          "meaning": "Um item que pode ser vendido em uma loja ou negociação.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "6d2f30198f88281c",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [],
+          "target": "produto",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:16+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "table",
+      "label": "Produto",
+      "meaning": "Um item que pode ser vendido em uma loja ou negociação.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "6d2f30198f88281c",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 3.3,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [],
+      "target": "produto",
+      "unit": "",
+      "updated_at": "2026-12-03T19:21:18+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "table",
+          "label": "Região Setor",
+          "meaning": "Representa uma associação entre uma região e um setor específico.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "51b7d5598250966d",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [],
+          "target": "regiaosetor",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:20+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "table",
+      "label": "Região Setor",
+      "meaning": "Representa uma associação entre uma região e um setor específico.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "51b7d5598250966d",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 1.7,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [],
+      "target": "regiaosetor",
+      "unit": "",
+      "updated_at": "2026-12-03T19:21:20+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "table",
+          "label": "Setor",
+          "meaning": "Um departamento ou seção dentro de uma organização.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "288262623d53ae68",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [],
+          "target": "setor",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:24+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "table",
+      "label": "Setor",
+      "meaning": "Um departamento ou seção dentro de uma organização.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "288262623d53ae68",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 3.2,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [],
+      "target": "setor",
+      "unit": "",
+      "updated_at": "2026-12-03T19:21:23+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "table",
+          "label": "Tipo de Pagamento",
+          "meaning": "Representa diferentes métodos de pagamento disponíveis no sistema.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "facbbbbabfe5f71e",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [],
+          "target": "tipopagamento",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:28+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "table",
+      "label": "Tipo de Pagamento",
+      "meaning": "Representa diferentes métodos de pagamento disponíveis no sistema.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "facbbbbabfe5f71e",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 1.7,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [],
+      "target": "tipopagamento",
+      "unit": "",
+      "updated_at": "2026-12-03T19:21:25+00:00",
+      "values": {}
+    },
+    {
+      "context": [],
+      "history": [
+        {
+          "context": [],
+          "kind": "table",
+          "label": "Veículos",
+          "meaning": "Registra informações sobre os veículos disponíveis no sistema.",
+          "origin": {
+            "model": "qwen2.5-coder:7b",
+            "prompt_sha256": "b34eac13a2d29120",
+            "suggest_version": "s1"
+          },
+          "relations": [],
+          "review_seconds": null,
+          "source": "model",
+          "status": "suggested",
+          "synonyms": [],
+          "target": "veiculo",
+          "unit": "",
+          "updated_at": "2026-12-03T16:56:34+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "table",
+      "label": "Veículos",
+      "meaning": "Registra informações sobre os veículos disponíveis no sistema.",
+      "origin": {
+        "model": "qwen2.5-coder:7b",
+        "prompt_sha256": "b34eac13a2d29120",
+        "suggest_version": "s1"
+      },
+      "relations": [],
+      "review_seconds": 10.6,
+      "source": "model",
+      "status": "validated",
+      "synonyms": [],
+      "target": "veiculo",
+      "unit": "",
+      "updated_at": "2026-12-03T17:07:12+00:00",
+      "values": {}
+    },
+    {
+      "context": [
+        "funcionarioveiculo",
+        "veiculo"
+      ],
+      "history": [
+        {
+          "context": [
+            "funcionarioveiculo",
+            "veiculo"
+          ],
+          "kind": "term",
+          "label": "",
+          "meaning": "em uso agora: vínculo com funcionário sem data de término",
+          "origin": {
+            "clarification": "Quais veículos foram usados recentemente por funcionários? Ou quais veículos foram usados recentemente em geral? Por favor, forneça mais detalhes para que eu possa ajudar adequadamente.",
+            "question": "Quais veículos foram usados recentemente?"
+          },
+          "relations": [],
+          "review_seconds": 116.5,
+          "source": "clarification",
+          "status": "validated",
+          "synonyms": [],
+          "target": "recentemente",
+          "unit": "",
+          "updated_at": "2026-12-03T16:49:34+00:00",
+          "values": {}
+        },
+        {
+          "context": [
+            "funcionarioveiculo",
+            "veiculo"
+          ],
+          "kind": "term",
+          "label": "",
+          "meaning": "uso iniciado nos últimos 30 dias",
+          "origin": {},
+          "relations": [],
+          "review_seconds": null,
+          "source": "human",
+          "status": "validated",
+          "synonyms": [],
+          "target": "recentemente",
+          "unit": "",
+          "updated_at": "2026-12-03T16:51:07+00:00",
+          "values": {}
+        }
+      ],
+      "kind": "term",
+      "label": "",
+      "meaning": "uso iniciado nos últimos 30 dias",
+      "origin": {},
+      "relations": [],
+      "review_seconds": null,
+      "source": "human",
+      "status": "rejected",
+      "synonyms": [],
+      "target": "recentemente",
+      "unit": "",
+      "updated_at": "2026-12-03T19:26:21+00:00",
+      "values": {}
+    }
+  ],
+  "format": 1
+}

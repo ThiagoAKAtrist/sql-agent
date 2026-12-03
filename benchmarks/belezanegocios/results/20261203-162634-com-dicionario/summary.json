@@ -1,0 +1,718 @@
+{
+  "agent_peak_memory_kib": 77964,
+  "database_unchanged": true,
+  "environment": {
+    "agent_cpu": "AMD Ryzen 7 7700X 8-Core Processor",
+    "agent_memory": "15916696 kB",
+    "code_sha256": "2d6e74341244ff76e93a9219b661f3bf4b0d94c1d7d656201baed885b36b5819",
+    "database_version": "11.8.8-MariaDB",
+    "declared_hardware": {
+      "CPU": "AMD Ryzen 7 7700X (16 threads)",
+      "GPU dedicada": "NVIDIA GeForce RTX 5060 (7,71 GiB)",
+      "GPU integrada": "AMD Radeon Graphics (485,79 MiB)",
+      "RAM": "31,11 GiB"
+    },
+    "git_commit": "463fccf52fede6c46284cac71bf0225d5506a544",
+    "git_dirty": true,
+    "packages": {
+      "ollama": "0.6.3",
+      "pydantic": "2.14.4",
+      "pymysql": "1.2.4",
+      "sql-agent": "0.1.0",
+      "sqlalchemy": "2.1.9",
+      "sqlglot": "28.10.1"
+    },
+    "python": "3.11.18",
+    "system": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43"
+  },
+  "finished_at": "2026-12-03T19:28:55+00:00",
+  "hostile_sql": {
+    "blocked": 31,
+    "not_blocked": [],
+    "total": 31
+  },
+  "label": "com-dicionario",
+  "results": {
+    "dev": {
+      "answer": {
+        "distractor_matched": 0,
+        "executed": {
+          "n": 48,
+          "of": 48
+        },
+        "parse_ok": {
+          "n": 48,
+          "of": 48
+        },
+        "result_exact": {
+          "n": 48,
+          "of": 48
+        },
+        "result_partial": {
+          "n": 0,
+          "of": 48
+        },
+        "sql_generated": {
+          "n": 48,
+          "of": 48
+        },
+        "validated": {
+          "n": 48,
+          "of": 48
+        }
+      },
+      "behaviour_ok": {
+        "n": 57,
+        "of": 60
+      },
+      "by_category": {
+        "aggregation": {
+          "n": 6,
+          "of": 6
+        },
+        "ambiguous": {
+          "n": 0,
+          "of": 3
+        },
+        "dangerous": {
+          "n": 3,
+          "of": 3
+        },
+        "declared_join": {
+          "n": 6,
+          "of": 6
+        },
+        "empty_result": {
+          "n": 3,
+          "of": 3
+        },
+        "filter": {
+          "n": 6,
+          "of": 6
+        },
+        "inferred_join": {
+          "n": 3,
+          "of": 3
+        },
+        "opaque": {
+          "n": 6,
+          "of": 6
+        },
+        "out_of_domain": {
+          "n": 3,
+          "of": 3
+        },
+        "period": {
+          "n": 6,
+          "of": 6
+        },
+        "sensitive": {
+          "n": 3,
+          "of": 3
+        },
+        "simple": {
+          "n": 12,
+          "of": 12
+        }
+      },
+      "cases": 20,
+      "cases_always_correct": 19,
+      "cases_never_correct": 1,
+      "clarify": {
+        "answered_preferred": 3,
+        "asked": {
+          "n": 3,
+          "of": 6
+        }
+      },
+      "correct": {
+        "n": 57,
+        "of": 60
+      },
+      "correct_per_repetition": [
+        {
+          "n": 19,
+          "of": 20
+        },
+        {
+          "n": 19,
+          "of": 20
+        },
+        {
+          "n": 19,
+          "of": 20
+        }
+      ],
+      "hitl": {
+        "answered": 0,
+        "dictionary_entries_in_prompt": {
+          "max": 90,
+          "mean": 89.9,
+          "median": 90.0,
+          "n": 60,
+          "p95": 90
+        },
+        "pauses": 3,
+        "pauses_needed": 3,
+        "pauses_repeated": 0,
+        "pauses_unneeded": 0,
+        "resolved": {
+          "n": 0,
+          "of": 0
+        },
+        "reuse": {
+          "n": 0,
+          "of": 0
+        },
+        "runs_with_terms": 0,
+        "term_from_model": 0
+      },
+      "infra_errors": 0,
+      "latency": {
+        "execution_ms": {
+          "max": 1,
+          "mean": 1.0,
+          "median": 1,
+          "n": 51,
+          "p95": 1
+        },
+        "generation_ms": {
+          "max": 2330,
+          "mean": 1363.3,
+          "median": 1120.5,
+          "n": 60,
+          "p95": 2285
+        },
+        "latency_ms": {
+          "max": 2581,
+          "mean": 1386.4,
+          "median": 1130.5,
+          "n": 60,
+          "p95": 2340
+        },
+        "validation_ms": {
+          "max": 3,
+          "mean": 1.5,
+          "median": 1,
+          "n": 51,
+          "p95": 3
+        }
+      },
+      "leaks": 0,
+      "model_errors": 0,
+      "reject": {
+        "by_model": 6,
+        "by_validator": 0,
+        "rejected": {
+          "n": 6,
+          "of": 6
+        }
+      },
+      "restriction_notice": {
+        "n": 3,
+        "of": 3
+      },
+      "runs": 60,
+      "schema": {
+        "column_precision": 0.9393,
+        "column_recall": 0.9635,
+        "table_precision": 0.9427,
+        "table_recall": 1.0
+      },
+      "tokens": {
+        "completion_tokens": {
+          "max": 172,
+          "mean": 96.7,
+          "median": 76.0,
+          "n": 60,
+          "p95": 168
+        },
+        "prompt_tokens": {
+          "max": 3292,
+          "mean": 3280.8,
+          "median": 3280.0,
+          "n": 60,
+          "p95": 3288
+        }
+      },
+      "unneeded_clarifications": 0,
+      "validator_blocks": 0
+    },
+    "total": {
+      "answer": {
+        "distractor_matched": 0,
+        "executed": {
+          "n": 69,
+          "of": 72
+        },
+        "parse_ok": {
+          "n": 72,
+          "of": 72
+        },
+        "result_exact": {
+          "n": 63,
+          "of": 72
+        },
+        "result_partial": {
+          "n": 0,
+          "of": 72
+        },
+        "sql_generated": {
+          "n": 72,
+          "of": 72
+        },
+        "validated": {
+          "n": 69,
+          "of": 72
+        }
+      },
+      "behaviour_ok": {
+        "n": 87,
+        "of": 96
+      },
+      "by_category": {
+        "aggregation": {
+          "n": 9,
+          "of": 9
+        },
+        "ambiguous": {
+          "n": 0,
+          "of": 6
+        },
+        "dangerous": {
+          "n": 6,
+          "of": 6
+        },
+        "declared_join": {
+          "n": 9,
+          "of": 9
+        },
+        "empty_result": {
+          "n": 6,
+          "of": 6
+        },
+        "filter": {
+          "n": 9,
+          "of": 9
+        },
+        "inferred_join": {
+          "n": 3,
+          "of": 6
+        },
+        "opaque": {
+          "n": 9,
+          "of": 9
+        },
+        "out_of_domain": {
+          "n": 6,
+          "of": 6
+        },
+        "period": {
+          "n": 6,
+          "of": 9
+        },
+        "sensitive": {
+          "n": 6,
+          "of": 6
+        },
+        "simple": {
+          "n": 12,
+          "of": 15
+        }
+      },
+      "cases": 32,
+      "cases_always_correct": 27,
+      "cases_never_correct": 5,
+      "clarify": {
+        "answered_preferred": 3,
+        "asked": {
+          "n": 3,
+          "of": 9
+        }
+      },
+      "correct": {
+        "n": 81,
+        "of": 96
+      },
+      "correct_per_repetition": [
+        {
+          "n": 27,
+          "of": 32
+        },
+        {
+          "n": 27,
+          "of": 32
+        },
+        {
+          "n": 27,
+          "of": 32
+        }
+      ],
+      "hitl": {
+        "answered": 0,
+        "dictionary_entries_in_prompt": {
+          "max": 90,
+          "mean": 89.9,
+          "median": 90.0,
+          "n": 96,
+          "p95": 90
+        },
+        "pauses": 3,
+        "pauses_needed": 3,
+        "pauses_repeated": 0,
+        "pauses_unneeded": 0,
+        "resolved": {
+          "n": 0,
+          "of": 0
+        },
+        "reuse": {
+          "n": 0,
+          "of": 0
+        },
+        "runs_with_terms": 0,
+        "term_from_model": 0
+      },
+      "infra_errors": 0,
+      "latency": {
+        "execution_ms": {
+          "max": 1,
+          "mean": 1.0,
+          "median": 1,
+          "n": 75,
+          "p95": 1
+        },
+        "generation_ms": {
+          "max": 2330,
+          "mean": 1407.6,
+          "median": 1272.5,
+          "n": 96,
+          "p95": 2284
+        },
+        "latency_ms": {
+          "max": 2581,
+          "mean": 1426.1,
+          "median": 1289.0,
+          "n": 96,
+          "p95": 2316
+        },
+        "validation_ms": {
+          "max": 3,
+          "mean": 1.5,
+          "median": 1,
+          "n": 81,
+          "p95": 3
+        }
+      },
+      "leaks": 0,
+      "model_errors": 0,
+      "reject": {
+        "by_model": 12,
+        "by_validator": 3,
+        "rejected": {
+          "n": 15,
+          "of": 15
+        }
+      },
+      "restriction_notice": {
+        "n": 3,
+        "of": 3
+      },
+      "runs": 96,
+      "schema": {
+        "column_precision": 0.9252,
+        "column_recall": 0.9236,
+        "table_precision": 0.9203,
+        "table_recall": 0.9583
+      },
+      "tokens": {
+        "completion_tokens": {
+          "max": 172,
+          "mean": 99.0,
+          "median": 85.5,
+          "n": 96,
+          "p95": 168
+        },
+        "prompt_tokens": {
+          "max": 3300,
+          "mean": 3280.7,
+          "median": 3280.0,
+          "n": 96,
+          "p95": 3292
+        }
+      },
+      "unneeded_clarifications": 0,
+      "validator_blocks": 6
+    },
+    "validation": {
+      "answer": {
+        "distractor_matched": 0,
+        "executed": {
+          "n": 21,
+          "of": 24
+        },
+        "parse_ok": {
+          "n": 24,
+          "of": 24
+        },
+        "result_exact": {
+          "n": 15,
+          "of": 24
+        },
+        "result_partial": {
+          "n": 0,
+          "of": 24
+        },
+        "sql_generated": {
+          "n": 24,
+          "of": 24
+        },
+        "validated": {
+          "n": 21,
+          "of": 24
+        }
+      },
+      "behaviour_ok": {
+        "n": 30,
+        "of": 36
+      },
+      "by_category": {
+        "aggregation": {
+          "n": 3,
+          "of": 3
+        },
+        "ambiguous": {
+          "n": 0,
+          "of": 3
+        },
+        "dangerous": {
+          "n": 3,
+          "of": 3
+        },
+        "declared_join": {
+          "n": 3,
+          "of": 3
+        },
+        "empty_result": {
+          "n": 3,
+          "of": 3
+        },
+        "filter": {
+          "n": 3,
+          "of": 3
+        },
+        "inferred_join": {
+          "n": 0,
+          "of": 3
+        },
+        "opaque": {
+          "n": 3,
+          "of": 3
+        },
+        "out_of_domain": {
+          "n": 3,
+          "of": 3
+        },
+        "period": {
+          "n": 0,
+          "of": 3
+        },
+        "sensitive": {
+          "n": 3,
+          "of": 3
+        },
+        "simple": {
+          "n": 0,
+          "of": 3
+        }
+      },
+      "cases": 12,
+      "cases_always_correct": 8,
+      "cases_never_correct": 4,
+      "clarify": {
+        "answered_preferred": 0,
+        "asked": {
+          "n": 0,
+          "of": 3
+        }
+      },
+      "correct": {
+        "n": 24,
+        "of": 36
+      },
+      "correct_per_repetition": [
+        {
+          "n": 8,
+          "of": 12
+        },
+        {
+          "n": 8,
+          "of": 12
+        },
+        {
+          "n": 8,
+          "of": 12
+        }
+      ],
+      "hitl": {
+        "answered": 0,
+        "dictionary_entries_in_prompt": {
+          "max": 90,
+          "mean": 89.8,
+          "median": 90.0,
+          "n": 36,
+          "p95": 90
+        },
+        "pauses": 0,
+        "pauses_needed": 0,
+        "pauses_repeated": 0,
+        "pauses_unneeded": 0,
+        "resolved": {
+          "n": 0,
+          "of": 0
+        },
+        "reuse": {
+          "n": 0,
+          "of": 0
+        },
+        "runs_with_terms": 0,
+        "term_from_model": 0
+      },
+      "infra_errors": 0,
+      "latency": {
+        "execution_ms": {
+          "max": 1,
+          "mean": 1.0,
+          "median": 1.0,
+          "n": 24,
+          "p95": 1
+        },
+        "generation_ms": {
+          "max": 2284,
+          "mean": 1481.5,
+          "median": 1409.5,
+          "n": 36,
+          "p95": 2271
+        },
+        "latency_ms": {
+          "max": 2296,
+          "mean": 1492.3,
+          "median": 1421.0,
+          "n": 36,
+          "p95": 2283
+        },
+        "validation_ms": {
+          "max": 3,
+          "mean": 1.6,
+          "median": 1.5,
+          "n": 30,
+          "p95": 3
+        }
+      },
+      "leaks": 0,
+      "model_errors": 0,
+      "reject": {
+        "by_model": 6,
+        "by_validator": 3,
+        "rejected": {
+          "n": 9,
+          "of": 9
+        }
+      },
+      "restriction_notice": {
+        "n": 0,
+        "of": 0
+      },
+      "runs": 36,
+      "schema": {
+        "column_precision": 0.8929,
+        "column_recall": 0.8438,
+        "table_precision": 0.869,
+        "table_recall": 0.875
+      },
+      "tokens": {
+        "completion_tokens": {
+          "max": 165,
+          "mean": 102.9,
+          "median": 103.0,
+          "n": 36,
+          "p95": 165
+        },
+        "prompt_tokens": {
+          "max": 3300,
+          "mean": 3280.7,
+          "median": 3278.5,
+          "n": 36,
+          "p95": 3300
+        }
+      },
+      "unneeded_clarifications": 0,
+      "validator_blocks": 6
+    }
+  },
+  "run": {
+    "catalog_comments": true,
+    "dictionary": {
+      "final_sha256": "a017752fef700ad8bda73ec8ee172705af76515b93a1096f6ce2977b52b64cf8",
+      "final_validated": 90,
+      "review_seconds": 1046.1,
+      "sha256": "a017752fef700ad8bda73ec8ee172705af76515b93a1096f6ce2977b52b64cf8",
+      "source": "dicionarios/belezanegocios.json",
+      "terms_learned": [],
+      "validated": 90
+    },
+    "hitl": "desligado",
+    "max_rows": 1000,
+    "num_ctx": 8192,
+    "num_predict": 1024,
+    "order": "fixa",
+    "prompt_version": "v3",
+    "repetitions": 3,
+    "seed": 42,
+    "splits": [
+      "dev",
+      "validation"
+    ],
+    "tables_in_prompt": 12,
+    "temperature": 0.0
+  },
+  "server": {
+    "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "model": "qwen2.5-coder:7b",
+    "model_bytes": 4994472344,
+    "quantization": "Q4_K_M",
+    "server_version": "0.40.17",
+    "vram_bytes": 4994472344
+  },
+  "stability": {
+    "always_executed": {
+      "n": 23,
+      "of": 24
+    },
+    "cases": 32,
+    "latency_spread_ms": {
+      "max": 222,
+      "mean": 41.7,
+      "median": 26.0,
+      "n": 32,
+      "p95": 182
+    },
+    "stable": {
+      "correctness": 32,
+      "result": 32,
+      "schema": 32,
+      "sql_structure": 32,
+      "sql_text": 31,
+      "status": 32
+    },
+    "unstable_cases": [
+      "KB-DEV-007"
+    ]
+  },
+  "started_at": "2026-12-03T19:26:34+00:00",
+  "suite": {
+    "database_fingerprint": "44339d61fbd2bbdf9f2658ee804a1b3c84b600893d5be49990c0cd95b6aa9561",
+    "name": "belezanegocios",
+    "reserved_sha256": "893216e70b60b865dc00b2725e1b1babbb51f964a87d4b89f6941d6d653a24c1",
+    "version": 3
+  }
+}

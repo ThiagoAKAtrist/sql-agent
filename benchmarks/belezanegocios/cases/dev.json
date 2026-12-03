@@ -309,7 +309,8 @@
           [
             "ABC1D23"
           ]
-        ]
+        ],
+        "preferred": true
       },
       {
         "description": "uso iniciado em novembro de 2026",

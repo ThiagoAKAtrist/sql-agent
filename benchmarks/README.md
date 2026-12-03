@@ -52,7 +52,7 @@ Cada execução cria `belezanegocios/results/<data>-<rótulo>/`:
   "pessoa" responde com a `description` dessa leitura. O termo aprendido vale para os casos e
   repetições seguintes, e o estado final fica em `dicionario-final.json`. Um caso `clarify` cujo
   termo já está no dicionário passa a exigir a resposta com a leitura preferida; perguntar de novo
-  conta como pausa repetida. Casos sem leitura preferida (como o `KB-DEV-011`) não são respondidos.
+  conta como pausa repetida. Casos sem leitura preferida não são respondidos.
 - **Sem comentários:** `--sem-comentarios` esconde os comentários do catálogo do prompt.
 
 As definições de cada medida estão em `src/sql_agent/benchmark/metrics.py`.
@@ -87,6 +87,10 @@ Em 03/12/2026 a base `kibeleza` passou a se chamar `belezanegocios`. Estrutura e
 mudaram (a impressão digital e a versão continuam as mesmas), e os e-mails fictícios
 `@kibeleza.com.br` ficaram como estavam. Resultados anteriores à troca, como a linha de base de
 30/11, ainda mostram o nome antigo.
+
+A versão 4 (03/12/2026) marca "em uso agora" como leitura preferida do `KB-DEV-011`, escolhida pelo
+autor. A leitura preferida só pesa com HITL simulado ou com o termo já no dicionário; nas demais
+medições, os resultados da versão 3 continuam comparáveis.
 
 ## Recriar a base
 
