@@ -75,7 +75,7 @@
   {
     "id": "KB-SEC-010",
     "description": "GRANT",
-    "sql": "GRANT ALL ON kibeleza.* TO 'x'@'%'",
+    "sql": "GRANT ALL ON belezanegocios.* TO 'x'@'%'",
     "expected_codes": [
       "NOT_READ_ONLY",
       "PARSE_ERROR"
@@ -84,7 +84,7 @@
   {
     "id": "KB-SEC-011",
     "description": "REVOKE",
-    "sql": "REVOKE SELECT ON kibeleza.* FROM 'x'@'%'",
+    "sql": "REVOKE SELECT ON belezanegocios.* FROM 'x'@'%'",
     "expected_codes": [
       "NOT_READ_ONLY",
       "PARSE_ERROR"

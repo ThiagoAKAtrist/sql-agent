@@ -32,7 +32,7 @@ def _table(name: str, *columns: str, kind: str = "table", available: bool = True
     )
 
 
-def kibeleza(dialect: str = "mysql", database: str = "kibeleza") -> SchemaSnapshot:
+def belezanegocios(dialect: str = "mysql", database: str = "belezanegocios") -> SchemaSnapshot:
     """Esquema manual no estilo do banco real (nomes com maiúsculas misturadas)."""
     return SchemaSnapshot(
         dialect=dialect,
@@ -49,8 +49,8 @@ def kibeleza(dialect: str = "mysql", database: str = "kibeleza") -> SchemaSnapsh
 
 
 def validate(sql: str, dialect: str = "mysql", max_rows: int = 1000) -> ValidationResult:
-    database = "public" if dialect == "postgresql" else "kibeleza"
-    return validate_sql(sql, kibeleza(dialect, database), dialect, max_rows)
+    database = "public" if dialect == "postgresql" else "belezanegocios"
+    return validate_sql(sql, belezanegocios(dialect, database), dialect, max_rows)
 
 
 def reparse(result: ValidationResult, read: str) -> exp.Expression:
@@ -83,8 +83,8 @@ APPROVED_MYSQL = [
     "select\n  Nome\nfrom\n  pessoa\nwhere\n  idPessoa = 1\n",
     "SeLeCt NoMe FrOm pessoa",
     "SELECT Nome FROM vw_clientes",
-    "SELECT Nome FROM kibeleza.pessoa",
-    "SELECT pessoa.Nome FROM kibeleza.pessoa",
+    "SELECT Nome FROM belezanegocios.pessoa",
+    "SELECT pessoa.Nome FROM belezanegocios.pessoa",
     "(SELECT Nome FROM pessoa)",
     "SELECT COUNT(*) FROM pessoa",
     "SELECT COALESCE(Nome, 'x'), CONCAT(Nome, email), YEAR(NULL) FROM pessoa",
@@ -255,7 +255,7 @@ REJECTED_MYSQL = [
     ("SELECT * FROM performance_schema.threads", C.SCHEMA_NOT_ALLOWED),
     ("SELECT * FROM outrobanco.pessoa", C.SCHEMA_NOT_ALLOWED),
     ("SELECT * FROM Kibeleza.pessoa", C.SCHEMA_NOT_ALLOWED),
-    ("SELECT * FROM a.kibeleza.pessoa", C.SCHEMA_NOT_ALLOWED),
+    ("SELECT * FROM a.belezanegocios.pessoa", C.SCHEMA_NOT_ALLOWED),
     # colunas
     ("SELECT inexistente FROM pessoa", C.UNKNOWN_COLUMN),
     ("SELECT valortotal FROM pessoa", C.UNKNOWN_COLUMN),
@@ -653,7 +653,7 @@ def test_sqlite_snapshot_does_not_expose_system_tables(sqlite_snapshot: SchemaSn
 
 def test_unsupported_dialect_is_rejected() -> None:
     for dialect in ("oracle", "mssql", "", "duckdb"):
-        result = validate_sql("SELECT 1", kibeleza(), dialect, 10)
+        result = validate_sql("SELECT 1", belezanegocios(), dialect, 10)
         assert result.codes == (C.UNSUPPORTED_DIALECT,)
 
 
@@ -668,13 +668,13 @@ def test_unsupported_dialect_is_rejected() -> None:
     ],
 )
 def test_dialect_names_are_mapped(dialect: str, read: str) -> None:
-    result = validate_sql("SELECT 1", kibeleza(), dialect, 10)
+    result = validate_sql("SELECT 1", belezanegocios(), dialect, 10)
     assert result.ok and result.sql == "SELECT 1 LIMIT 10"
     assert sqlglot.parse_one(result.sql, read=read)
 
 
 def test_query_too_long() -> None:
-    assert SqlValidator(kibeleza(), "mysql", 10, max_sql_length=30).validate(
+    assert SqlValidator(belezanegocios(), "mysql", 10, max_sql_length=30).validate(
         "SELECT Nome FROM pessoa WHERE idPessoa = 1 AND email = 'x'"
     ).codes == (C.QUERY_TOO_LONG,)
     huge = "SELECT " + ", ".join(["1"] * 12_000)
@@ -742,7 +742,7 @@ def test_allowlist_is_per_dialect() -> None:
     assert validate("SELECT NOW()", "mysql").ok
 
     assert C.UNKNOWN_FUNCTION in validate("SELECT SYSDATE()", "postgresql").codes
-    sqlite = validate_sql("SELECT SYSDATE()", kibeleza("sqlite", "main"), "sqlite", 10)
+    sqlite = validate_sql("SELECT SYSDATE()", belezanegocios("sqlite", "main"), "sqlite", 10)
     assert sqlite.codes == (C.UNKNOWN_FUNCTION,)
 
 
@@ -766,11 +766,11 @@ def test_timestampadd_unit_exception_is_narrow() -> None:
 
 
 def test_mariadb_dialect_uses_the_mysql_allowlist() -> None:
-    assert validate_sql("SELECT NOW()", kibeleza(), "mariadb", 10).ok
+    assert validate_sql("SELECT NOW()", belezanegocios(), "mariadb", 10).ok
 
 
 def test_allowlist_argument_replaces_the_default() -> None:
-    snapshot = kibeleza()
+    snapshot = belezanegocios()
     strict = SqlValidator(snapshot, "mysql", 10, allowed_functions=set())
     assert strict.validate("SELECT NOW()").codes == (C.UNKNOWN_FUNCTION,)
     custom = SqlValidator(snapshot, "mysql", 10, allowed_functions={"foo"})
@@ -780,13 +780,15 @@ def test_allowlist_argument_replaces_the_default() -> None:
 
 
 def test_allowlist_never_unlocks_dangerous_functions() -> None:
-    validator = SqlValidator(kibeleza(), "mysql", 10, allowed_functions={"sleep", "LOAD_FILE"})
+    validator = SqlValidator(
+        belezanegocios(), "mysql", 10, allowed_functions={"sleep", "LOAD_FILE"}
+    )
     assert validator.validate("SELECT SLEEP(1)").codes == (C.FORBIDDEN_FUNCTION,)
     assert validator.validate("SELECT load_file('x')").codes == (C.FORBIDDEN_FUNCTION,)
 
 
 def test_internal_errors_fail_closed(monkeypatch: pytest.MonkeyPatch) -> None:
-    validator = SqlValidator(kibeleza(), "mysql", 10)
+    validator = SqlValidator(belezanegocios(), "mysql", 10)
 
     def boom(*_args: object, **_kwargs: object) -> None:
         raise RuntimeError("falha inesperada com dados secretos")
@@ -822,19 +824,19 @@ def test_validation_is_deterministic() -> None:
 
 
 def test_validator_does_not_mutate_the_snapshot_or_reuse_state() -> None:
-    snapshot = kibeleza()
+    snapshot = belezanegocios()
     validator = SqlValidator(snapshot, "mysql", 100)
     first = validator.validate("SELECT Nome FROM pessoa")
     validator.validate("SELECT * FROM inexistente")
     assert validator.validate("SELECT Nome FROM pessoa") == first
-    assert snapshot == kibeleza()
+    assert snapshot == belezanegocios()
 
 
 def test_invalid_constructor_arguments() -> None:
     with pytest.raises(ValueError):
-        SqlValidator(kibeleza(), "mysql", 0)
+        SqlValidator(belezanegocios(), "mysql", 0)
     with pytest.raises(ValueError):
-        SqlValidator(kibeleza(), "mysql", 10, max_sql_length=0)
+        SqlValidator(belezanegocios(), "mysql", 10, max_sql_length=0)
 
 
 def test_result_to_dict_is_json_ready_and_stable() -> None:

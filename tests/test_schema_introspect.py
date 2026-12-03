@@ -166,7 +166,7 @@ def test_system_schema_names() -> None:
     for name in ("information_schema", "MySQL", "performance_schema", "sys", "pg_catalog"):
         assert is_system_schema(name)
     assert is_system_schema("sqlite_master")
-    assert not is_system_schema("kibeleza")
+    assert not is_system_schema("belezanegocios")
     assert not is_system_schema("main")
 
 

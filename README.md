@@ -117,7 +117,7 @@ SQL, que segue o mesmo caminho do `run`. Respostas possíveis:
   ficam como registro). A auditoria grava a versão, o hash, o modelo, a quantização, o perfil, a
   pergunta, a resposta do modelo e o hash do dicionário.
 - **Contexto:** `OLLAMA_NUM_CTX` (8192). `metadata.prompt_tokens` mostra o tamanho medido; no
-  `kibeleza`, cerca de 2100 tokens. Um esquema que não caiba não é enviado.
+  `belezanegocios`, cerca de 2100 tokens. Um esquema que não caiba não é enviado.
 - **Colunas restritas:** o modelo vê o nome, marcado como restrito, e nunca os dados. Se ele ainda
   assim listar uma delas no `SELECT` externo, o item é retirado antes da validação
   (`metadata.restricted_columns_removed`). Em qualquer outra posição, a consulta é rejeitada.
@@ -158,7 +158,7 @@ uv run sql-agent dicionario rejeitar veiculo.disponivel
   comentário do catálogo daquele objeto, de forma enxuta: significado, códigos, unidade e colunas
   equivalentes (rótulo e sinônimos ficam de fora para poupar tokens). Termos entram só quando a
   pergunta os cita. Nada de tabela bloqueada, coluna restrita ou termo ligado a elas.
-- **Custo:** com todas as 90 colunas do `kibeleza` no dicionário, o prompt passa de ~2100 para
+- **Custo:** com todas as 90 colunas do `belezanegocios` no dicionário, o prompt passa de ~2100 para
   ~3200 tokens, de 8192. Bases bem maiores precisariam de seleção de esquema, que está fora
   do escopo.
 - **Sugestões:** usam só metadados, nunca dados, e erram (o modelo inventou "incluindo impostos e

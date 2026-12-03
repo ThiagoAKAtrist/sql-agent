@@ -4,7 +4,7 @@
 
 Este documento corrige e complementa o roteiro original. O objetivo é desenvolver um protótipo acadêmico funcional para consulta em linguagem natural de um banco de dados relacional, com proteção de dados e validação experimental reproduzível.
 
-Escopo: o protótipo é avaliado sobre bases de teste com dados fictícios (`kibeleza` e uma base maior, prevista para os testes finais), e sob um conjunto documentado de dialetos e tipos de consulta. O esquema autorizado é enviado inteiro ao modelo, então o tamanho da base é limitado pela janela de contexto. Bancos legados extensos (centenas de tabelas, sem documentação nem chaves declaradas) ficam fora do escopo e são tratados como trabalho futuro.
+Escopo: o protótipo é avaliado sobre bases de teste com dados fictícios (`belezanegocios` e uma base maior, prevista para os testes finais), e sob um conjunto documentado de dialetos e tipos de consulta. O esquema autorizado é enviado inteiro ao modelo, então o tamanho da base é limitado pela janela de contexto. Bancos legados extensos (centenas de tabelas, sem documentação nem chaves declaradas) ficam fora do escopo e são tratados como trabalho futuro.
 
 Deve-se evitar apresentar o sistema como universal ou plenamente autônomo sobre qualquer banco de dados.
 
@@ -27,7 +27,7 @@ Resultados ruins ainda são resultados. Em caso de resultados não satisfatório
 
 ## 3. Limitação de contexto e seleção de esquema
 
-No `kibeleza` (12 tabelas), todo o esquema autorizado cabe no prompt (cerca de 2.100 tokens, ou 3.200 com o dicionário, numa janela de 8.192), então o protótipo não faz seleção de esquema. Ele mede o tamanho do prompt e se recusa a enviar um esquema que não caiba na janela.
+No `belezanegocios` (12 tabelas), todo o esquema autorizado cabe no prompt (cerca de 2.100 tokens, ou 3.200 com o dicionário, numa janela de 8.192), então o protótipo não faz seleção de esquema. Ele mede o tamanho do prompt e se recusa a enviar um esquema que não caiba na janela.
 
 Para bancos com centenas de tabelas, fora do escopo deste trabalho, todo o DDL não deve ser enviado ao modelo. O fluxo abaixo fica registrado como trabalho futuro:
 

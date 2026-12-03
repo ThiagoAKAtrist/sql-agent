@@ -21,7 +21,7 @@ from sql_agent.db import ReadOnlyDatabase
 from sql_agent.schema import SchemaIntrospector
 from sql_agent.validation import RejectionCode
 
-REPO_SUITE = Path(__file__).parent.parent / "benchmarks" / "kibeleza"
+REPO_SUITE = Path(__file__).parent.parent / "benchmarks" / "belezanegocios"
 
 
 @pytest.fixture

@@ -50,7 +50,7 @@ dictionary_app = typer.Typer(
 app.add_typer(dictionary_app, name="dicionario")
 console = Console()
 err_console = Console(stderr=True)
-DEFAULT_SUITE = Path("benchmarks/kibeleza")
+DEFAULT_SUITE = Path("benchmarks/belezanegocios")
 MAX_CLARIFICATIONS = 3
 # Base escolhida com `sql-agent --base NOME ...` (lida de `.env.NOME`).
 _state: dict[str, str | None] = {"base": None}

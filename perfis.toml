@@ -1,4 +1,4 @@
-# Perfis de acesso de exemplo para a base fictícia `kibeleza`.
+# Perfis de acesso de exemplo para a base fictícia `belezanegocios`.
 # Uso: sql-agent ask --perfil atendente "..."
 # Não é autenticação: quem roda o comando escolhe o perfil. Sem --perfil, nada disto vale.
 

@@ -3,7 +3,7 @@
 Formato e categorias: seção 3 de `docs/plano_benchmarks_tcc.md`.
 
 ```text
-kibeleza/
+belezanegocios/
   base.sql               base congelada (estrutura e dados fictícios)
   suite.json             versão, impressão digital da base e hash do conjunto reservado
   cases/dev.json         para ajustar prompt e código
@@ -22,12 +22,12 @@ uv run sql-agent check-cases        # confere os gabaritos no banco ativo, sem u
 uv run sql-agent benchmark                              # dev e validação, 3 repetições
 uv run sql-agent benchmark --ordem variada --rotulo x   # embaralha a ordem a cada repetição
 uv run sql-agent benchmark --conjunto dev --repeticoes 1
-uv run sql-agent benchmark --dicionario dicionarios/kibeleza.json --rotulo com-dicionario
+uv run sql-agent benchmark --dicionario dicionarios/belezanegocios.json --rotulo com-dicionario
 uv run sql-agent benchmark --hitl simulado --rotulo hitl
 uv run sql-agent benchmark --sem-comentarios --rotulo sem-documentacao
 ```
 
-Cada execução cria `kibeleza/results/<data>-<rótulo>/`:
+Cada execução cria `belezanegocios/results/<data>-<rótulo>/`:
 
 | Arquivo | Conteúdo |
 |---|---|
@@ -74,7 +74,7 @@ As definições de cada medida estão em `src/sql_agent/benchmark/metrics.py`.
 
 ## Revisão humana
 
-A versão 1 foi escrita por IA. O autor do TCC revisou as folhas de `kibeleza/revisao/` em
+A versão 1 foi escrita por IA. O autor do TCC revisou as folhas de `belezanegocios/revisao/` em
 30/11/2026, e a versão 2 aplica as observações aos três conjuntos. As
 folhas registram o que foi revisado (versão 1) e não são regeradas. `check-cases` só confere se o
 SQL produz o resultado registrado; a interpretação das perguntas depende da revisão humana.
@@ -83,13 +83,18 @@ A versão 3 (30/11/2026) acrescenta `KB-DEV-019` e `KB-DEV-020` ao desenvolvimen
 autor, para cobrir filtros que o modelo inventa e uma coluna atribuída à tabela errada. Foram escritos
 já conhecendo essas falhas. Validação e reservado não mudaram.
 
+Em 03/12/2026 a base `kibeleza` passou a se chamar `belezanegocios`. Estrutura e dados não
+mudaram (a impressão digital e a versão continuam as mesmas), e os e-mails fictícios
+`@kibeleza.com.br` ficaram como estavam. Resultados anteriores à troca, como a linha de base de
+30/11, ainda mostram o nome antigo.
+
 ## Recriar a base
 
 Em um banco **vazio**, com uma conta administrativa:
 
 ```bash
-mariadb -u root -p -e "CREATE DATABASE kibeleza CHARACTER SET utf8mb3 COLLATE utf8mb3_uca1400_ai_ci"
-mariadb -u root -p --default-character-set=utf8mb4 kibeleza < benchmarks/kibeleza/base.sql
+mariadb -u root -p -e "CREATE DATABASE belezanegocios CHARACTER SET utf8mb3 COLLATE utf8mb3_uca1400_ai_ci"
+mariadb -u root -p --default-character-set=utf8mb4 belezanegocios < benchmarks/belezanegocios/base.sql
 ```
 
 Depois, conceda apenas `SELECT` à conta do agente. Testado no MariaDB 11.8.8.
