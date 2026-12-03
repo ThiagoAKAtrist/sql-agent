@@ -189,9 +189,7 @@ def check_suite(db: ReadOnlyDatabase, snapshot: SchemaSnapshot, suite: Suite) ->
             "O banco não é o congelado pela suíte (impressão digital diferente)."
         )
         return report
-    frozen = suite.info.reserved_sha256
-    if frozen is not None and frozen != suite.reserved_sha256:
-        report.problems.append("O conjunto reservado foi alterado depois de congelado.")
+    report.problems.extend(suite.frozen_problems())
 
     # Auditoria descartável: a verificação de gabaritos não deve poluir o log do agente.
     with tempfile.TemporaryDirectory() as folder:

@@ -20,7 +20,6 @@ from rich.table import Table as RichTable
 from sql_agent.audit import AuditError, AuditLog
 from sql_agent.benchmark import SuiteError, check_suite, load_suite
 from sql_agent.benchmark.runner import (
-    BENCHMARK_SPLITS,
     AgentSettings,
     local_environment,
     run_benchmark,
@@ -579,10 +578,12 @@ def check_cases(
 
     console.print(f"Suíte {escape(suite.info.name)} v{suite.info.version}")
     typer.echo(f"Impressão digital do banco: {report.fingerprint}")
-    typer.echo(f"SHA-256 do conjunto reservado: {suite.reserved_sha256}")
+    for split, name in (("reserved", "reservado"), ("test", "de teste")):
+        if suite.sha256[split] is not None:
+            typer.echo(f"SHA-256 do conjunto {name}: {suite.sha256[split]}")
     console.print(
         "Casos por conjunto: "
-        + " | ".join(f"{split}: {len(group)}" for split, group in suite.cases.items())
+        + " | ".join(f"{split}: {len(group)}" for split, group in suite.cases.items() if group)
     )
     console.print(
         f"Verificados: {report.cases} | distratores: {report.distractors} | "
@@ -601,7 +602,9 @@ def benchmark(
     directory: Annotated[Path, typer.Argument(help="Diretório da suíte.")] = DEFAULT_SUITE,
     repetitions: int = typer.Option(3, "--repeticoes", min=1, help="Vezes que cada caso roda."),
     splits: list[str] = typer.Option(  # noqa: B008
-        list(BENCHMARK_SPLITS), "--conjunto", help="dev ou validation (pode repetir)."
+        [],
+        "--conjunto",
+        help="dev, validation ou test (pode repetir). Padrão: todos os que têm casos.",
     ),
     order: str = typer.Option(
         "fixa", "--ordem", help="fixa, ou variada (embaralha a cada repetição)."
@@ -670,7 +673,7 @@ def benchmark(
                     settings.ollama_seed,
                 ),
                 out=folder,
-                splits=splits,
+                splits=splits or None,
                 repetitions=repetitions,
                 order="variada" if order == "variada" else "fixa",
                 label=label,

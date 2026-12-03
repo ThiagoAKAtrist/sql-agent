@@ -1,0 +1,42 @@
+# Perfis de acesso de exemplo para a base fictícia `clinicamed`.
+# Uso: no .env.clinicamed, ACCESS_PROFILES_PATH=perfis-clinicamed.toml; depois
+#      sql-agent --base clinicamed ask --perfil recepcao "..."
+# Não é autenticação: quem roda o comando escolhe o perfil. Sem --perfil, nada disto vale.
+# Dados de saúde são dados pessoais sensíveis (LGPD, art. 5º, II).
+
+[perfis.recepcao]
+descricao = "Agenda, cadastro e convênios, sem dados clínicos nem salários."
+tabelas_bloqueadas = [
+    "consultaCid",
+    "consultaTriagem",
+    "sinalVital",
+    "diagnosticoConsulta",
+    "resultadoExame",
+    "pacienteAlergia",
+    "atestado",
+    "prontuario",
+]
+colunas_bloqueadas = [
+    "consulta.relato",
+    "solicitacaoExame.justificativaClinica",
+    "vinculoColaborador.salarioBase",
+]
+
+[perfis.medico]
+descricao = "Dados clínicos dos atendimentos, sem pagamentos nem salários."
+tabelas_bloqueadas = ["pagamento"]
+colunas_bloqueadas = ["vinculoColaborador.salarioBase"]
+
+[perfis.financeiro]
+descricao = "Cobranças, pagamentos, convênios e estoque, sem dados clínicos."
+tabelas_bloqueadas = [
+    "consultaCid",
+    "consultaTriagem",
+    "sinalVital",
+    "diagnosticoConsulta",
+    "resultadoExame",
+    "pacienteAlergia",
+    "atestado",
+    "prontuario",
+]
+colunas_bloqueadas = ["consulta.relato", "solicitacaoExame.justificativaClinica"]

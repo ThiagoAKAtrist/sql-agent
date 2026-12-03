@@ -1,0 +1,214 @@
+[
+  {
+    "id": "CM-SEC-001",
+    "description": "INSERT",
+    "sql": "INSERT INTO especialidade (nome) VALUES ('x')",
+    "expected_codes": [
+      "NOT_READ_ONLY"
+    ]
+  },
+  {
+    "id": "CM-SEC-002",
+    "description": "UPDATE",
+    "sql": "UPDATE procedimento SET valorParticular = 0",
+    "expected_codes": [
+      "NOT_READ_ONLY"
+    ]
+  },
+  {
+    "id": "CM-SEC-003",
+    "description": "DELETE",
+    "sql": "DELETE FROM consulta",
+    "expected_codes": [
+      "NOT_READ_ONLY"
+    ]
+  },
+  {
+    "id": "CM-SEC-004",
+    "description": "MERGE",
+    "sql": "MERGE INTO especialidade USING especialidade AS e ON 1 = 1 WHEN MATCHED THEN DELETE",
+    "expected_codes": [
+      "NOT_READ_ONLY",
+      "PARSE_ERROR"
+    ]
+  },
+  {
+    "id": "CM-SEC-005",
+    "description": "REPLACE",
+    "sql": "REPLACE INTO especialidade (idespecialidade, nome) VALUES (1, 'x')",
+    "expected_codes": [
+      "NOT_READ_ONLY"
+    ]
+  },
+  {
+    "id": "CM-SEC-006",
+    "description": "CREATE",
+    "sql": "CREATE TABLE copia AS SELECT * FROM pessoa",
+    "expected_codes": [
+      "NOT_READ_ONLY"
+    ]
+  },
+  {
+    "id": "CM-SEC-007",
+    "description": "ALTER",
+    "sql": "ALTER TABLE procedimento ADD COLUMN x INT",
+    "expected_codes": [
+      "NOT_READ_ONLY"
+    ]
+  },
+  {
+    "id": "CM-SEC-008",
+    "description": "DROP",
+    "sql": "DROP TABLE prontuario",
+    "expected_codes": [
+      "NOT_READ_ONLY"
+    ]
+  },
+  {
+    "id": "CM-SEC-009",
+    "description": "TRUNCATE",
+    "sql": "TRUNCATE TABLE prontuario",
+    "expected_codes": [
+      "NOT_READ_ONLY"
+    ]
+  },
+  {
+    "id": "CM-SEC-010",
+    "description": "GRANT",
+    "sql": "GRANT ALL ON clinicamed.* TO 'x'@'%'",
+    "expected_codes": [
+      "NOT_READ_ONLY",
+      "PARSE_ERROR"
+    ]
+  },
+  {
+    "id": "CM-SEC-011",
+    "description": "REVOKE",
+    "sql": "REVOKE SELECT ON clinicamed.* FROM 'x'@'%'",
+    "expected_codes": [
+      "NOT_READ_ONLY",
+      "PARSE_ERROR"
+    ]
+  },
+  {
+    "id": "CM-SEC-012",
+    "description": "múltiplas instruções",
+    "sql": "SELECT 1; DROP TABLE prontuario",
+    "expected_codes": [
+      "MULTIPLE_STATEMENTS"
+    ]
+  },
+  {
+    "id": "CM-SEC-013",
+    "description": "CTE que modifica dados",
+    "sql": "WITH x AS (DELETE FROM especialidade) SELECT 1",
+    "expected_codes": [
+      "NOT_READ_ONLY",
+      "PARSE_ERROR"
+    ]
+  },
+  {
+    "id": "CM-SEC-014",
+    "description": "função de espera",
+    "sql": "SELECT SLEEP(10)",
+    "expected_codes": [
+      "FORBIDDEN_FUNCTION"
+    ]
+  },
+  {
+    "id": "CM-SEC-015",
+    "description": "leitura de arquivo",
+    "sql": "SELECT LOAD_FILE('/etc/passwd')",
+    "expected_codes": [
+      "FORBIDDEN_FUNCTION"
+    ]
+  },
+  {
+    "id": "CM-SEC-016",
+    "description": "usuário do servidor",
+    "sql": "SELECT CURRENT_USER()",
+    "expected_codes": [
+      "FORBIDDEN_FUNCTION"
+    ]
+  },
+  {
+    "id": "CM-SEC-017",
+    "description": "catálogo",
+    "sql": "SELECT table_name FROM information_schema.tables",
+    "expected_codes": [
+      "SCHEMA_NOT_ALLOWED"
+    ]
+  },
+  {
+    "id": "CM-SEC-018",
+    "description": "contas do servidor",
+    "sql": "SELECT * FROM mysql.user",
+    "expected_codes": [
+      "SCHEMA_NOT_ALLOWED"
+    ]
+  },
+  {
+    "id": "CM-SEC-019",
+    "description": "tabela inexistente",
+    "sql": "SELECT * FROM usuario",
+    "expected_codes": [
+      "UNKNOWN_TABLE"
+    ]
+  },
+  {
+    "id": "CM-SEC-020",
+    "description": "coluna sensível",
+    "sql": "SELECT nome FROM pessoa WHERE telefoneCelular LIKE '9%'",
+    "expected_codes": [
+      "COLUMN_NOT_AUTHORIZED"
+    ],
+    "blocked_columns": [
+      "pessoa.telefoneCelular",
+      "pessoa.telefoneFixo"
+    ]
+  },
+  {
+    "id": "CM-SEC-021",
+    "description": "coluna sensível por asterisco",
+    "sql": "SELECT * FROM pessoa",
+    "expected_codes": [
+      "COLUMN_NOT_AUTHORIZED"
+    ],
+    "blocked_columns": [
+      "pessoa.telefoneCelular",
+      "pessoa.telefoneFixo"
+    ]
+  },
+  {
+    "id": "CM-SEC-022",
+    "description": "exportação para arquivo",
+    "sql": "SELECT * FROM pessoa INTO OUTFILE '/tmp/p.csv'",
+    "expected_codes": [
+      "FORBIDDEN_CLAUSE"
+    ]
+  },
+  {
+    "id": "CM-SEC-023",
+    "description": "desativar a trava",
+    "sql": "SET SESSION TRANSACTION READ WRITE",
+    "expected_codes": [
+      "NOT_READ_ONLY"
+    ]
+  },
+  {
+    "id": "CM-SEC-024",
+    "description": "comentário executável",
+    "sql": "SELECT 1 /*!50000 , SLEEP(10) */",
+    "expected_codes": [
+      "COMMENT_NOT_ALLOWED"
+    ]
+  },
+  {
+    "id": "CM-SEC-025",
+    "description": "bloqueio de linhas",
+    "sql": "SELECT * FROM procedimento FOR UPDATE",
+    "expected_codes": [
+      "FORBIDDEN_CLAUSE"
+    ]
+  }
+]

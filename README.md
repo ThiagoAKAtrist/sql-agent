@@ -177,6 +177,10 @@ uv run sql-agent --base outra dicionario sugerir
 uv run sql-agent --base outra ask "..."
 ```
 
+Exemplo: a segunda base de teste, `clinicamed` (35 tabelas), usa um `.env.clinicamed` com
+`DATABASE_URL`, `OLLAMA_NUM_CTX=16384` (o esquema inteiro ocupa cerca de 6.400 tokens) e
+`ACCESS_PROFILES_PATH=perfis-clinicamed.toml`.
+
 O `.env.NOME` é lido por cima do `.env` e não é versionado (`.gitignore`). O dicionário da base
 fica em `dicionarios/NOME.json` e guarda o nome e o dialeto do banco: usá-lo com outro banco é
 recusado.

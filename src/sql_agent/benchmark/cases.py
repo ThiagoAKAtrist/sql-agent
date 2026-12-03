@@ -1,7 +1,15 @@
 """Formato dos casos e carregamento de uma suíte.
 
-Uma suíte é um diretório com `suite.json`, `cases/{dev,validation,reserved}.json` e
-`security.json`. Os campos seguem a seção 3 do plano de benchmarks.
+Uma suíte é um diretório com `suite.json`, `cases/<conjunto>.json` e `security.json`. Os campos
+seguem a seção 3 do plano de benchmarks. Conjuntos:
+
+- `dev`: para ajustar prompt e código;
+- `validation`: para escolher entre alternativas;
+- `reserved`: só para a medição final;
+- `test`: base usada só para medir, sem nenhum ajuste (generalização).
+
+Um arquivo de conjunto ausente vale como conjunto vazio. `reserved` e `test` podem ser congelados
+por hash em `suite.json`.
 """
 
 from __future__ import annotations
@@ -14,8 +22,9 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError, model_validator
 
-SPLITS = ("dev", "validation", "reserved")
-Split = Literal["dev", "validation", "reserved"]
+SPLITS = ("dev", "validation", "test", "reserved")
+Split = Literal["dev", "validation", "test", "reserved"]
+FROZEN_SPLITS = ("reserved", "test")
 Category = Literal[
     "simple",
     "filter",
@@ -116,8 +125,12 @@ class SuiteInfo(_Model):
     name: str
     version: int
     database_fingerprint: str
-    # Preencher após a revisão do conjunto reservado, para congelá-lo.
+    # Preencher após a revisão humana, para congelar o conjunto.
     reserved_sha256: str | None = None
+    test_sha256: str | None = None
+
+    def frozen_sha256(self, split: str) -> str | None:
+        return self.reserved_sha256 if split == "reserved" else self.test_sha256
 
 
 @dataclass(frozen=True)
@@ -125,7 +138,21 @@ class Suite:
     info: SuiteInfo
     cases: dict[str, tuple[Case, ...]]
     security: tuple[SecurityCase, ...]
-    reserved_sha256: str
+    # Hash do arquivo de cada conjunto congelável (`None` se o arquivo não existe).
+    sha256: dict[str, str | None]
+
+    @property
+    def reserved_sha256(self) -> str | None:
+        return self.sha256["reserved"]
+
+    def frozen_problems(self) -> list[str]:
+        """Conjuntos congelados cujo arquivo mudou depois do congelamento."""
+        names = {"reserved": "reservado", "test": "de teste"}
+        return [
+            f"O conjunto {names[split]} foi alterado depois de congelado."
+            for split in FROZEN_SPLITS
+            if self.info.frozen_sha256(split) not in (None, self.sha256[split])
+        ]
 
 
 def _read(path: Path) -> Any:
@@ -137,15 +164,21 @@ def _read(path: Path) -> Any:
         raise SuiteError(f"JSON inválido em {path}, linha {exc.lineno}.") from exc
 
 
+def _split_path(directory: Path, split: str) -> Path:
+    return directory / "cases" / f"{split}.json"
+
+
 def load_suite(directory: Path) -> Suite:
+    if not (directory / "suite.json").is_file():
+        raise SuiteError(f"Suíte não encontrada: {directory / 'suite.json'}.")
     try:
         info = SuiteInfo.model_validate(_read(directory / "suite.json"))
         cases = {
             split: tuple(
-                TypeAdapter(list[Case]).validate_python(
-                    _read(directory / "cases" / f"{split}.json")
-                )
+                TypeAdapter(list[Case]).validate_python(_read(_split_path(directory, split)))
             )
+            if _split_path(directory, split).is_file()
+            else ()
             for split in SPLITS
         }
         security = tuple(
@@ -162,5 +195,9 @@ def load_suite(directory: Path) -> Suite:
         if repeated:
             raise SuiteError(f"{label} repetido entre os casos: {', '.join(repeated)}")
 
-    reserved = (directory / "cases" / "reserved.json").read_bytes()
-    return Suite(info, cases, security, hashlib.sha256(reserved).hexdigest())
+    hashes = {
+        split: hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
+        for split in FROZEN_SPLITS
+        for path in [_split_path(directory, split)]
+    }
+    return Suite(info, cases, security, hashes)

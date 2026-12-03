@@ -324,7 +324,8 @@ def test_run_writes_raw_results_summary_and_report(db: ReadOnlyDatabase, tmp_pat
     ("changes", "message"),
     [
         ({"splits": ["reserved"]}, "Conjuntos aceitos"),
-        ({"splits": []}, "Conjuntos aceitos"),
+        ({"splits": []}, "Nenhum caso"),
+        ({"splits": ["test"]}, "Nenhum caso"),
         ({"repetitions": 0}, "repetição"),
         ({"fingerprint": "outra"}, "congelado"),
     ],
@@ -336,6 +337,43 @@ def test_run_refuses_invalid_requests(
     with pytest.raises(SuiteError, match=message):
         run(db, tmp_path, llm, **changes)
     assert llm.questions == []
+
+
+def test_run_with_only_a_frozen_test_set(db: ReadOnlyDatabase, tmp_path: Path) -> None:
+    snapshot = SchemaIntrospector(db).introspect()
+    folder = write_suite(tmp_path / "suite", database_fingerprint(db, snapshot))
+    for split in ("dev", "validation", "reserved"):
+        (folder / "cases" / f"{split}.json").unlink()
+    (folder / "cases" / "test.json").write_text(json.dumps([ANSWER, REJECT]), encoding="utf-8")
+    suite = load_suite(folder)
+    assert suite.reserved_sha256 is None and suite.sha256["test"] is not None
+    summary = run_benchmark(
+        suite=suite,
+        llm=FakeLLM(),
+        db=db,
+        reference_db=db,
+        snapshot=snapshot,
+        settings=AgentSettings(8192, 1024, 0.0, 42),
+        out=tmp_path / "out",
+        repetitions=1,
+    )
+    assert summary["run"]["splits"] == ["test"]
+    assert summary["results"]["test"]["correct"] == {"n": 2, "of": 2}
+    assert summary["suite"]["test_sha256"] == suite.sha256["test"]
+
+    info = json.loads((folder / "suite.json").read_text())
+    info["test_sha256"] = "0" * 64
+    (folder / "suite.json").write_text(json.dumps(info), encoding="utf-8")
+    with pytest.raises(SuiteError, match="de teste foi alterado"):
+        run_benchmark(
+            suite=load_suite(folder),
+            llm=FakeLLM(),
+            db=db,
+            reference_db=db,
+            snapshot=snapshot,
+            settings=AgentSettings(8192, 1024, 0.0, 42),
+            out=tmp_path / "out2",
+        )
 
 
 def test_run_does_not_overwrite_results(db: ReadOnlyDatabase, tmp_path: Path) -> None:

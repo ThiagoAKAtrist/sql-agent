@@ -10,10 +10,22 @@ belezanegocios/
   cases/validation.json  para escolher entre alternativas
   cases/reserved.json    só para a medição final; não consultar durante ajustes
   security.json          SQL hostil escrito à mão (plano, seção 7)
+
+clinicamed/
+  base.sql               base congelada (35 tabelas, dados fictícios de uma rede de clínicas)
+  suite.json             versão, impressão digital da base e hash do conjunto de teste
+  cases/test.json        só para medir, sem nenhum ajuste de prompt ou código (generalização)
+  security.json          o mesmo SQL hostil, adaptado às tabelas da clínica
+  revisao/test.md        folha de revisão humana dos gabaritos
 ```
 
+Um arquivo de conjunto ausente vale como conjunto vazio. Sem `--conjunto`, o benchmark roda todos
+os conjuntos não reservados que têm casos (na `belezanegocios`, dev e validação; na `clinicamed`,
+teste).
+
 ```bash
-uv run sql-agent check-cases        # confere os gabaritos no banco ativo, sem usar o modelo
+uv run sql-agent check-cases                                          # belezanegocios
+uv run sql-agent --base clinicamed check-cases benchmarks/clinicamed  # clinicamed
 ```
 
 ## Benchmark
@@ -56,6 +68,35 @@ Cada execução cria `belezanegocios/results/<data>-<rótulo>/`:
 - **Sem comentários:** `--sem-comentarios` esconde os comentários do catálogo do prompt.
 
 As definições de cada medida estão em `src/sql_agent/benchmark/metrics.py`.
+
+## Suíte `clinicamed`
+
+Segunda base, de outro domínio e com 35 tabelas, para medir a generalização. Os casos foram escritos
+por IA depois de o prompt estar fechado; nenhum ajuste de prompt ou código pode usar os resultados
+deles. Os gabaritos saem de SQL executado no banco, não da descrição dos dados. Os 30 casos cobrem
+as 12 categorias, em dois grupos: comparáveis aos da `belezanegocios` (`CM-TST-001` a `018`) e
+casos de borda da clínica (`019` a `030`). Três pedem esclarecimento, com datas explícitas para não
+dependerem do dia da execução.
+
+- **Contexto:** o esquema completo tem cerca de 6.400 tokens, então o `.env.clinicamed` usa
+  `OLLAMA_NUM_CTX=16384`. Para comparar, rode também a `belezanegocios` com 16384.
+- **Perfis:** `perfis-clinicamed.toml` (recepção, médico, financeiro). Use
+  `ACCESS_PROFILES_PATH=perfis-clinicamed.toml` no `.env.clinicamed`.
+- **Comparação justa:** compare as bases por categoria, não só pelo total, porque os casos de
+  borda são mais difíceis que os da `belezanegocios`.
+- **Revisão:** o autor revisou `revisao/test.md` em 03/12/2026 e aprovou todos os gabaritos. A
+  versão 2 só registra as leituras preferidas escolhidas: "consulta realizada em 2026" no
+  `CM-TST-018`, "última semana" no `CM-TST-029` e "valor cobrado" no `CM-TST-030`. Listas com
+  linhas repetidas continuam contando como erro, como na `belezanegocios`.
+- **Congelamento:** o conjunto de teste foi congelado na versão 2 (`test_sha256` em `suite.json`).
+  Uma rodada de teste da infraestrutura, com 1 repetição, foi feita antes da revisão. A revisão
+  discutiu as falhas dela, mas nenhuma pergunta ou resultado esperado mudou por causa disso, e
+  nenhum ajuste de prompt ou código usou essa rodada.
+
+```bash
+uv run sql-agent --base clinicamed benchmark benchmarks/clinicamed --rotulo linha-de-base
+OLLAMA_NUM_CTX=16384 uv run sql-agent benchmark --rotulo contexto-16k
+```
 
 ## Campos de um caso
 
@@ -101,7 +142,9 @@ mariadb -u root -p -e "CREATE DATABASE belezanegocios CHARACTER SET utf8mb3 COLL
 mariadb -u root -p --default-character-set=utf8mb4 belezanegocios < benchmarks/belezanegocios/base.sql
 ```
 
-Depois, conceda apenas `SELECT` à conta do agente. Testado no MariaDB 11.8.8.
+Depois, conceda apenas `SELECT` à conta do agente. Testado no MariaDB 11.8.8. A `clinicamed` se
+recria do mesmo jeito, com o seu `base.sql`; crie o banco com o mesmo conjunto de caracteres do
+original (`SHOW CREATE DATABASE clinicamed`).
 
 ## Mudanças na base ou nos casos
 

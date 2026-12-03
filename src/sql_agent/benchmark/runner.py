@@ -43,7 +43,7 @@ from sql_agent.nl2sql import PROMPT_VERSION, AskResult, NL2SQLAgent
 from sql_agent.schema.models import SchemaSnapshot
 from sql_agent.validation import AccessPolicy
 
-BENCHMARK_SPLITS = ("dev", "validation")
+BENCHMARK_SPLITS = ("dev", "validation", "test")
 Order = Literal["fixa", "variada"]
 _PACKAGES = ("sql-agent", "sqlalchemy", "sqlglot", "ollama", "pydantic", "pymysql")
 Planned = tuple[str, Case]  # (conjunto, caso)
@@ -169,7 +169,7 @@ def run_benchmark(
     snapshot: SchemaSnapshot,
     settings: AgentSettings,
     out: Path,
-    splits: Sequence[str] = BENCHMARK_SPLITS,
+    splits: Sequence[str] | None = None,
     repetitions: int = 3,
     order: Order = "fixa",
     label: str = "",
@@ -180,13 +180,22 @@ def run_benchmark(
     hitl: bool = False,
     catalog_comments: bool = True,
 ) -> Record:
-    """Roda `repetitions` vezes os casos e grava em `out`, que não pode existir ainda."""
-    if not splits or set(splits) - set(BENCHMARK_SPLITS):
+    """Roda `repetitions` vezes os casos e grava em `out`, que não pode existir ainda.
+
+    Sem `splits`, usa todos os conjuntos não reservados que têm casos.
+    """
+    if splits is None:
+        splits = [s for s in BENCHMARK_SPLITS if suite.cases[s]]
+    if set(splits) - set(BENCHMARK_SPLITS):
         raise SuiteError(f"Conjuntos aceitos: {', '.join(BENCHMARK_SPLITS)}.")
+    if not any(suite.cases[s] for s in splits):
+        raise SuiteError("Nenhum caso nos conjuntos escolhidos.")
+    splits = [s for s in splits if suite.cases[s]]
     if repetitions < 1:
         raise SuiteError("Informe pelo menos uma repetição.")
-    if suite.info.reserved_sha256 not in (None, suite.reserved_sha256):
-        raise SuiteError("O conjunto reservado foi alterado depois de congelado.")
+    problems = suite.frozen_problems()
+    if problems:
+        raise SuiteError(problems[0])
     fingerprint = database_fingerprint(reference_db, snapshot)
     if fingerprint != suite.info.database_fingerprint:
         raise SuiteError("O banco não é o congelado pela suíte (impressão digital diferente).")
@@ -314,6 +323,7 @@ def run_benchmark(
             "version": suite.info.version,
             "database_fingerprint": fingerprint,
             "reserved_sha256": suite.reserved_sha256,
+            "test_sha256": suite.sha256["test"],
         },
         "run": {
             "splits": list(splits),

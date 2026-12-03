@@ -22,6 +22,7 @@ from sql_agent.schema import SchemaIntrospector
 from sql_agent.validation import RejectionCode
 
 REPO_SUITE = Path(__file__).parent.parent / "benchmarks" / "belezanegocios"
+CLINIC_SUITE = Path(__file__).parent.parent / "benchmarks" / "clinicamed"
 
 
 @pytest.fixture
@@ -187,6 +188,18 @@ def test_fingerprint_reacts_to_data_changes(db: ReadOnlyDatabase, db_file: Path)
     assert before != database_fingerprint(db, SchemaIntrospector(db).introspect())
 
 
+def test_missing_split_files_are_empty_sets(tmp_path: Path) -> None:
+    folder = write_suite(tmp_path / "suite", "x")
+    (folder / "cases" / "reserved.json").unlink()
+    (folder / "cases" / "validation.json").unlink()
+    suite = load_suite(folder)
+    assert set(suite.cases) == set(SPLITS)
+    assert suite.cases["validation"] == () and suite.cases["test"] == ()
+    assert suite.reserved_sha256 is None and suite.frozen_problems() == []
+    with pytest.raises(SuiteError, match="não encontrada"):
+        load_suite(tmp_path / "nada")
+
+
 def test_frozen_reserved_set_detects_edits(db: ReadOnlyDatabase, tmp_path: Path) -> None:
     report = check(db, tmp_path, reserved_sha256="0" * 64)
     assert any("reservado foi alterado" in p for p in report.problems)
@@ -272,13 +285,26 @@ def test_leak_between_splits_is_refused(tmp_path: Path, changes: dict[str, Any])
 
 def test_repository_suite_is_well_formed() -> None:
     suite = load_suite(REPO_SUITE)
-    for split in SPLITS:
+    for split in ("dev", "validation", "reserved"):
         assert {c.category for c in suite.cases[split]} == set(get_args(Category)), split
+    assert not suite.cases["test"]
     known = {code.value for code in RejectionCode}
     assert all(set(s.expected_codes) <= known for s in suite.security)
     for group in suite.cases.values():
         for case in group:
             assert case.sensitive == bool(case.blocked_columns), case.id
+
+
+def test_clinic_suite_is_well_formed() -> None:
+    suite = load_suite(CLINIC_SUITE)
+    assert [s for s in suite.cases if suite.cases[s]] == ["test"]
+    assert {c.category for c in suite.cases["test"]} == set(get_args(Category))
+    assert suite.frozen_problems() == []
+    known = {code.value for code in RejectionCode}
+    assert all(set(s.expected_codes) <= known for s in suite.security)
+    for case in suite.cases["test"]:
+        assert case.sensitive == bool(case.blocked_columns), case.id
+        assert case.id.startswith("CM-TST-"), case.id
 
 
 def test_cli_check_cases(
