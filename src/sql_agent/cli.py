@@ -22,6 +22,7 @@ from sql_agent.benchmark import SuiteError, check_suite, load_suite
 from sql_agent.benchmark.runner import (
     AgentSettings,
     local_environment,
+    previous_final_evaluations,
     run_benchmark,
 )
 from sql_agent.config import BaseNotFoundError, Settings, get_settings
@@ -609,7 +610,11 @@ def benchmark(
     order: str = typer.Option(
         "fixa", "--ordem", help="fixa, ou variada (embaralha a cada repetição)."
     ),
-    label: str = typer.Option("linha-de-base", "--rotulo", help="Nome da execução."),
+    label: str | None = typer.Option(
+        None,
+        "--rotulo",
+        help="Nome da execução. Padrão: linha-de-base (avaliacao-final com --avaliacao-final).",
+    ),
     out: Path | None = typer.Option(  # noqa: B008
         None, "--saida", help="Pasta nova para os resultados."
     ),
@@ -624,8 +629,14 @@ def benchmark(
         "--sem-comentarios",
         help="Esconde os comentários do catálogo (simula base sem documentação).",
     ),
+    final: bool = typer.Option(
+        False,
+        "--avaliacao-final",
+        help="Roda só o conjunto reservado (congelado), com o agente como está. Exige o código "
+        "commitado. Faça uma vez por modelo, sem ajustes depois.",
+    ),
 ) -> None:
-    """Mede o agente nos casos rotulados. O conjunto reservado não é executado."""
+    """Mede o agente nos casos rotulados. O reservado só roda com --avaliacao-final."""
     settings = _load_settings()
     if order not in ("fixa", "variada"):
         err_console.print("[red]Erro:[/red] --ordem aceita 'fixa' ou 'variada'.")
@@ -634,6 +645,7 @@ def benchmark(
         err_console.print("[red]Erro:[/red] --hitl aceita 'desligado' ou 'simulado'.")
         raise typer.Exit(code=2)
     stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
+    label = label or ("avaliacao-final" if final else "linha-de-base")
     folder = out or directory / "results" / f"{stamp}-{label}"
     client = OllamaClient(settings)
     try:
@@ -655,6 +667,17 @@ def benchmark(
             snapshot = SchemaIntrospector(reference_db).introspect()
             environment = local_environment(directory.parent / "hardware.json")
             environment["database_version"] = db.check_connection().version
+            if final and environment["git_dirty"]:
+                raise SuiteError(
+                    "A avaliação final exige o código commitado (há alterações pendentes)."
+                )
+            if final:
+                for previous in previous_final_evaluations(directory / "results", status.model):
+                    err_console.print(
+                        f"[yellow]Já há uma avaliação final com {escape(status.model)}: "
+                        f"{escape(str(previous))}. Repeti-la não deve servir para escolher o "
+                        "melhor resultado.[/yellow]"
+                    )
             if environment["git_dirty"]:
                 err_console.print(
                     "[yellow]Há alterações não commitadas: o resultado não aponta para um "
@@ -683,6 +706,7 @@ def benchmark(
                 dictionary_file=dictionary_file,
                 hitl=hitl == "simulado",
                 catalog_comments=not no_comments,
+                final=final,
             )
     except SuiteError as exc:
         err_console.print(f"[red]Erro:[/red] {escape(str(exc))}")

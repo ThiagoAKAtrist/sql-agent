@@ -79,6 +79,7 @@ def _environment(summary: Record) -> str:
         ["SHA-256 do código", str(env.get("code_sha256", "?"))[:16]],
         ["Suíte", f"{summary['suite']['name']} v{summary['suite']['version']}"],
         ["Conjuntos", ", ".join(run["splits"])],
+        ["Avaliação final", "sim" if run.get("final_evaluation") else "não"],
         ["Repetições / ordem", f"{run['repetitions']} / {run['order']}"],
         ["Prompt", run["prompt_version"]],
         [

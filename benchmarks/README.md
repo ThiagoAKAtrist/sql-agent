@@ -50,7 +50,7 @@ Cada execução cria `belezanegocios/results/<data>-<rótulo>/`:
 
 `runs.jsonl` e `audit.jsonl` trazem o SQL dos casos de validação: não os leia para ajustar o prompt.
 
-- **Reservado:** o comando não o executa.
+- **Reservado:** só roda com `--avaliacao-final` (veja abaixo).
 - **Condições:** recusa rodar se o banco ou o reservado não forem os congelados. Usa só o
   bloqueio de cada caso (ignora `.env` e perfis). Parâmetros do modelo vêm do `.env`.
 - **Aquecimento:** uma chamada fora da medição carrega o modelo.
@@ -68,6 +68,25 @@ Cada execução cria `belezanegocios/results/<data>-<rótulo>/`:
 - **Sem comentários:** `--sem-comentarios` esconde os comentários do catálogo do prompt.
 
 As definições de cada medida estão em `src/sql_agent/benchmark/metrics.py`.
+
+## Avaliação final
+
+A última medição da `belezanegocios`: o conjunto reservado, nunca lido nem executado durante os
+ajustes. Decidido antes de rodar (04/12/2026): com o modelo principal (`qwen2.5-coder:7b`) e, para
+comparar só o tamanho do modelo, com o `qwen2.5-coder:14b`, ambos com o mesmo prompt.
+
+```bash
+uv run sql-agent benchmark --avaliacao-final
+SQL_GENERATION_MODEL=qwen2.5-coder:14b OLLAMA_TIMEOUT_S=600 uv run sql-agent benchmark --avaliacao-final
+```
+
+- Roda só o reservado, que precisa estar congelado e sem alterações (`reserved_sha256`).
+- Usa o agente como está: sem dicionário, sem HITL simulado, com os comentários do catálogo e em
+  ordem fixa. As outras opções são recusadas.
+- Exige o código commitado (as pastas de resultados não contam) e avisa se já houver uma avaliação
+  final com o mesmo modelo.
+- Depois dela, nenhum ajuste de prompt ou código: o resultado é o da versão avaliada. O
+  `runs.jsonl` passa a conter o SQL dos casos reservados.
 
 ## Suíte `clinicamed`
 

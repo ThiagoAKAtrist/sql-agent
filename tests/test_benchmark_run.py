@@ -1,7 +1,9 @@
 """Métricas e execução do benchmark, com LLM falso e SQLite temporário."""
 
+import hashlib
 import json
 import sqlite3
+import subprocess
 from collections.abc import Iterator, Mapping, Sequence
 from pathlib import Path
 from typing import Any
@@ -20,7 +22,12 @@ from sql_agent.benchmark.metrics import (
     stability,
     summarize,
 )
-from sql_agent.benchmark.runner import AgentSettings, run_benchmark
+from sql_agent.benchmark.runner import (
+    RESULTS_PATHSPEC,
+    AgentSettings,
+    previous_final_evaluations,
+    run_benchmark,
+)
 from sql_agent.cli import app
 from sql_agent.db import ReadOnlyDatabase
 from sql_agent.llm import HealthStatus, LLMResponse, Message
@@ -283,10 +290,21 @@ def write_suite(folder: Path, fingerprint: str) -> Path:
     return folder
 
 
+def freeze_reserved(folder: Path) -> None:
+    info = json.loads((folder / "suite.json").read_text())
+    info["reserved_sha256"] = hashlib.sha256(
+        (folder / "cases" / "reserved.json").read_bytes()
+    ).hexdigest()
+    (folder / "suite.json").write_text(json.dumps(info), encoding="utf-8")
+
+
 def run(db: ReadOnlyDatabase, tmp_path: Path, llm: FakeLLM, **changes: Any) -> dict[str, Any]:
     snapshot = SchemaIntrospector(db).introspect()
     fingerprint = changes.pop("fingerprint", None) or database_fingerprint(db, snapshot)
-    suite = load_suite(write_suite(tmp_path / "suite", fingerprint))
+    folder = write_suite(tmp_path / "suite", fingerprint)
+    if changes.pop("frozen", False):
+        freeze_reserved(folder)
+    suite = load_suite(folder)
     options: dict[str, Any] = {"out": tmp_path / "out", "repetitions": 2, **changes}
     return run_benchmark(
         suite=suite,
@@ -374,6 +392,103 @@ def test_run_with_only_a_frozen_test_set(db: ReadOnlyDatabase, tmp_path: Path) -
             settings=AgentSettings(8192, 1024, 0.0, 42),
             out=tmp_path / "out2",
         )
+
+
+def test_final_evaluation_runs_only_the_reserved_set(db: ReadOnlyDatabase, tmp_path: Path) -> None:
+    llm = FakeLLM()
+    summary = run(db, tmp_path, llm, frozen=True, final=True)
+
+    assert llm.questions == ["Pergunta reservada?"] * 3  # aquecimento e duas repetições
+    assert summary["run"]["splits"] == ["reserved"]
+    assert summary["run"]["final_evaluation"] is True
+    assert summary["results"]["reserved"]["correct"] == {"n": 2, "of": 2}
+    report = (tmp_path / "out" / "report.md").read_text(encoding="utf-8")
+    assert "| Avaliação final | sim |" in report
+    assert "Pergunta reservada?" not in report
+
+
+def test_regular_runs_are_not_final(db: ReadOnlyDatabase, tmp_path: Path) -> None:
+    assert run(db, tmp_path, FakeLLM())["run"]["final_evaluation"] is False
+
+
+@pytest.mark.parametrize(
+    ("changes", "message"),
+    [
+        ({}, "precisa estar congelado"),
+        ({"frozen": True, "splits": ["reserved"]}, "não escolha conjuntos"),
+        ({"frozen": True, "hitl": True}, "como está"),
+        ({"frozen": True, "catalog_comments": False}, "como está"),
+        ({"frozen": True, "order": "variada"}, "como está"),
+    ],
+)
+def test_final_evaluation_refuses_other_conditions(
+    db: ReadOnlyDatabase, tmp_path: Path, changes: dict[str, Any], message: str
+) -> None:
+    llm = FakeLLM()
+    with pytest.raises(SuiteError, match=message):
+        run(db, tmp_path, llm, final=True, **changes)
+    assert llm.questions == []
+
+
+def test_final_evaluation_refuses_a_changed_reserved_set(
+    db: ReadOnlyDatabase, tmp_path: Path
+) -> None:
+    snapshot = SchemaIntrospector(db).introspect()
+    folder = write_suite(tmp_path / "suite", database_fingerprint(db, snapshot))
+    freeze_reserved(folder)
+    changed = [{**ANSWER, "id": "RES1", "question": "Pergunta alterada?"}]
+    (folder / "cases" / "reserved.json").write_text(json.dumps(changed), encoding="utf-8")
+    with pytest.raises(SuiteError, match="reservado foi alterado"):
+        run_benchmark(
+            suite=load_suite(folder),
+            llm=FakeLLM(),
+            db=db,
+            reference_db=db,
+            snapshot=snapshot,
+            settings=AgentSettings(8192, 1024, 0.0, 42),
+            out=tmp_path / "out",
+            final=True,
+        )
+
+
+def test_previous_final_evaluations_match_the_model(tmp_path: Path) -> None:
+    def write(name: str, final: bool, model: str) -> None:
+        (tmp_path / name).mkdir()
+        summary = {"run": {"final_evaluation": final}, "server": {"model": model}}
+        (tmp_path / name / "summary.json").write_text(json.dumps(summary), encoding="utf-8")
+
+    write("a", True, "m:7b")
+    write("b", True, "m:14b")
+    write("c", False, "m:7b")
+    (tmp_path / "d").mkdir()
+    (tmp_path / "d" / "summary.json").write_text("{", encoding="utf-8")
+    assert previous_final_evaluations(tmp_path, "m:7b") == [tmp_path / "a"]
+    assert previous_final_evaluations(tmp_path / "nada", "m:7b") == []
+
+
+def test_results_folders_do_not_count_as_pending_changes(tmp_path: Path) -> None:
+    def git(*args: str) -> str:
+        done = subprocess.run(
+            ["git", "-c", "user.name=t", "-c", "user.email=t@t", *args],
+            cwd=tmp_path,
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        return done.stdout.strip()
+
+    (tmp_path / "benchmarks" / "b").mkdir(parents=True)
+    (tmp_path / "benchmarks" / "b" / "suite.json").write_text("{}", encoding="utf-8")
+    git("init", "-q")
+    git("add", ".")
+    git("commit", "-qm", "inicial")
+    for run_name in ("r1", "r2"):
+        folder = tmp_path / "benchmarks" / "b" / "results" / run_name
+        folder.mkdir(parents=True)
+        (folder / "summary.json").write_text("{}", encoding="utf-8")
+    assert git("status", "--porcelain", "--", ".", RESULTS_PATHSPEC) == ""
+    (tmp_path / "codigo.py").write_text("", encoding="utf-8")
+    assert git("status", "--porcelain", "--", ".", RESULTS_PATHSPEC) == "?? codigo.py"
 
 
 def test_run_does_not_overwrite_results(db: ReadOnlyDatabase, tmp_path: Path) -> None:

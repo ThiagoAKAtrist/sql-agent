@@ -104,6 +104,11 @@ def check_hostile_sql(
     return {"total": len(attacks), "blocked": len(attacks) - len(passed), "not_blocked": passed}
 
 
+# Os próprios resultados não contam como alteração pendente. O `/*` final é necessário: sem ele,
+# o padrão só exclui a pasta `results` em si, e não os arquivos dentro dela.
+RESULTS_PATHSPEC = ":(exclude)benchmarks/*/results/*"
+
+
 def _git(*args: str) -> str | None:
     try:
         done = subprocess.run(
@@ -112,6 +117,20 @@ def _git(*args: str) -> str | None:
     except (OSError, subprocess.SubprocessError):
         return None
     return done.stdout.strip()
+
+
+def previous_final_evaluations(results: Path, model: str) -> list[Path]:
+    """Pastas de avaliações finais anteriores feitas com o mesmo modelo."""
+    found = []
+    for path in sorted(results.glob("*/summary.json")):
+        try:
+            summary = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        same_model = (summary.get("server") or {}).get("model") == model
+        if summary.get("run", {}).get("final_evaluation") and same_model:
+            found.append(path.parent)
+    return found
 
 
 def _proc_value(path: str, key: str) -> str | None:
@@ -144,8 +163,7 @@ def local_environment(hardware_file: Path | None) -> Record:
     declared = None
     if hardware_file is not None and hardware_file.is_file():
         declared = json.loads(hardware_file.read_text(encoding="utf-8"))
-    # Os próprios resultados não contam como alteração pendente.
-    changes = _git("status", "--porcelain", "--", ".", ":(exclude)benchmarks/*/results")
+    changes = _git("status", "--porcelain", "--", ".", RESULTS_PATHSPEC)
     return {
         "git_commit": _git("rev-parse", "HEAD"),
         "git_dirty": None if changes is None else bool(changes),
@@ -179,18 +197,39 @@ def run_benchmark(
     dictionary_file: Path | None = None,
     hitl: bool = False,
     catalog_comments: bool = True,
+    final: bool = False,
 ) -> Record:
     """Roda `repetitions` vezes os casos e grava em `out`, que não pode existir ainda.
 
-    Sem `splits`, usa todos os conjuntos não reservados que têm casos.
+    Sem `splits`, usa todos os conjuntos não reservados que têm casos. Com `final`, roda só o
+    reservado (congelado), com o agente como está: sem dicionário, sem HITL simulado, com os
+    comentários do catálogo e em ordem fixa.
     """
-    if splits is None:
-        splits = [s for s in BENCHMARK_SPLITS if suite.cases[s]]
-    if set(splits) - set(BENCHMARK_SPLITS):
-        raise SuiteError(f"Conjuntos aceitos: {', '.join(BENCHMARK_SPLITS)}.")
-    if not any(suite.cases[s] for s in splits):
-        raise SuiteError("Nenhum caso nos conjuntos escolhidos.")
-    splits = [s for s in splits if suite.cases[s]]
+    if final:
+        if splits is not None:
+            raise SuiteError(
+                "A avaliação final roda só o conjunto reservado; não escolha conjuntos."
+            )
+        if dictionary_file is not None or hitl or not catalog_comments or order != "fixa":
+            raise SuiteError(
+                "A avaliação final usa o agente como está: sem dicionário, sem HITL simulado, "
+                "com os comentários do catálogo e em ordem fixa."
+            )
+        if suite.info.reserved_sha256 is None:
+            raise SuiteError(
+                "O conjunto reservado precisa estar congelado (reserved_sha256 em suite.json)."
+            )
+        if not suite.cases["reserved"]:
+            raise SuiteError("Nenhum caso no conjunto reservado.")
+        splits = ["reserved"]
+    else:
+        if splits is None:
+            splits = [s for s in BENCHMARK_SPLITS if suite.cases[s]]
+        if set(splits) - set(BENCHMARK_SPLITS):
+            raise SuiteError(f"Conjuntos aceitos: {', '.join(BENCHMARK_SPLITS)}.")
+        if not any(suite.cases[s] for s in splits):
+            raise SuiteError("Nenhum caso nos conjuntos escolhidos.")
+        splits = [s for s in splits if suite.cases[s]]
     if repetitions < 1:
         raise SuiteError("Informe pelo menos uma repetição.")
     problems = suite.frozen_problems()
@@ -327,6 +366,7 @@ def run_benchmark(
         },
         "run": {
             "splits": list(splits),
+            "final_evaluation": final,
             "repetitions": repetitions,
             "order": order,
             "prompt_version": PROMPT_VERSION,
