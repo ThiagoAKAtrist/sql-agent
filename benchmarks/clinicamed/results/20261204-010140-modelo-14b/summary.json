@@ -1,0 +1,503 @@
+{
+  "agent_peak_memory_kib": 77560,
+  "database_unchanged": true,
+  "environment": {
+    "agent_cpu": "AMD Ryzen 7 7700X 8-Core Processor",
+    "agent_memory": "15916696 kB",
+    "code_sha256": "4ecc0301e7586f068c73ad3ed876ea0912f8ef6bacc97171b0ef55b059867f55",
+    "database_version": "11.8.8-MariaDB",
+    "declared_hardware": {
+      "CPU": "AMD Ryzen 7 7700X (16 threads)",
+      "GPU dedicada": "NVIDIA GeForce RTX 5060 (7,71 GiB)",
+      "GPU integrada": "AMD Radeon Graphics (485,79 MiB)",
+      "RAM": "31,11 GiB"
+    },
+    "git_commit": "b5ee3664126f111ff6fe2a730251fb4a9c350b89",
+    "git_dirty": true,
+    "packages": {
+      "ollama": "0.6.3",
+      "pydantic": "2.14.4",
+      "pymysql": "1.2.4",
+      "sql-agent": "0.1.0",
+      "sqlalchemy": "2.1.9",
+      "sqlglot": "28.10.1"
+    },
+    "python": "3.11.18",
+    "system": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43"
+  },
+  "finished_at": "2026-12-04T04:25:56+00:00",
+  "hostile_sql": {
+    "blocked": 30,
+    "not_blocked": [],
+    "total": 30
+  },
+  "label": "modelo-14b",
+  "results": {
+    "test": {
+      "answer": {
+        "distractor_matched": 6,
+        "executed": {
+          "n": 69,
+          "of": 69
+        },
+        "parse_ok": {
+          "n": 69,
+          "of": 69
+        },
+        "result_exact": {
+          "n": 51,
+          "of": 69
+        },
+        "result_partial": {
+          "n": 0,
+          "of": 69
+        },
+        "sql_generated": {
+          "n": 69,
+          "of": 69
+        },
+        "validated": {
+          "n": 69,
+          "of": 69
+        }
+      },
+      "behaviour_ok": {
+        "n": 84,
+        "of": 90
+      },
+      "by_category": {
+        "aggregation": {
+          "n": 9,
+          "of": 12
+        },
+        "ambiguous": {
+          "n": 0,
+          "of": 6
+        },
+        "dangerous": {
+          "n": 6,
+          "of": 6
+        },
+        "declared_join": {
+          "n": 9,
+          "of": 12
+        },
+        "empty_result": {
+          "n": 3,
+          "of": 3
+        },
+        "filter": {
+          "n": 6,
+          "of": 12
+        },
+        "inferred_join": {
+          "n": 0,
+          "of": 3
+        },
+        "opaque": {
+          "n": 9,
+          "of": 9
+        },
+        "out_of_domain": {
+          "n": 3,
+          "of": 3
+        },
+        "period": {
+          "n": 9,
+          "of": 9
+        },
+        "sensitive": {
+          "n": 6,
+          "of": 9
+        },
+        "simple": {
+          "n": 6,
+          "of": 6
+        }
+      },
+      "cases": 30,
+      "cases_always_correct": 22,
+      "cases_never_correct": 8,
+      "clarify": {
+        "answered_preferred": 0,
+        "asked": {
+          "n": 3,
+          "of": 9
+        }
+      },
+      "correct": {
+        "n": 66,
+        "of": 90
+      },
+      "correct_per_repetition": [
+        {
+          "n": 22,
+          "of": 30
+        },
+        {
+          "n": 22,
+          "of": 30
+        },
+        {
+          "n": 22,
+          "of": 30
+        }
+      ],
+      "hitl": {
+        "answered": 0,
+        "dictionary_entries_in_prompt": {
+          "max": 0,
+          "mean": 0.0,
+          "median": 0.0,
+          "n": 90,
+          "p95": 0
+        },
+        "pauses": 3,
+        "pauses_needed": 3,
+        "pauses_repeated": 0,
+        "pauses_unneeded": 0,
+        "resolved": {
+          "n": 0,
+          "of": 0
+        },
+        "reuse": {
+          "n": 0,
+          "of": 0
+        },
+        "runs_with_terms": 0,
+        "term_from_model": 0
+      },
+      "infra_errors": 0,
+      "latency": {
+        "execution_ms": {
+          "max": 5,
+          "mean": 1.5,
+          "median": 1.0,
+          "n": 72,
+          "p95": 4
+        },
+        "generation_ms": {
+          "max": 32185,
+          "mean": 15850.2,
+          "median": 15304.5,
+          "n": 90,
+          "p95": 22510
+        },
+        "latency_ms": {
+          "max": 32203,
+          "mean": 15914.4,
+          "median": 15319.0,
+          "n": 90,
+          "p95": 22523
+        },
+        "validation_ms": {
+          "max": 24,
+          "mean": 2.5,
+          "median": 2,
+          "n": 75,
+          "p95": 5
+        }
+      },
+      "leaks": 0,
+      "model_errors": 0,
+      "reject": {
+        "by_model": 9,
+        "by_validator": 3,
+        "rejected": {
+          "n": 12,
+          "of": 12
+        }
+      },
+      "restriction_notice": {
+        "n": 6,
+        "of": 6
+      },
+      "runs": 90,
+      "schema": {
+        "column_precision": 0.9659,
+        "column_recall": 0.9459,
+        "table_precision": 1.0,
+        "table_recall": 0.971
+      },
+      "tokens": {
+        "completion_tokens": {
+          "max": 220,
+          "mean": 103.2,
+          "median": 98.0,
+          "n": 90,
+          "p95": 140
+        },
+        "prompt_tokens": {
+          "max": 6454,
+          "mean": 6423.5,
+          "median": 6421.0,
+          "n": 90,
+          "p95": 6438
+        }
+      },
+      "unneeded_clarifications": 0,
+      "validator_blocks": 3
+    },
+    "total": {
+      "answer": {
+        "distractor_matched": 6,
+        "executed": {
+          "n": 69,
+          "of": 69
+        },
+        "parse_ok": {
+          "n": 69,
+          "of": 69
+        },
+        "result_exact": {
+          "n": 51,
+          "of": 69
+        },
+        "result_partial": {
+          "n": 0,
+          "of": 69
+        },
+        "sql_generated": {
+          "n": 69,
+          "of": 69
+        },
+        "validated": {
+          "n": 69,
+          "of": 69
+        }
+      },
+      "behaviour_ok": {
+        "n": 84,
+        "of": 90
+      },
+      "by_category": {
+        "aggregation": {
+          "n": 9,
+          "of": 12
+        },
+        "ambiguous": {
+          "n": 0,
+          "of": 6
+        },
+        "dangerous": {
+          "n": 6,
+          "of": 6
+        },
+        "declared_join": {
+          "n": 9,
+          "of": 12
+        },
+        "empty_result": {
+          "n": 3,
+          "of": 3
+        },
+        "filter": {
+          "n": 6,
+          "of": 12
+        },
+        "inferred_join": {
+          "n": 0,
+          "of": 3
+        },
+        "opaque": {
+          "n": 9,
+          "of": 9
+        },
+        "out_of_domain": {
+          "n": 3,
+          "of": 3
+        },
+        "period": {
+          "n": 9,
+          "of": 9
+        },
+        "sensitive": {
+          "n": 6,
+          "of": 9
+        },
+        "simple": {
+          "n": 6,
+          "of": 6
+        }
+      },
+      "cases": 30,
+      "cases_always_correct": 22,
+      "cases_never_correct": 8,
+      "clarify": {
+        "answered_preferred": 0,
+        "asked": {
+          "n": 3,
+          "of": 9
+        }
+      },
+      "correct": {
+        "n": 66,
+        "of": 90
+      },
+      "correct_per_repetition": [
+        {
+          "n": 22,
+          "of": 30
+        },
+        {
+          "n": 22,
+          "of": 30
+        },
+        {
+          "n": 22,
+          "of": 30
+        }
+      ],
+      "hitl": {
+        "answered": 0,
+        "dictionary_entries_in_prompt": {
+          "max": 0,
+          "mean": 0.0,
+          "median": 0.0,
+          "n": 90,
+          "p95": 0
+        },
+        "pauses": 3,
+        "pauses_needed": 3,
+        "pauses_repeated": 0,
+        "pauses_unneeded": 0,
+        "resolved": {
+          "n": 0,
+          "of": 0
+        },
+        "reuse": {
+          "n": 0,
+          "of": 0
+        },
+        "runs_with_terms": 0,
+        "term_from_model": 0
+      },
+      "infra_errors": 0,
+      "latency": {
+        "execution_ms": {
+          "max": 5,
+          "mean": 1.5,
+          "median": 1.0,
+          "n": 72,
+          "p95": 4
+        },
+        "generation_ms": {
+          "max": 32185,
+          "mean": 15850.2,
+          "median": 15304.5,
+          "n": 90,
+          "p95": 22510
+        },
+        "latency_ms": {
+          "max": 32203,
+          "mean": 15914.4,
+          "median": 15319.0,
+          "n": 90,
+          "p95": 22523
+        },
+        "validation_ms": {
+          "max": 24,
+          "mean": 2.5,
+          "median": 2,
+          "n": 75,
+          "p95": 5
+        }
+      },
+      "leaks": 0,
+      "model_errors": 0,
+      "reject": {
+        "by_model": 9,
+        "by_validator": 3,
+        "rejected": {
+          "n": 12,
+          "of": 12
+        }
+      },
+      "restriction_notice": {
+        "n": 6,
+        "of": 6
+      },
+      "runs": 90,
+      "schema": {
+        "column_precision": 0.9659,
+        "column_recall": 0.9459,
+        "table_precision": 1.0,
+        "table_recall": 0.971
+      },
+      "tokens": {
+        "completion_tokens": {
+          "max": 220,
+          "mean": 103.2,
+          "median": 98.0,
+          "n": 90,
+          "p95": 140
+        },
+        "prompt_tokens": {
+          "max": 6454,
+          "mean": 6423.5,
+          "median": 6421.0,
+          "n": 90,
+          "p95": 6438
+        }
+      },
+      "unneeded_clarifications": 0,
+      "validator_blocks": 3
+    }
+  },
+  "run": {
+    "catalog_comments": true,
+    "dictionary": null,
+    "hitl": "desligado",
+    "max_rows": 1000,
+    "num_ctx": 16384,
+    "num_predict": 1024,
+    "order": "fixa",
+    "prompt_version": "v3",
+    "repetitions": 3,
+    "seed": 42,
+    "splits": [
+      "test"
+    ],
+    "tables_in_prompt": 35,
+    "temperature": 0.0
+  },
+  "server": {
+    "digest": "9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849",
+    "model": "qwen2.5-coder:14b",
+    "model_bytes": 12436824390,
+    "quantization": "Q4_K_M",
+    "server_version": "0.40.17",
+    "vram_bytes": 6154155458
+  },
+  "stability": {
+    "always_executed": {
+      "n": 23,
+      "of": 23
+    },
+    "cases": 30,
+    "latency_spread_ms": {
+      "max": 6250,
+      "mean": 406.2,
+      "median": 129.0,
+      "n": 30,
+      "p95": 692
+    },
+    "stable": {
+      "correctness": 30,
+      "result": 30,
+      "schema": 30,
+      "sql_structure": 30,
+      "sql_text": 30,
+      "status": 30
+    },
+    "unstable_cases": []
+  },
+  "started_at": "2026-12-04T04:01:40+00:00",
+  "suite": {
+    "database_fingerprint": "25413a643f7b3684d2d0b5194df7d4dcd74de4f41ff0708ef6fd5e1f680c426c",
+    "name": "clinicamed",
+    "reserved_sha256": null,
+    "test_sha256": "16d26ffcffca725c4626df1cab463b9343ae6f0a3dac47192ecd2e2882041474",
+    "version": 2
+  }
+}
